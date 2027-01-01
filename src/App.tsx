@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Crosshair,
+  Database,
   Download,
   Flag,
+  Globe,
   List,
   Loader2,
   MapPin,
   Navigation,
+  RefreshCw,
   SlidersHorizontal,
   WifiOff,
   X,
@@ -24,10 +27,15 @@ import { StoreMap, type MapFlyTarget } from './components/StoreMap';
 import { DestinationPicker } from './components/DestinationPicker';
 import {
   fetchStores,
-  getActiveDataSource,
   getMockStoreCountsByBrand,
 } from './services/storeService';
-import type { Brand, BrandGroup, DestinationPlace, Store } from './types';
+import type {
+  Brand,
+  BrandGroup,
+  DestinationPlace,
+  Store,
+  StoreDataSource,
+} from './types';
 import { BRAND_GROUP_LIST } from './utils/category';
 import { usePwaInstall } from './hooks/usePwaInstall';
 import {
@@ -37,6 +45,10 @@ import {
 } from './utils/distance';
 
 const BRANDS = brandsData as Brand[];
+
+const DEFAULT_OSM_CENTER = { lat: 35.6762, lng: 139.7285 };
+const RADIUS_OPTIONS = [3, 5, 10] as const;
+const DATA_SOURCE_STORAGE_KEY = 'brandmap_data_source';
 
 type GroupFilter = 'all' | BrandGroup;
 type PanelTab = 'brands' | 'stores';
@@ -54,6 +66,19 @@ function normalizeQuery(text: string): string {
 }
 
 export function App() {
+  const [dataSource, setDataSource] = useState<StoreDataSource>(() => {
+    try {
+      const saved = window.localStorage.getItem(DATA_SOURCE_STORAGE_KEY);
+      if (saved === 'osm' || saved === 'mock') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'mock';
+  });
+  const [osmRadiusKm, setOsmRadiusKm] = useState<number>(5);
+  const [refreshTick, setRefreshTick] = useState(0);
+  const [storeError, setStoreError] = useState<string | null>(null);
+
   const [activeGroup, setActiveGroup] = useState<GroupFilter>('all');
   const [selectedBrandIds, setSelectedBrandIds] = useState<Set<string>>(
     () => new Set(BRANDS.map((b) => b.id))
@@ -104,7 +129,16 @@ export function App() {
     return BRANDS.filter((b) => b.group === activeGroup);
   }, [activeGroup]);
 
-  const storeCountsByBrand = useMemo(() => getMockStoreCountsByBrand(), []);
+  const mockStoreCounts = useMemo(() => getMockStoreCountsByBrand(), []);
+
+  const storeCountsByBrand = useMemo(() => {
+    if (dataSource !== 'osm') return mockStoreCounts;
+    const counts: Record<string, number> = {};
+    for (const store of stores) {
+      counts[store.brandId] = (counts[store.brandId] ?? 0) + 1;
+    }
+    return counts;
+  }, [dataSource, mockStoreCounts, stores]);
 
   const filteredBrands = useMemo(() => {
     const normalized = normalizeQuery(searchQuery);
@@ -142,15 +176,34 @@ export function App() {
           ? '行き先'
           : '現在地';
 
-  // Fetch stores via storeService abstraction layer whenever selected brands change
+  // Save dataSource choice
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(DATA_SOURCE_STORAGE_KEY, dataSource);
+    } catch {
+      // ignore storage errors
+    }
+  }, [dataSource]);
+
+  // Fetch stores via storeService (mock or live OpenStreetMap Overpass API)
   useEffect(() => {
     let cancelled = false;
     const brandIds = Array.from(selectedBrandIds);
 
     const load = async () => {
       setIsLoadingStores(true);
+      setStoreError(null);
       try {
-        const result = await fetchStores({ brandIds });
+        const result = await fetchStores(
+          {
+            dataSource,
+            brandIds,
+            brands: BRANDS,
+            center: referencePoint ?? DEFAULT_OSM_CENTER,
+            radiusKm: osmRadiusKm,
+          },
+          { forceRefresh: refreshTick > 0 }
+        );
         if (!cancelled) {
           setStores(result);
         }
@@ -158,6 +211,11 @@ export function App() {
         console.error('店舗データの取得に失敗しました:', error);
         if (!cancelled) {
           setStores([]);
+          setStoreError(
+            dataSource === 'osm'
+              ? 'OpenStreetMap の検索が混み合っているか通信できません。少し待って「再検索」をお試しください。'
+              : '店舗データの取得に失敗しました。'
+          );
         }
       } finally {
         if (!cancelled) {
@@ -170,7 +228,7 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [selectedBrandIds]);
+  }, [dataSource, selectedBrandIds, referencePoint, osmRadiusKm, refreshTick]);
 
   const visibleStores: StoreListItem[] = useMemo(() => {
     const filtered = stores.filter((store) => {
@@ -290,6 +348,18 @@ export function App() {
     requestLocation(true);
   }, [requestLocation]);
 
+  const handleDataSourceChange = useCallback((nextSource: StoreDataSource) => {
+    setDataSource(nextSource);
+    setSelectedStoreId(null);
+    setStoreError(null);
+    setRefreshTick(0);
+    setLocationNotice(
+      nextSource === 'osm'
+        ? 'OpenStreetMap 実店舗検索モードに切替'
+        : '登録データ（モック）モードに切替'
+    );
+  }, []);
+
   const handleGroupChange = useCallback((group: GroupFilter) => {
     setActiveGroup(group);
     setActiveCategory('すべて');
@@ -365,7 +435,79 @@ export function App() {
     setLocationNotice('行き先を解除しました');
   }, [userLocation, flyTo]);
 
-  const activeDataSource = getActiveDataSource();
+  const renderDataSourceSwitcher = () => (
+    <div className="space-y-1.5">
+      <div
+        className="grid grid-cols-2 gap-1 rounded-xl bg-[#f1efe9] p-1"
+        role="group"
+        aria-label="店舗データソース切替"
+      >
+        <button
+          type="button"
+          onClick={() => handleDataSourceChange('mock')}
+          className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition ${
+            dataSource === 'mock'
+              ? 'bg-white text-zinc-900 shadow-xs'
+              : 'text-zinc-500 hover:text-zinc-800'
+          }`}
+        >
+          <Database className="h-3 w-3" />
+          登録データ
+        </button>
+        <button
+          type="button"
+          onClick={() => handleDataSourceChange('osm')}
+          className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition ${
+            dataSource === 'osm'
+              ? 'bg-zinc-900 text-white shadow-xs'
+              : 'text-zinc-500 hover:text-zinc-800'
+          }`}
+        >
+          <Globe className="h-3 w-3" />
+          OSM実店舗
+        </button>
+      </div>
+
+      {dataSource === 'osm' && (
+        <div className="flex items-center justify-between gap-2 px-0.5 text-[10px] text-zinc-600">
+          <div className="flex items-center gap-1">
+            <span>半径:</span>
+            {RADIUS_OPTIONS.map((km) => (
+              <button
+                key={km}
+                type="button"
+                onClick={() => setOsmRadiusKm(km)}
+                className={`rounded-md px-1.5 py-0.5 font-semibold transition ${
+                  osmRadiusKm === km
+                    ? 'bg-zinc-900 text-white'
+                    : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
+                }`}
+              >
+                {km}km
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setRefreshTick((t) => t + 1)}
+            disabled={isLoadingStores}
+            className="inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-white px-2 py-0.5 font-semibold text-zinc-700 transition hover:bg-zinc-50 disabled:opacity-50"
+          >
+            <RefreshCw
+              className={`h-2.5 w-2.5 ${isLoadingStores ? 'animate-spin' : ''}`}
+            />
+            再検索
+          </button>
+        </div>
+      )}
+
+      {storeError && (
+        <p className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-[10px] leading-relaxed text-amber-900">
+          {storeError}
+        </p>
+      )}
+    </div>
+  );
 
   const renderGroupSwitcher = (compact = false) => (
     <div
@@ -457,7 +599,9 @@ export function App() {
         }`}
       >
         <SlidersHorizontal className="h-3.5 w-3.5" />
-        ブランド ({groupBrands.filter((b) => selectedBrandIds.has(b.id)).length}/{groupBrands.length})
+        ブランド (
+        {groupBrands.filter((b) => selectedBrandIds.has(b.id)).length}/
+        {groupBrands.length})
       </button>
     </div>
   );
@@ -469,7 +613,7 @@ export function App() {
         className="hidden h-full w-[390px] shrink-0 flex-col border-r border-[#e4e2dc] bg-white shadow-sm lg:flex"
         aria-label="店舗・ブランド一覧"
       >
-        <header className="shrink-0 border-b border-[#e4e2dc] px-4 py-3.5">
+        <header className="shrink-0 space-y-2.5 border-b border-[#e4e2dc] px-4 py-3.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-xs">
@@ -505,8 +649,11 @@ export function App() {
             )}
           </div>
 
+          {/* Data Source Switcher: 登録データ / OSM実店舗 */}
+          {renderDataSourceSwitcher()}
+
           {/* Destination / Current location reference bar */}
-          <div className="mt-3 flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setIsDestinationOpen(true)}
@@ -522,7 +669,9 @@ export function App() {
                 }`}
               />
               <span className="min-w-0 flex-1 truncate font-semibold">
-                {destination ? `行き先: ${destination.label}` : '行き先を設定する...'}
+                {destination
+                  ? `行き先: ${destination.label}`
+                  : '行き先を設定する...'}
               </span>
             </button>
             {destination && (
@@ -539,7 +688,7 @@ export function App() {
 
           {/* Reference Toggle when destination exists */}
           {destination && userLocation && (
-            <div className="mt-2 grid grid-cols-2 gap-1 rounded-lg bg-[#f8f7f4] p-0.5 text-[11px]">
+            <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#f8f7f4] p-0.5 text-[11px]">
               <button
                 type="button"
                 onClick={() => {
@@ -612,10 +761,10 @@ export function App() {
 
         <footer className="flex shrink-0 items-center justify-between border-t border-[#e4e2dc] bg-[#f8f7f4] px-4 py-2 text-[10px] text-zinc-500">
           <span>
-            データソース:{' '}
-            {activeDataSource === 'mock'
-              ? 'モック（東京・横浜・大阪）'
-              : 'Google Places API'}
+            データ:{' '}
+            {dataSource === 'osm'
+              ? `OpenStreetMap（半径${osmRadiusKm}km）`
+              : '登録データ（東京・横浜・大阪）'}
           </span>
           <span className={isOnline ? 'text-emerald-700' : 'text-amber-700'}>
             {isOnline ? 'オンライン' : 'オフライン'}
@@ -637,8 +786,8 @@ export function App() {
           onSelectStoreId={(id) => setSelectedStoreId(id)}
         />
 
-        {/* Mobile Floating Top Bar: Title + Version + Destination + 4-Group Pills */}
-        <div className="pointer-events-none absolute top-0 right-14 left-3 z-[400] flex flex-col gap-1.5 pt-safe lg:top-3 lg:right-auto lg:left-3 lg:hidden">
+        {/* Mobile Floating Top Bar: Title + Version + Data source pill + Destination + 4-Group Pills */}
+        <div className="pointer-events-none absolute top-0 right-14 left-3 z-[400] flex flex-col gap-1.5 pt-safe lg:hidden">
           <div className="pointer-events-auto flex items-center gap-1.5">
             <div className="inline-flex w-fit items-center gap-1.5 rounded-2xl border border-zinc-900/10 bg-white/95 px-2.5 py-1.5 shadow-md backdrop-blur-md">
               <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-zinc-900 text-white">
@@ -654,8 +803,33 @@ export function App() {
 
             <button
               type="button"
+              onClick={() =>
+                handleDataSourceChange(dataSource === 'mock' ? 'osm' : 'mock')
+              }
+              aria-label="データソースを切り替え"
+              className={`inline-flex shrink-0 items-center gap-1 rounded-2xl border px-2.5 py-2 text-[11px] font-semibold shadow-md backdrop-blur-md transition active:scale-[0.98] ${
+                dataSource === 'osm'
+                  ? 'border-zinc-900 bg-zinc-900 text-white'
+                  : 'border-zinc-900/10 bg-white/95 text-zinc-700'
+              }`}
+            >
+              {dataSource === 'osm' ? (
+                <>
+                  <Globe className="h-3.5 w-3.5" />
+                  OSM
+                </>
+              ) : (
+                <>
+                  <Database className="h-3.5 w-3.5" />
+                  登録
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setIsDestinationOpen(true)}
-              className={`inline-flex min-w-0 flex-1 items-center gap-1.5 rounded-2xl border px-2.5 py-2 text-xs font-semibold shadow-md backdrop-blur-md transition active:scale-[0.98] ${
+              className={`inline-flex min-w-0 flex-1 items-center gap-1 rounded-2xl border px-2.5 py-2 text-[11px] font-semibold shadow-md backdrop-blur-md transition active:scale-[0.98] ${
                 destination
                   ? 'border-amber-400 bg-amber-50/95 text-amber-950'
                   : 'border-zinc-900/10 bg-white/95 text-zinc-700'
@@ -667,7 +841,7 @@ export function App() {
                 }`}
               />
               <span className="truncate">
-                {destination ? destination.label : '行き先設定'}
+                {destination ? destination.label : '行き先'}
               </span>
             </button>
           </div>
@@ -688,13 +862,13 @@ export function App() {
 
         {/* Loading indicator */}
         {isLoadingStores && (
-          <div className="pointer-events-none absolute top-14 right-3 z-[400] flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1 text-[11px] font-medium text-zinc-600 shadow-sm backdrop-blur-md">
-            <Loader2 className="h-3 w-3 animate-spin" />
-            更新中...
+          <div className="pointer-events-none absolute top-28 right-3 z-[400] flex items-center gap-1.5 rounded-full bg-white/94 px-3 py-1.5 text-[11px] font-semibold text-zinc-700 shadow-md backdrop-blur-md lg:top-14">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            {dataSource === 'osm' ? 'OSM検索中...' : '更新中...'}
           </div>
         )}
 
-        {/* Geolocation / Destination Feedback Toast */}
+        {/* Geolocation / Destination / Mode Feedback Toast */}
         {locationNotice && (
           <div
             role="status"
@@ -702,6 +876,20 @@ export function App() {
             className="pointer-events-none absolute bottom-36 left-1/2 z-[450] w-max max-w-[90vw] -translate-x-1/2 rounded-full bg-zinc-900/92 px-4 py-2 text-xs font-medium text-white shadow-lg backdrop-blur-md lg:bottom-8"
           >
             {locationNotice}
+          </div>
+        )}
+
+        {/* Mobile OSM error pill */}
+        {storeError && (
+          <div className="pointer-events-auto absolute top-28 left-3 right-3 z-[450] flex items-center justify-between gap-2 rounded-2xl border border-amber-300 bg-amber-50/96 px-3.5 py-2 text-[11px] text-amber-950 shadow-lg backdrop-blur-md lg:hidden">
+            <span className="leading-snug">{storeError}</span>
+            <button
+              type="button"
+              onClick={() => setRefreshTick((t) => t + 1)}
+              className="shrink-0 rounded-lg bg-amber-900 px-2.5 py-1 text-[10px] font-semibold text-white"
+            >
+              再試行
+            </button>
           </div>
         )}
 
@@ -743,47 +931,49 @@ export function App() {
         {/* ===== Mobile One-Handed Bottom Area (Nearest store card + Action bar) ===== */}
         <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-[400] px-4 pb-safe lg:hidden">
           <div className="pointer-events-auto mx-auto max-w-md space-y-2">
-            {nearestStore && nearestStore.distanceKm !== null && (() => {
-              const isNearestNearby = isNearbyStore(nearestStore.distanceKm);
-              return (
-                <button
-                  type="button"
-                  onClick={() => handleSelectStore(nearestStore)}
-                  className={`flex w-full items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-left shadow-lg backdrop-blur-md transition active:scale-[0.99] ${
-                    isNearestNearby
-                      ? 'border-emerald-500 bg-emerald-50/96'
-                      : 'border-zinc-900/10 bg-white/96'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums ${
-                          isNearestNearby ? 'bg-emerald-600' : 'bg-zinc-900'
-                        }`}
-                      >
-                        <Navigation className="h-2.5 w-2.5" />
-                        {formatDistance(nearestStore.distanceKm)}
-                        {isNearestNearby && '・200m以内'}
-                      </span>
-                      <span className="truncate text-[10px] font-medium text-zinc-500">
-                        {distanceReferenceLabel}最寄り • {nearestStore.facility}
-                      </span>
-                    </div>
-                    <p className="mt-1 truncate text-xs font-bold text-zinc-900">
-                      {nearestStore.name}
-                    </p>
-                  </div>
-                  <span
-                    className={`shrink-0 text-[11px] font-semibold ${
-                      isNearestNearby ? 'text-emerald-700' : 'text-zinc-600'
+            {nearestStore &&
+              nearestStore.distanceKm !== null &&
+              (() => {
+                const isNearestNearby = isNearbyStore(nearestStore.distanceKm);
+                return (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectStore(nearestStore)}
+                    className={`flex w-full items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-left shadow-lg backdrop-blur-md transition active:scale-[0.99] ${
+                      isNearestNearby
+                        ? 'border-emerald-500 bg-emerald-50/96'
+                        : 'border-zinc-900/10 bg-white/96'
                     }`}
                   >
-                    場所を見る →
-                  </span>
-                </button>
-              );
-            })()}
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums ${
+                            isNearestNearby ? 'bg-emerald-600' : 'bg-zinc-900'
+                          }`}
+                        >
+                          <Navigation className="h-2.5 w-2.5" />
+                          {formatDistance(nearestStore.distanceKm)}
+                          {isNearestNearby && '・200m以内'}
+                        </span>
+                        <span className="truncate text-[10px] font-medium text-zinc-500">
+                          {distanceReferenceLabel}最寄り • {nearestStore.facility}
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate text-xs font-bold text-zinc-900">
+                        {nearestStore.name}
+                      </p>
+                    </div>
+                    <span
+                      className={`shrink-0 text-[11px] font-semibold ${
+                        isNearestNearby ? 'text-emerald-700' : 'text-zinc-600'
+                      }`}
+                    >
+                      場所を見る →
+                    </span>
+                  </button>
+                );
+              })()}
 
             <div className="flex items-center gap-2">
               <button
@@ -852,10 +1042,10 @@ export function App() {
             onClick={() => setIsDrawerOpen(false)}
           />
 
-          <div className="relative flex h-[86dvh] flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl">
-            <div className="shrink-0 px-4 pt-2.5 pb-2">
+          <div className="relative flex h-[88dvh] flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl">
+            <div className="shrink-0 space-y-2 px-4 pt-2.5 pb-2">
               <div
-                className="mx-auto mb-2.5 h-1.5 w-10 rounded-full bg-zinc-300"
+                className="mx-auto h-1.5 w-10 rounded-full bg-zinc-300"
                 aria-hidden="true"
               />
               <div className="flex items-center justify-between">
@@ -878,6 +1068,8 @@ export function App() {
                   <X className="h-5 w-5" />
                 </button>
               </div>
+
+              {renderDataSourceSwitcher()}
             </div>
 
             {renderGroupSwitcher(false)}

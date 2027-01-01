@@ -39,8 +39,12 @@ export interface DestinationPlace {
   lng: number;
 }
 
+export type StoreDataSource = 'mock' | 'osm' | 'google-places';
+
 export interface StoreQuery {
   brandIds?: string[];
+  brands?: Brand[];
   center?: { lat: number; lng: number };
   radiusKm?: number;
+  dataSource?: StoreDataSource;
 }
