@@ -52,10 +52,10 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/([a-c]\.tile\.openstreetmap\.org|[a-d]\.basemaps\.cartocdn\.com)\/.*/i,
+            urlPattern: /^https:\/\/(cyberjapandata\.gsi\.go\.jp|[a-c]\.tile\.openstreetmap\.org)\/.*/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'map-tiles',
+              cacheName: 'map-tiles-v2',
               expiration: {
                 maxEntries: 400,
                 maxAgeSeconds: 60 * 60 * 24 * 14,

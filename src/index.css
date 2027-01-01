@@ -32,8 +32,12 @@
 /* Custom Leaflet popup & controls styling */
 .leaflet-container {
   font-family: "DM Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
-  background-color: #efede8;
+  background-color: #f2f1ed;
   z-index: 0;
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.55) brightness(1.03) contrast(0.96);
 }
 
 .leaflet-popup-content-wrapper {

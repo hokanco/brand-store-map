@@ -292,12 +292,12 @@ export function StoreMap({
       zoomControl={false}
       className="h-full w-full"
     >
-      {/* Clean, low-clutter CartoDB Positron basemap (no API key required) */}
+      {/* Clean, API-key-free Japanese GSI Pale Map (国土地理院 淡色地図) */}
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-        subdomains="abcd"
-        maxZoom={20}
+        attribution='&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>'
+        url="https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"
+        maxZoom={18}
+        minZoom={5}
       />
 
       <ZoomControl position="topright" />
