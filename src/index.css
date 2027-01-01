@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --brand-ink: #18181b;
+  --brand-canvas: #f8f7f4;
+  --brand-surface: #ffffff;
+  --brand-border: #e4e2dc;
+  --brand-muted: #71717a;
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--brand-canvas);
+    color: var(--brand-ink);
+    font-family: "DM Sans", "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    accent-color: var(--brand-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Custom Leaflet popup & controls styling */
+.leaflet-container {
+  font-family: "DM Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  background-color: #efede8;
+  z-index: 0;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  padding: 0;
+  box-shadow: 0 12px 32px -6px rgba(24, 24, 27, 0.18), 0 2px 6px rgba(24, 24, 27, 0.08);
+  border: 1px solid rgba(24, 24, 27, 0.08);
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 240px;
+  max-width: 280px;
+}
+
+.leaflet-popup-close-button {
+  top: 10px !important;
+  right: 10px !important;
+  color: #52525b !important;
+  width: 26px !important;
+  height: 26px !important;
+  line-height: 24px !important;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(4px);
+  font-size: 18px !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.leaflet-popup-close-button:hover {
+  background: #f4f4f5 !important;
+  color: #18181b !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(24, 24, 27, 0.1) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(24, 24, 27, 0.08) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  color: #18181b !important;
+  border-bottom: 1px solid #e4e2dc !important;
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 16px !important;
+}
+
+.leaflet-control-zoom a:last-child {
+  border-bottom: none !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #f4f4f5 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(4px);
+  font-size: 10px !important;
+  color: #52525b !important;
+  border-radius: 6px 0 0 0;
+}
+
+/* Custom category pin icon */
+.store-pin {
+  background: transparent;
+  border: none;
+}
+
+.store-pin-inner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.28);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
+}
+
+.store-pin-inner::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.store-pin:hover .store-pin-inner,
+.store-pin-active .store-pin-inner {
+  transform: rotate(-45deg) scale(1.18);
+  box-shadow: 0 6px 18px rgba(24, 24, 27, 0.36);
+}
+
+/* User geolocation pulse */
+.user-location-pin {
+  background: transparent;
+  border: none;
+}
+
+.user-location-dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+}
+
+.user-location-dot::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background-color: rgba(37, 99, 235, 0.24);
+  animation: pulse-ring 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+/* Fallback for browsers without accent-color support */
+@supports not (accent-color: #18181b) {
+  .brand-checkbox {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .brand-checkbox-label {
+    position: relative;
+    padding-left: 1.85rem;
+  }
+
+  .brand-checkbox + span::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 1.5px solid #d4d4d8;
+    border-radius: 5px;
+    background: #ffffff;
+  }
+
+  .brand-checkbox:checked + span::before {
+    background: #18181b;
+    border-color: #18181b;
+  }
+
+  .brand-checkbox:checked + span::after {
+    content: "✓";
+    position: absolute;
+    left: 0.22rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+}
+
+/* Subtle custom scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+/* Horizontal pill scroll without visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Prevent duplicate clear button on input[type="search"] */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* Safe area padding for standalone PWA on mobile */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
