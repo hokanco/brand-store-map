@@ -347,9 +347,17 @@ export function App() {
                 <MapPin className="h-4.5 w-4.5" />
               </div>
               <div>
-                <h1 className="text-base font-bold tracking-tight text-zinc-900 leading-tight">
-                  BrandMap
-                </h1>
+                <div className="flex items-center gap-2">
+                  <h1 className="text-base font-bold tracking-tight text-zinc-900 leading-tight">
+                    BrandMap
+                  </h1>
+                  <span
+                    className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-500 tabular-nums"
+                    title={`バージョン ${__APP_VERSION__}`}
+                  >
+                    v{__APP_VERSION__}
+                  </span>
+                </div>
                 <p className="text-[11px] text-zinc-500">
                   ファッション・コスメ店舗マップ
                 </p>
@@ -435,6 +443,9 @@ export function App() {
             </span>
             <span className="text-sm font-bold tracking-tight text-zinc-900">
               BrandMap
+            </span>
+            <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-500 tabular-nums">
+              v{__APP_VERSION__}
             </span>
             <span className="rounded-full bg-zinc-900/8 px-2 py-0.5 text-[10px] font-semibold text-zinc-700 tabular-nums">
               {visibleStores.length}店舗
