@@ -1,67 +1,641 @@
 [
-  { "id": "urban-research-doors", "nameEn": "URBAN RESEARCH DOORS", "nameJa": "アーバンリサーチドアーズ", "category": "アパレル", "officialUrl": "https://www.urban-research.jp/shop/doors/", "zozoUrl": "https://zozo.jp/search/?p_keyv=URBAN+RESEARCH+DOORS" },
-  { "id": "lepsim", "nameEn": "LEPSIM", "nameJa": "レプシィム", "category": "アパレル", "officialUrl": "https://www.dot-st.com/lepsim/", "zozoUrl": "https://zozo.jp/search/?p_keyv=LEPSIM" },
-  { "id": "kbf", "nameEn": "KBF", "nameJa": "ケイビーエフ", "category": "アパレル", "officialUrl": "https://www.urban-research.jp/shop/kbf/", "zozoUrl": "https://zozo.jp/search/?p_keyv=KBF" },
-  { "id": "items-urbanresearch", "nameEn": "ITEMS URBANRESEARCH", "nameJa": "アイテムズ アーバンリサーチ", "category": "アパレル", "officialUrl": "https://www.urban-research.jp/shop/items/", "zozoUrl": "https://zozo.jp/search/?p_keyv=ITEMS+URBANRESEARCH" },
-  { "id": "gready-brilliant", "nameEn": "Gready Brilliant", "nameJa": "グレディブリリアン", "category": "アパレル", "officialUrl": "https://www.sekimiki-online.jp/greadybrilliant/", "zozoUrl": "https://zozo.jp/search/?p_keyv=Gready+Brilliant" },
-  { "id": "frames-ray-cassin", "nameEn": "frames RAY CASSIN", "nameJa": "フレームスレイカズン", "category": "アパレル", "officialUrl": "https://www.store-raycassin.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=frames+RAY+CASSIN" },
-  { "id": "oriental-traffic-by-yuri", "nameEn": "ORiental TRaffic by yuri", "nameJa": "オリエンタルトラフィックバイユリ", "category": "シューズ・バッグ", "officialUrl": "https://ec.wa-jp.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=ORiental+TRaffic+by+yuri" },
-  { "id": "urban-research", "nameEn": "URBAN RESEARCH", "nameJa": "アーバンリサーチ", "category": "アパレル", "officialUrl": "https://www.urban-research.jp/shop/urban-research/", "zozoUrl": "https://zozo.jp/search/?p_keyv=URBAN+RESEARCH" },
-  { "id": "studious", "nameEn": "STUDIOUS", "nameJa": "ステュディオス", "category": "アパレル", "officialUrl": "https://studious.co.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=STUDIOUS" },
-  { "id": "riziere", "nameEn": "riziere", "nameJa": "リジェール", "category": "キッズ", "officialUrl": "https://riziere.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=riziere" },
-  { "id": "city-tokyo", "nameEn": "CITY TOKYO", "nameJa": "シティトウキョウ", "category": "アパレル", "officialUrl": "https://city-tokyo.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=CITY+TOKYO" },
-  { "id": "anuke", "nameEn": "anuke", "nameJa": "アンヌーク", "category": "アパレル", "officialUrl": "https://anuke.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=anuke" },
-  { "id": "nano-universe", "nameEn": "NANO universe", "nameJa": "ナノユニバース", "category": "アパレル", "officialUrl": "https://store.nanouniverse.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=NANO+universe" },
-  { "id": "beauty-and-youth", "nameEn": "BEAUTY&YOUTH UNITED ARROWS", "nameJa": "ビューティーアンドユースユナイテッドアローズ", "category": "アパレル", "officialUrl": "https://store.united-arrows.co.jp/brand/by/", "zozoUrl": "https://zozo.jp/search/?p_keyv=BEAUTY%26YOUTH+UNITED+ARROWS" },
-  { "id": "luis", "nameEn": "Lui's", "nameJa": "ルイス", "category": "アパレル", "officialUrl": "https://www.palcloset.jp/luis/", "zozoUrl": "https://zozo.jp/search/?p_keyv=Lui%27s" },
-  { "id": "a-plus-tokyo", "nameEn": "A + TOKYO", "nameJa": "エープラストウキョウ", "category": "アパレル", "officialUrl": "https://aplustokyo.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=A+%2B+TOKYO" },
-  { "id": "sense-of-grace", "nameEn": "Sense of Grace", "nameJa": "センスオブグレース", "category": "ジュエリー・雑貨", "officialUrl": "https://www.senseofgrace.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=Sense+of+Grace" },
-  { "id": "oriental-traffic", "nameEn": "ORiental TRaffic", "nameJa": "オリエンタルトラフィック", "category": "シューズ・バッグ", "officialUrl": "https://ec.wa-jp.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=ORiental+TRaffic" },
-  { "id": "rope-picnic", "nameEn": "ROPE' PICNIC", "nameJa": "ロペピクニック", "category": "アパレル", "officialUrl": "https://www.junonline.jp/rope-picnic/", "zozoUrl": "https://zozo.jp/search/?p_keyv=ROPE%27+PICNIC" },
-  { "id": "odette-e-odile", "nameEn": "ODETTE E ODILE", "nameJa": "オデットエオディール", "category": "シューズ・バッグ", "officialUrl": "https://store.united-arrows.co.jp/brand/oeo/", "zozoUrl": "https://zozo.jp/search/?p_keyv=ODETTE+E+ODILE" },
-  { "id": "salon-adam-et-rope", "nameEn": "SALON adam et rope'", "nameJa": "サロン アダム エ ロペ", "category": "アパレル", "officialUrl": "https://www.junonline.jp/salon-adam-et-rope/", "zozoUrl": "https://zozo.jp/search/?p_keyv=SALON+adam+et+rope%27" },
-  { "id": "united-tokyo", "nameEn": "UNITED TOKYO", "nameJa": "ユナイテッドトウキョウ", "category": "アパレル", "officialUrl": "https://united-tokyo.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=UNITED+TOKYO" },
-  { "id": "green-label-relaxing", "nameEn": "green label relaxing", "nameJa": "グリーンレーベルリラクシング", "category": "アパレル", "officialUrl": "https://store.united-arrows.co.jp/brand/glr/", "zozoUrl": "https://zozo.jp/search/?p_keyv=green+label+relaxing" },
-  { "id": "beams-heart", "nameEn": "BEAMS HEART", "nameJa": "ビームスハート", "category": "アパレル", "officialUrl": "https://www.beams.co.jp/beamsheart/", "zozoUrl": "https://zozo.jp/search/?p_keyv=BEAMS+HEART" },
-  { "id": "guerlain", "nameEn": "GUERLAIN", "nameJa": "ゲラン", "category": "コスメ", "officialUrl": "https://www.guerlain.com/jp/ja-jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=GUERLAIN" },
-  { "id": "beams-japan", "nameEn": "BEAMS JAPAN", "nameJa": "ビームス ジャパン", "category": "ジュエリー・雑貨", "officialUrl": "https://www.beams.co.jp/beams_japan/", "zozoUrl": "https://zozo.jp/search/?p_keyv=BEAMS+JAPAN" },
-  { "id": "kastane", "nameEn": "Kastane", "nameJa": "カスタネ", "category": "アパレル", "officialUrl": "https://www.palcloset.jp/kastane/", "zozoUrl": "https://zozo.jp/search/?p_keyv=Kastane" },
-  { "id": "lacoste", "nameEn": "LACOSTE", "nameJa": "ラコステ", "category": "アパレル", "officialUrl": "https://www.lacoste.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=LACOSTE" },
-  { "id": "ete", "nameEn": "ete", "nameJa": "エテ", "category": "ジュエリー・雑貨", "officialUrl": "https://www.eteweb-shop.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=ete" },
-  { "id": "noir-de-poupee", "nameEn": "NOIR DE POUPEE", "nameJa": "ノワールドプーペ", "category": "ジュエリー・雑貨", "officialUrl": "https://noirdepoupee.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=NOIR+DE+POUPEE" },
-  { "id": "loeff", "nameEn": "LOEFF", "nameJa": "ロエフ", "category": "アパレル", "officialUrl": "https://store.united-arrows.co.jp/brand/loeff/", "zozoUrl": "https://zozo.jp/search/?p_keyv=LOEFF" },
-  { "id": "public-tokyo", "nameEn": "PUBLIC TOKYO", "nameJa": "パブリックトウキョウ", "category": "アパレル", "officialUrl": "https://public-tokyo.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=PUBLIC+TOKYO" },
-  { "id": "shu-uemura", "nameEn": "shu uemura", "nameJa": "シュウウエムラ", "category": "コスメ", "officialUrl": "https://www.shuuemura.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=shu+uemura" },
-  { "id": "the-yon", "nameEn": "THE YOn", "nameJa": "ザヨン", "category": "アパレル", "officialUrl": "https://theyon.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=THE+YOn" },
-  { "id": "todayful", "nameEn": "TODAYFUL", "nameJa": "トゥデイフル", "category": "アパレル", "officialUrl": "https://lifes-203.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=TODAYFUL" },
-  { "id": "la-maison-de-lyllis", "nameEn": "La Maison de Lyllis", "nameJa": "メゾンドリリス", "category": "ジュエリー・雑貨", "officialUrl": "https://lamaisondelyllis.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=La+Maison+de+Lyllis" },
-  { "id": "hare", "nameEn": "HARE", "nameJa": "ハレ", "category": "アパレル", "officialUrl": "https://www.dot-st.com/hare/", "zozoUrl": "https://zozo.jp/search/?p_keyv=HARE" },
-  { "id": "beams-mini", "nameEn": "BEAMS mini", "nameJa": "ビームスミニ", "category": "キッズ", "officialUrl": "https://www.beams.co.jp/beamsmini/", "zozoUrl": "https://zozo.jp/search/?p_keyv=BEAMS+mini" },
-  { "id": "sense-of-place", "nameEn": "SENSE OF PLACE by URBAN RESEARCH", "nameJa": "センスオブプレイスバイアーバンリサーチ", "category": "アパレル", "officialUrl": "https://www.urban-research.jp/shop/sense-of-place/", "zozoUrl": "https://zozo.jp/search/?p_keyv=SENSE+OF+PLACE" },
-  { "id": "ameri", "nameEn": "Ameri", "nameJa": "アメリ", "category": "アパレル", "officialUrl": "https://amerivintage.co.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=Ameri" },
-  { "id": "things-that-matter", "nameEn": "THINGS THAT MATTER", "nameJa": "シングス ザット マター", "category": "アパレル", "officialUrl": "https://thingsthatmatter.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=THINGS+THAT+MATTER" },
-  { "id": "clane", "nameEn": "CLANE", "nameJa": "クラネ", "category": "アパレル", "officialUrl": "https://clane-design.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=CLANE" },
-  { "id": "adam-et-rope", "nameEn": "ADAM ET ROPE'", "nameJa": "アダムエロペ", "category": "アパレル", "officialUrl": "https://www.junonline.jp/adam-et-rope/", "zozoUrl": "https://zozo.jp/search/?p_keyv=ADAM+ET+ROPE%27" },
-  { "id": "cui-cui", "nameEn": "cui-cui", "nameJa": "キュイキュイ", "category": "ジュエリー・雑貨", "officialUrl": "https://cui-cui.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=cui-cui" },
-  { "id": "leinwande", "nameEn": "leinwande", "nameJa": "ラインヴァンド", "category": "アパレル", "officialUrl": "https://leinwande.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=leinwande" },
-  { "id": "apres-les-cours", "nameEn": "apres les cours", "nameJa": "アプレレクール", "category": "キッズ", "officialUrl": "https://fo-online.jp/apreslescours/", "zozoUrl": "https://zozo.jp/search/?p_keyv=apres+les+cours" },
-  { "id": "fray-id", "nameEn": "FRAY I.D", "nameJa": "フレイアイディー", "category": "アパレル", "officialUrl": "https://fray-id.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=FRAY+I.D" },
-  { "id": "osaji", "nameEn": "OSAJI", "nameJa": "オサジ", "category": "コスメ", "officialUrl": "https://osaji.net/", "zozoUrl": "https://zozo.jp/search/?p_keyv=OSAJI" },
-  { "id": "credona", "nameEn": "CREDONA", "nameJa": "クレドナ", "category": "アパレル", "officialUrl": "https://credona.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=CREDONA" },
-  { "id": "cheriella", "nameEn": "cheriella", "nameJa": "シェリエラ", "category": "アパレル", "officialUrl": "https://www.palcloset.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=cheriella" },
-  { "id": "corners", "nameEn": "CORNERS", "nameJa": "コーナーズ", "category": "アパレル", "officialUrl": "https://www.dot-st.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=CORNERS" },
-  { "id": "ships-any", "nameEn": "SHIPS any", "nameJa": "シップス エニィ", "category": "アパレル", "officialUrl": "https://www.shipsltd.co.jp/label/shipsany/", "zozoUrl": "https://zozo.jp/search/?p_keyv=SHIPS+any" },
-  { "id": "slobe-iena", "nameEn": "SLOBE IENA", "nameJa": "スローブイエナ", "category": "アパレル", "officialUrl": "https://baycrews.jp/brand/detail/slobe", "zozoUrl": "https://zozo.jp/search/?p_keyv=SLOBE+IENA" },
-  { "id": "mardi-mercredi", "nameEn": "Mardi Mercredi", "nameJa": "マルディメクルディ", "category": "アパレル", "officialUrl": "https://mardimercredi.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=Mardi+Mercredi" },
-  { "id": "drc-branshes", "nameEn": "DRC branshes", "nameJa": "ディーアールシーブランシェス", "category": "キッズ", "officialUrl": "https://www.branshes.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=branshes" },
-  { "id": "lowrys-farm", "nameEn": "LOWRYS FARM", "nameJa": "ローリーズファーム", "category": "アパレル", "officialUrl": "https://www.dot-st.com/lowrysfarm/", "zozoUrl": "https://zozo.jp/search/?p_keyv=LOWRYS+FARM" },
-  { "id": "united-arrows", "nameEn": "UNITED ARROWS", "nameJa": "ユナイテッドアローズ", "category": "アパレル", "officialUrl": "https://store.united-arrows.co.jp/brand/ua/", "zozoUrl": "https://zozo.jp/search/?p_keyv=UNITED+ARROWS" },
-  { "id": "emmel-refines", "nameEn": "EMMEL REFINES", "nameJa": "エメルリファインズ", "category": "アパレル", "officialUrl": "https://store.united-arrows.co.jp/brand/em/", "zozoUrl": "https://zozo.jp/search/?p_keyv=EMMEL+REFINES" },
-  { "id": "petit-main", "nameEn": "petit main", "nameJa": "プティマイン", "category": "キッズ", "officialUrl": "https://www.narumiya-online.jp/shop/brand/18/", "zozoUrl": "https://zozo.jp/search/?p_keyv=petit+main" },
-  { "id": "loccitane", "nameEn": "L'OCCITANE", "nameJa": "ロクシタン", "category": "コスメ", "officialUrl": "https://jp.loccitane.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=L%27OCCITANE" },
-  { "id": "ray-beams", "nameEn": "Ray BEAMS", "nameJa": "レイビームス", "category": "アパレル", "officialUrl": "https://www.beams.co.jp/raybeams/", "zozoUrl": "https://zozo.jp/search/?p_keyv=Ray+BEAMS" },
-  { "id": "samansa-mos2-lagom", "nameEn": "Samansa Mos2 Lagom", "nameJa": "サマンサモスモスラーゴム", "category": "キッズ", "officialUrl": "https://www.canshop.jp/lagom/", "zozoUrl": "https://zozo.jp/search/?p_keyv=Samansa+Mos2+Lagom" },
-  { "id": "maison-special", "nameEn": "MAISON SPECIAL", "nameJa": "メゾンスペシャル", "category": "アパレル", "officialUrl": "https://maisonspecial.co.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=MAISON+SPECIAL" },
-  { "id": "agete", "nameEn": "agete", "nameJa": "アガット", "category": "ジュエリー・雑貨", "officialUrl": "https://agete.com/", "zozoUrl": "https://zozo.jp/search/?p_keyv=agete" },
-  { "id": "hunter", "nameEn": "HUNTER", "nameJa": "ハンター", "category": "シューズ・バッグ", "officialUrl": "https://hunterboots.co.jp/", "zozoUrl": "https://zozo.jp/search/?p_keyv=HUNTER" }
+  {
+    "id": "urban-research-doors",
+    "nameEn": "URBAN RESEARCH DOORS",
+    "nameJa": "アーバンリサーチドアーズ",
+    "category": "アパレル",
+    "officialUrl": "https://www.urban-research.jp/shop/doors/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=URBAN+RESEARCH+DOORS",
+    "group": "my-fashion"
+  },
+  {
+    "id": "lepsim",
+    "nameEn": "LEPSIM",
+    "nameJa": "レプシィム",
+    "category": "アパレル",
+    "officialUrl": "https://www.dot-st.com/lepsim/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=LEPSIM",
+    "group": "my-fashion"
+  },
+  {
+    "id": "kbf",
+    "nameEn": "KBF",
+    "nameJa": "ケイビーエフ",
+    "category": "アパレル",
+    "officialUrl": "https://www.urban-research.jp/shop/kbf/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=KBF",
+    "group": "my-fashion"
+  },
+  {
+    "id": "items-urbanresearch",
+    "nameEn": "ITEMS URBANRESEARCH",
+    "nameJa": "アイテムズ アーバンリサーチ",
+    "category": "アパレル",
+    "officialUrl": "https://www.urban-research.jp/shop/items/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=ITEMS+URBANRESEARCH",
+    "group": "my-fashion"
+  },
+  {
+    "id": "gready-brilliant",
+    "nameEn": "Gready Brilliant",
+    "nameJa": "グレディブリリアン",
+    "category": "アパレル",
+    "officialUrl": "https://www.sekimiki-online.jp/greadybrilliant/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=Gready+Brilliant",
+    "group": "my-fashion"
+  },
+  {
+    "id": "frames-ray-cassin",
+    "nameEn": "frames RAY CASSIN",
+    "nameJa": "フレームスレイカズン",
+    "category": "アパレル",
+    "officialUrl": "https://www.store-raycassin.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=frames+RAY+CASSIN",
+    "group": "my-fashion"
+  },
+  {
+    "id": "oriental-traffic-by-yuri",
+    "nameEn": "ORiental TRaffic by yuri",
+    "nameJa": "オリエンタルトラフィックバイユリ",
+    "category": "シューズ・バッグ",
+    "officialUrl": "https://ec.wa-jp.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=ORiental+TRaffic+by+yuri",
+    "group": "my-fashion"
+  },
+  {
+    "id": "urban-research",
+    "nameEn": "URBAN RESEARCH",
+    "nameJa": "アーバンリサーチ",
+    "category": "アパレル",
+    "officialUrl": "https://www.urban-research.jp/shop/urban-research/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=URBAN+RESEARCH",
+    "group": "my-fashion"
+  },
+  {
+    "id": "studious",
+    "nameEn": "STUDIOUS",
+    "nameJa": "ステュディオス",
+    "category": "アパレル",
+    "officialUrl": "https://studious.co.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=STUDIOUS",
+    "group": "my-fashion"
+  },
+  {
+    "id": "riziere",
+    "nameEn": "riziere",
+    "nameJa": "リジェール",
+    "category": "キッズ",
+    "officialUrl": "https://riziere.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=riziere",
+    "group": "kids"
+  },
+  {
+    "id": "city-tokyo",
+    "nameEn": "CITY TOKYO",
+    "nameJa": "シティトウキョウ",
+    "category": "アパレル",
+    "officialUrl": "https://city-tokyo.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=CITY+TOKYO",
+    "group": "my-fashion"
+  },
+  {
+    "id": "anuke",
+    "nameEn": "anuke",
+    "nameJa": "アンヌーク",
+    "category": "アパレル",
+    "officialUrl": "https://anuke.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=anuke",
+    "group": "my-fashion"
+  },
+  {
+    "id": "nano-universe",
+    "nameEn": "NANO universe",
+    "nameJa": "ナノユニバース",
+    "category": "アパレル",
+    "officialUrl": "https://store.nanouniverse.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=NANO+universe",
+    "group": "my-fashion"
+  },
+  {
+    "id": "beauty-and-youth",
+    "nameEn": "BEAUTY&YOUTH UNITED ARROWS",
+    "nameJa": "ビューティーアンドユースユナイテッドアローズ",
+    "category": "アパレル",
+    "officialUrl": "https://store.united-arrows.co.jp/brand/by/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=BEAUTY%26YOUTH+UNITED+ARROWS",
+    "group": "my-fashion"
+  },
+  {
+    "id": "luis",
+    "nameEn": "Lui's",
+    "nameJa": "ルイス",
+    "category": "アパレル",
+    "officialUrl": "https://www.palcloset.jp/luis/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=Lui%27s",
+    "group": "my-fashion"
+  },
+  {
+    "id": "a-plus-tokyo",
+    "nameEn": "A + TOKYO",
+    "nameJa": "エープラストウキョウ",
+    "category": "アパレル",
+    "officialUrl": "https://aplustokyo.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=A+%2B+TOKYO",
+    "group": "my-fashion"
+  },
+  {
+    "id": "sense-of-grace",
+    "nameEn": "Sense of Grace",
+    "nameJa": "センスオブグレース",
+    "category": "ジュエリー・雑貨",
+    "officialUrl": "https://www.senseofgrace.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=Sense+of+Grace",
+    "group": "my-fashion"
+  },
+  {
+    "id": "oriental-traffic",
+    "nameEn": "ORiental TRaffic",
+    "nameJa": "オリエンタルトラフィック",
+    "category": "シューズ・バッグ",
+    "officialUrl": "https://ec.wa-jp.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=ORiental+TRaffic",
+    "group": "my-fashion"
+  },
+  {
+    "id": "rope-picnic",
+    "nameEn": "ROPE' PICNIC",
+    "nameJa": "ロペピクニック",
+    "category": "アパレル",
+    "officialUrl": "https://www.junonline.jp/rope-picnic/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=ROPE%27+PICNIC",
+    "group": "my-fashion"
+  },
+  {
+    "id": "odette-e-odile",
+    "nameEn": "ODETTE E ODILE",
+    "nameJa": "オデットエオディール",
+    "category": "シューズ・バッグ",
+    "officialUrl": "https://store.united-arrows.co.jp/brand/oeo/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=ODETTE+E+ODILE",
+    "group": "my-fashion"
+  },
+  {
+    "id": "salon-adam-et-rope",
+    "nameEn": "SALON adam et rope'",
+    "nameJa": "サロン アダム エ ロペ",
+    "category": "アパレル",
+    "officialUrl": "https://www.junonline.jp/salon-adam-et-rope/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=SALON+adam+et+rope%27",
+    "group": "my-fashion"
+  },
+  {
+    "id": "united-tokyo",
+    "nameEn": "UNITED TOKYO",
+    "nameJa": "ユナイテッドトウキョウ",
+    "category": "アパレル",
+    "officialUrl": "https://united-tokyo.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=UNITED+TOKYO",
+    "group": "my-fashion"
+  },
+  {
+    "id": "green-label-relaxing",
+    "nameEn": "green label relaxing",
+    "nameJa": "グリーンレーベルリラクシング",
+    "category": "アパレル",
+    "officialUrl": "https://store.united-arrows.co.jp/brand/glr/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=green+label+relaxing",
+    "group": "my-fashion"
+  },
+  {
+    "id": "beams-heart",
+    "nameEn": "BEAMS HEART",
+    "nameJa": "ビームスハート",
+    "category": "アパレル",
+    "officialUrl": "https://www.beams.co.jp/beamsheart/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=BEAMS+HEART",
+    "group": "my-fashion"
+  },
+  {
+    "id": "guerlain",
+    "nameEn": "GUERLAIN",
+    "nameJa": "ゲラン",
+    "category": "コスメ",
+    "officialUrl": "https://www.guerlain.com/jp/ja-jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=GUERLAIN",
+    "group": "cosmetics"
+  },
+  {
+    "id": "beams-japan",
+    "nameEn": "BEAMS JAPAN",
+    "nameJa": "ビームス ジャパン",
+    "category": "ジュエリー・雑貨",
+    "officialUrl": "https://www.beams.co.jp/beams_japan/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=BEAMS+JAPAN",
+    "group": "my-fashion"
+  },
+  {
+    "id": "kastane",
+    "nameEn": "Kastane",
+    "nameJa": "カスタネ",
+    "category": "アパレル",
+    "officialUrl": "https://www.palcloset.jp/kastane/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=Kastane",
+    "group": "my-fashion"
+  },
+  {
+    "id": "lacoste",
+    "nameEn": "LACOSTE",
+    "nameJa": "ラコステ",
+    "category": "アパレル",
+    "officialUrl": "https://www.lacoste.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=LACOSTE",
+    "group": "my-fashion"
+  },
+  {
+    "id": "ete",
+    "nameEn": "ete",
+    "nameJa": "エテ",
+    "category": "ジュエリー・雑貨",
+    "officialUrl": "https://www.eteweb-shop.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=ete",
+    "group": "my-fashion"
+  },
+  {
+    "id": "noir-de-poupee",
+    "nameEn": "NOIR DE POUPEE",
+    "nameJa": "ノワールドプーペ",
+    "category": "ジュエリー・雑貨",
+    "officialUrl": "https://noirdepoupee.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=NOIR+DE+POUPEE",
+    "group": "my-fashion"
+  },
+  {
+    "id": "loeff",
+    "nameEn": "LOEFF",
+    "nameJa": "ロエフ",
+    "category": "アパレル",
+    "officialUrl": "https://store.united-arrows.co.jp/brand/loeff/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=LOEFF",
+    "group": "my-fashion"
+  },
+  {
+    "id": "public-tokyo",
+    "nameEn": "PUBLIC TOKYO",
+    "nameJa": "パブリックトウキョウ",
+    "category": "アパレル",
+    "officialUrl": "https://public-tokyo.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=PUBLIC+TOKYO",
+    "group": "my-fashion"
+  },
+  {
+    "id": "shu-uemura",
+    "nameEn": "shu uemura",
+    "nameJa": "シュウウエムラ",
+    "category": "コスメ",
+    "officialUrl": "https://www.shuuemura.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=shu+uemura",
+    "group": "cosmetics"
+  },
+  {
+    "id": "the-yon",
+    "nameEn": "THE YOn",
+    "nameJa": "ザヨン",
+    "category": "アパレル",
+    "officialUrl": "https://theyon.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=THE+YOn",
+    "group": "my-fashion"
+  },
+  {
+    "id": "todayful",
+    "nameEn": "TODAYFUL",
+    "nameJa": "トゥデイフル",
+    "category": "アパレル",
+    "officialUrl": "https://lifes-203.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=TODAYFUL",
+    "group": "my-fashion"
+  },
+  {
+    "id": "la-maison-de-lyllis",
+    "nameEn": "La Maison de Lyllis",
+    "nameJa": "メゾンドリリス",
+    "category": "ジュエリー・雑貨",
+    "officialUrl": "https://lamaisondelyllis.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=La+Maison+de+Lyllis",
+    "group": "my-fashion"
+  },
+  {
+    "id": "hare",
+    "nameEn": "HARE",
+    "nameJa": "ハレ",
+    "category": "アパレル",
+    "officialUrl": "https://www.dot-st.com/hare/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=HARE",
+    "group": "my-fashion"
+  },
+  {
+    "id": "beams-mini",
+    "nameEn": "BEAMS mini",
+    "nameJa": "ビームスミニ",
+    "category": "キッズ",
+    "officialUrl": "https://www.beams.co.jp/beamsmini/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=BEAMS+mini",
+    "group": "kids"
+  },
+  {
+    "id": "sense-of-place",
+    "nameEn": "SENSE OF PLACE by URBAN RESEARCH",
+    "nameJa": "センスオブプレイスバイアーバンリサーチ",
+    "category": "アパレル",
+    "officialUrl": "https://www.urban-research.jp/shop/sense-of-place/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=SENSE+OF+PLACE",
+    "group": "my-fashion"
+  },
+  {
+    "id": "ameri",
+    "nameEn": "Ameri",
+    "nameJa": "アメリ",
+    "category": "アパレル",
+    "officialUrl": "https://amerivintage.co.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=Ameri",
+    "group": "my-fashion"
+  },
+  {
+    "id": "things-that-matter",
+    "nameEn": "THINGS THAT MATTER",
+    "nameJa": "シングス ザット マター",
+    "category": "アパレル",
+    "officialUrl": "https://thingsthatmatter.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=THINGS+THAT+MATTER",
+    "group": "my-fashion"
+  },
+  {
+    "id": "clane",
+    "nameEn": "CLANE",
+    "nameJa": "クラネ",
+    "category": "アパレル",
+    "officialUrl": "https://clane-design.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=CLANE",
+    "group": "my-fashion"
+  },
+  {
+    "id": "adam-et-rope",
+    "nameEn": "ADAM ET ROPE'",
+    "nameJa": "アダムエロペ",
+    "category": "アパレル",
+    "officialUrl": "https://www.junonline.jp/adam-et-rope/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=ADAM+ET+ROPE%27",
+    "group": "my-fashion"
+  },
+  {
+    "id": "cui-cui",
+    "nameEn": "cui-cui",
+    "nameJa": "キュイキュイ",
+    "category": "ジュエリー・雑貨",
+    "officialUrl": "https://cui-cui.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=cui-cui",
+    "group": "my-fashion"
+  },
+  {
+    "id": "leinwande",
+    "nameEn": "leinwande",
+    "nameJa": "ラインヴァンド",
+    "category": "アパレル",
+    "officialUrl": "https://leinwande.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=leinwande",
+    "group": "my-fashion"
+  },
+  {
+    "id": "apres-les-cours",
+    "nameEn": "apres les cours",
+    "nameJa": "アプレレクール",
+    "category": "キッズ",
+    "officialUrl": "https://fo-online.jp/apreslescours/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=apres+les+cours",
+    "group": "kids"
+  },
+  {
+    "id": "fray-id",
+    "nameEn": "FRAY I.D",
+    "nameJa": "フレイアイディー",
+    "category": "アパレル",
+    "officialUrl": "https://fray-id.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=FRAY+I.D",
+    "group": "my-fashion"
+  },
+  {
+    "id": "osaji",
+    "nameEn": "OSAJI",
+    "nameJa": "オサジ",
+    "category": "コスメ",
+    "officialUrl": "https://osaji.net/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=OSAJI",
+    "group": "cosmetics"
+  },
+  {
+    "id": "credona",
+    "nameEn": "CREDONA",
+    "nameJa": "クレドナ",
+    "category": "アパレル",
+    "officialUrl": "https://credona.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=CREDONA",
+    "group": "my-fashion"
+  },
+  {
+    "id": "cheriella",
+    "nameEn": "cheriella",
+    "nameJa": "シェリエラ",
+    "category": "アパレル",
+    "officialUrl": "https://www.palcloset.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=cheriella",
+    "group": "my-fashion"
+  },
+  {
+    "id": "corners",
+    "nameEn": "CORNERS",
+    "nameJa": "コーナーズ",
+    "category": "アパレル",
+    "officialUrl": "https://www.dot-st.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=CORNERS",
+    "group": "my-fashion"
+  },
+  {
+    "id": "ships-any",
+    "nameEn": "SHIPS any",
+    "nameJa": "シップス エニィ",
+    "category": "アパレル",
+    "officialUrl": "https://www.shipsltd.co.jp/label/shipsany/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=SHIPS+any",
+    "group": "my-fashion"
+  },
+  {
+    "id": "slobe-iena",
+    "nameEn": "SLOBE IENA",
+    "nameJa": "スローブイエナ",
+    "category": "アパレル",
+    "officialUrl": "https://baycrews.jp/brand/detail/slobe",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=SLOBE+IENA",
+    "group": "my-fashion"
+  },
+  {
+    "id": "mardi-mercredi",
+    "nameEn": "Mardi Mercredi",
+    "nameJa": "マルディメクルディ",
+    "category": "アパレル",
+    "officialUrl": "https://mardimercredi.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=Mardi+Mercredi",
+    "group": "my-fashion"
+  },
+  {
+    "id": "drc-branshes",
+    "nameEn": "DRC branshes",
+    "nameJa": "ディーアールシーブランシェス",
+    "category": "キッズ",
+    "officialUrl": "https://www.branshes.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=branshes",
+    "group": "kids"
+  },
+  {
+    "id": "lowrys-farm",
+    "nameEn": "LOWRYS FARM",
+    "nameJa": "ローリーズファーム",
+    "category": "アパレル",
+    "officialUrl": "https://www.dot-st.com/lowrysfarm/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=LOWRYS+FARM",
+    "group": "my-fashion"
+  },
+  {
+    "id": "united-arrows",
+    "nameEn": "UNITED ARROWS",
+    "nameJa": "ユナイテッドアローズ",
+    "category": "アパレル",
+    "officialUrl": "https://store.united-arrows.co.jp/brand/ua/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=UNITED+ARROWS",
+    "group": "my-fashion"
+  },
+  {
+    "id": "emmel-refines",
+    "nameEn": "EMMEL REFINES",
+    "nameJa": "エメルリファインズ",
+    "category": "アパレル",
+    "officialUrl": "https://store.united-arrows.co.jp/brand/em/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=EMMEL+REFINES",
+    "group": "my-fashion"
+  },
+  {
+    "id": "petit-main",
+    "nameEn": "petit main",
+    "nameJa": "プティマイン",
+    "category": "キッズ",
+    "officialUrl": "https://www.narumiya-online.jp/shop/brand/18/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=petit+main",
+    "group": "kids"
+  },
+  {
+    "id": "loccitane",
+    "nameEn": "L'OCCITANE",
+    "nameJa": "ロクシタン",
+    "category": "コスメ",
+    "officialUrl": "https://jp.loccitane.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=L%27OCCITANE",
+    "group": "cosmetics"
+  },
+  {
+    "id": "ray-beams",
+    "nameEn": "Ray BEAMS",
+    "nameJa": "レイビームス",
+    "category": "アパレル",
+    "officialUrl": "https://www.beams.co.jp/raybeams/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=Ray+BEAMS",
+    "group": "my-fashion"
+  },
+  {
+    "id": "samansa-mos2-lagom",
+    "nameEn": "Samansa Mos2 Lagom",
+    "nameJa": "サマンサモスモスラーゴム",
+    "category": "キッズ",
+    "officialUrl": "https://www.canshop.jp/lagom/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=Samansa+Mos2+Lagom",
+    "group": "kids"
+  },
+  {
+    "id": "maison-special",
+    "nameEn": "MAISON SPECIAL",
+    "nameJa": "メゾンスペシャル",
+    "category": "アパレル",
+    "officialUrl": "https://maisonspecial.co.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=MAISON+SPECIAL",
+    "group": "my-fashion"
+  },
+  {
+    "id": "agete",
+    "nameEn": "agete",
+    "nameJa": "アガット",
+    "category": "ジュエリー・雑貨",
+    "officialUrl": "https://agete.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=agete",
+    "group": "my-fashion"
+  },
+  {
+    "id": "hunter",
+    "nameEn": "HUNTER",
+    "nameJa": "ハンター",
+    "category": "シューズ・バッグ",
+    "officialUrl": "https://hunterboots.co.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=HUNTER",
+    "group": "my-fashion"
+  },
+  {
+    "id": "actus",
+    "nameEn": "ACTUS",
+    "nameJa": "アクタス",
+    "category": "インテリア",
+    "group": "interior",
+    "officialUrl": "https://www.actus-interior.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=ACTUS"
+  },
+  {
+    "id": "unico",
+    "nameEn": "unico",
+    "nameJa": "ウニコ",
+    "category": "インテリア",
+    "group": "interior",
+    "officialUrl": "https://www.unico-fan.co.jp/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=unico"
+  },
+  {
+    "id": "idee",
+    "nameEn": "IDÉE",
+    "nameJa": "イデー",
+    "category": "インテリア",
+    "group": "interior",
+    "officialUrl": "https://www.idee-online.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=IDEE"
+  },
+  {
+    "id": "francfranc",
+    "nameEn": "Francfranc",
+    "nameJa": "フランフラン",
+    "category": "インテリア",
+    "group": "interior",
+    "officialUrl": "https://francfranc.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=Francfranc"
+  },
+  {
+    "id": "keyuca",
+    "nameEn": "KEYUCA",
+    "nameJa": "ケユカ",
+    "category": "インテリア",
+    "group": "interior",
+    "officialUrl": "https://www.keyuca.com/",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=KEYUCA"
+  },
+  {
+    "id": "muji",
+    "nameEn": "MUJI",
+    "nameJa": "無印良品",
+    "category": "インテリア",
+    "group": "interior",
+    "officialUrl": "https://www.muji.com/jp/ja/store",
+    "zozoUrl": "https://zozo.jp/search/?p_keyv=MUJI"
+  }
 ]

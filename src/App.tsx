@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Crosshair,
   Download,
+  Flag,
   List,
   Loader2,
   MapPin,
@@ -20,12 +21,14 @@ import {
   type StoreListItem,
 } from './components/StoreListPanel';
 import { StoreMap, type MapFlyTarget } from './components/StoreMap';
+import { DestinationPicker } from './components/DestinationPicker';
 import {
   fetchStores,
   getActiveDataSource,
   getMockStoreCountsByBrand,
 } from './services/storeService';
-import type { Brand, Store } from './types';
+import type { Brand, BrandGroup, DestinationPlace, Store } from './types';
+import { BRAND_GROUP_LIST } from './utils/category';
 import { usePwaInstall } from './hooks/usePwaInstall';
 import {
   calculateDistanceKm,
@@ -35,13 +38,9 @@ import {
 
 const BRANDS = brandsData as Brand[];
 
-const AREA_PRESETS = [
-  { label: '東京・渋谷', lat: 35.6762, lng: 139.7285, zoom: 13 },
-  { label: '横浜', lat: 35.485, lng: 139.603, zoom: 12 },
-  { label: '大阪', lat: 34.688, lng: 135.498, zoom: 13 },
-] as const;
-
+type GroupFilter = 'all' | BrandGroup;
 type PanelTab = 'brands' | 'stores';
+type ReferenceMode = 'current' | 'destination';
 
 /** ひらがなをカタカナに正規化してインクリメンタルサーチの精度を高める */
 function normalizeQuery(text: string): string {
@@ -55,6 +54,7 @@ function normalizeQuery(text: string): string {
 }
 
 export function App() {
+  const [activeGroup, setActiveGroup] = useState<GroupFilter>('all');
   const [selectedBrandIds, setSelectedBrandIds] = useState<Set<string>>(
     () => new Set(BRANDS.map((b) => b.id))
   );
@@ -72,11 +72,15 @@ export function App() {
   // Mobile bottom sheet drawer state
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  // Geolocation state
+  // Geolocation & Destination state
   const [userLocation, setUserLocation] = useState<{
     lat: number;
     lng: number;
   } | null>(null);
+  const [destination, setDestination] = useState<DestinationPlace | null>(null);
+  const [referenceMode, setReferenceMode] = useState<ReferenceMode>('current');
+  const [isDestinationOpen, setIsDestinationOpen] = useState(false);
+
   const [isLocating, setIsLocating] = useState(false);
   const [locationNotice, setLocationNotice] = useState<string | null>(null);
   const [flyTarget, setFlyTarget] = useState<MapFlyTarget | null>(null);
@@ -95,11 +99,16 @@ export function App() {
     return map;
   }, []);
 
+  const groupBrands = useMemo(() => {
+    if (activeGroup === 'all') return BRANDS;
+    return BRANDS.filter((b) => b.group === activeGroup);
+  }, [activeGroup]);
+
   const storeCountsByBrand = useMemo(() => getMockStoreCountsByBrand(), []);
 
   const filteredBrands = useMemo(() => {
     const normalized = normalizeQuery(searchQuery);
-    return BRANDS.filter((brand) => {
+    return groupBrands.filter((brand) => {
       if (activeCategory !== 'すべて' && brand.category !== activeCategory) {
         return false;
       }
@@ -108,7 +117,30 @@ export function App() {
       const ja = normalizeQuery(brand.nameJa);
       return en.includes(normalized) || ja.includes(normalized);
     });
-  }, [searchQuery, activeCategory]);
+  }, [groupBrands, searchQuery, activeCategory]);
+
+  // Active distance reference point (行き先 or 現在地)
+  const referencePoint = useMemo(() => {
+    if (referenceMode === 'destination' && destination) {
+      return { lat: destination.lat, lng: destination.lng };
+    }
+    if (userLocation) {
+      return userLocation;
+    }
+    if (destination) {
+      return { lat: destination.lat, lng: destination.lng };
+    }
+    return null;
+  }, [referenceMode, destination, userLocation]);
+
+  const distanceReferenceLabel: '現在地' | '行き先' =
+    referenceMode === 'destination' && destination
+      ? '行き先'
+      : userLocation
+        ? '現在地'
+        : destination
+          ? '行き先'
+          : '現在地';
 
   // Fetch stores via storeService abstraction layer whenever selected brands change
   useEffect(() => {
@@ -141,33 +173,40 @@ export function App() {
   }, [selectedBrandIds]);
 
   const visibleStores: StoreListItem[] = useMemo(() => {
-    const filtered =
-      activeCategory === 'すべて'
-        ? stores
-        : stores.filter((store) => {
-            const brand = brandMap.get(store.brandId);
-            return brand?.category === activeCategory;
-          });
+    const filtered = stores.filter((store) => {
+      const brand = brandMap.get(store.brandId);
+      if (activeGroup !== 'all' && brand?.group !== activeGroup) {
+        return false;
+      }
+      if (activeCategory !== 'すべて' && brand?.category !== activeCategory) {
+        return false;
+      }
+      return true;
+    });
 
     const withDistance: StoreListItem[] = filtered.map((store) => ({
       ...store,
-      distanceKm: userLocation
-        ? calculateDistanceKm(userLocation, { lat: store.lat, lng: store.lng })
+      distanceKm: referencePoint
+        ? calculateDistanceKm(referencePoint, {
+            lat: store.lat,
+            lng: store.lng,
+          })
         : null,
     }));
 
-    if (userLocation) {
+    if (referencePoint) {
       withDistance.sort(
         (a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity)
       );
     }
 
     return withDistance;
-  }, [stores, activeCategory, brandMap, userLocation]);
+  }, [stores, activeGroup, activeCategory, brandMap, referencePoint]);
 
   const nearestStore = useMemo(
-    () => (userLocation && visibleStores.length > 0 ? visibleStores[0] : null),
-    [userLocation, visibleStores]
+    () =>
+      referencePoint && visibleStores.length > 0 ? visibleStores[0] : null,
+    [referencePoint, visibleStores]
   );
 
   // Online / offline listeners
@@ -224,6 +263,7 @@ export function App() {
             lng: position.coords.longitude,
           };
           setUserLocation(coords);
+          setReferenceMode('current');
           flyTo(coords.lat, coords.lng, 14);
           setIsLocating(false);
           setLocationNotice('現在地へズームしました');
@@ -250,6 +290,12 @@ export function App() {
     requestLocation(true);
   }, [requestLocation]);
 
+  const handleGroupChange = useCallback((group: GroupFilter) => {
+    setActiveGroup(group);
+    setActiveCategory('すべて');
+    setSelectedStoreId(null);
+  }, []);
+
   const handleToggleBrand = useCallback((brandId: string) => {
     setSelectedBrandIds((prev) => {
       const next = new Set(prev);
@@ -274,7 +320,9 @@ export function App() {
 
   const handleClearAll = useCallback(() => {
     const isFiltered =
-      searchQuery.trim().length > 0 || activeCategory !== 'すべて';
+      activeGroup !== 'all' ||
+      searchQuery.trim().length > 0 ||
+      activeCategory !== 'すべて';
     if (!isFiltered) {
       setSelectedBrandIds(new Set());
       return;
@@ -286,7 +334,7 @@ export function App() {
       }
       return next;
     });
-  }, [filteredBrands, searchQuery, activeCategory]);
+  }, [activeGroup, filteredBrands, searchQuery, activeCategory]);
 
   const handleSelectStore = useCallback(
     (store: StoreListItem) => {
@@ -298,7 +346,84 @@ export function App() {
     [flyTo]
   );
 
+  const handleSelectDestination = useCallback(
+    (place: DestinationPlace) => {
+      setDestination(place);
+      setReferenceMode('destination');
+      flyTo(place.lat, place.lng, 14);
+      setLocationNotice(`行き先「${place.label}」に設定しました`);
+    },
+    [flyTo]
+  );
+
+  const handleClearDestination = useCallback(() => {
+    setDestination(null);
+    setReferenceMode('current');
+    if (userLocation) {
+      flyTo(userLocation.lat, userLocation.lng, 14);
+    }
+    setLocationNotice('行き先を解除しました');
+  }, [userLocation, flyTo]);
+
   const activeDataSource = getActiveDataSource();
+
+  const renderGroupSwitcher = (compact = false) => (
+    <div
+      className={
+        compact
+          ? 'no-scrollbar pointer-events-auto flex items-center gap-1.5 overflow-x-auto pb-0.5'
+          : 'flex flex-wrap gap-1.5 border-b border-[#e4e2dc] bg-white px-3 py-2.5'
+      }
+      role="tablist"
+      aria-label="ブランドグループ切替"
+    >
+      <button
+        type="button"
+        role="tab"
+        aria-selected={activeGroup === 'all'}
+        onClick={() => handleGroupChange('all')}
+        className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+          compact ? 'shadow-sm backdrop-blur-md' : ''
+        } ${
+          activeGroup === 'all'
+            ? 'border-zinc-900 bg-zinc-900 text-white'
+            : compact
+              ? 'border-zinc-900/10 bg-white/94 text-zinc-700 hover:bg-white'
+              : 'border-[#e4e2dc] bg-[#f8f7f4] text-zinc-600 hover:border-zinc-400 hover:text-zinc-900'
+        }`}
+      >
+        すべて
+      </button>
+      {BRAND_GROUP_LIST.map((group) => {
+        const active = activeGroup === group.id;
+        return (
+          <button
+            key={group.id}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => handleGroupChange(group.id)}
+            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+              compact ? 'shadow-sm backdrop-blur-md' : ''
+            } ${
+              active
+                ? 'border-zinc-900 bg-zinc-900 text-white'
+                : compact
+                  ? 'border-zinc-900/10 bg-white/94 text-zinc-700 hover:bg-white'
+                  : 'border-[#e4e2dc] bg-[#f8f7f4] text-zinc-600 hover:border-zinc-400 hover:text-zinc-900'
+            }`}
+          >
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: active ? '#ffffff' : group.color }}
+              aria-hidden="true"
+            />
+            {group.shortLabel}
+          </button>
+        );
+      })}
+    </div>
+  );
 
   const renderTabSwitcher = () => (
     <div
@@ -332,7 +457,7 @@ export function App() {
         }`}
       >
         <SlidersHorizontal className="h-3.5 w-3.5" />
-        ブランド ({selectedBrandIds.size}/{BRANDS.length})
+        ブランド ({groupBrands.filter((b) => selectedBrandIds.has(b.id)).length}/{groupBrands.length})
       </button>
     </div>
   );
@@ -341,10 +466,10 @@ export function App() {
     <div className="relative flex h-[100dvh] w-full overflow-hidden bg-[#f8f7f4]">
       {/* ===== Desktop Left Sidebar (2-pane layout) ===== */}
       <aside
-        className="hidden h-full w-[380px] shrink-0 flex-col border-r border-[#e4e2dc] bg-white shadow-sm lg:flex"
+        className="hidden h-full w-[390px] shrink-0 flex-col border-r border-[#e4e2dc] bg-white shadow-sm lg:flex"
         aria-label="店舗・ブランド一覧"
       >
-        <header className="shrink-0 border-b border-[#e4e2dc] px-4 py-4">
+        <header className="shrink-0 border-b border-[#e4e2dc] px-4 py-3.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-xs">
@@ -363,7 +488,7 @@ export function App() {
                   </span>
                 </div>
                 <p className="text-[11px] text-zinc-500">
-                  ファッション・コスメ店舗マップ
+                  ファッション・インテリア・コスメ店舗マップ
                 </p>
               </div>
             </div>
@@ -379,7 +504,76 @@ export function App() {
               </button>
             )}
           </div>
+
+          {/* Destination / Current location reference bar */}
+          <div className="mt-3 flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setIsDestinationOpen(true)}
+              className={`flex min-w-0 flex-1 items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${
+                destination
+                  ? 'border-amber-300 bg-amber-50/80 text-amber-950 hover:bg-amber-50'
+                  : 'border-[#e4e2dc] bg-[#f8f7f4] text-zinc-600 hover:border-zinc-400 hover:bg-white'
+              }`}
+            >
+              <Flag
+                className={`h-3.5 w-3.5 shrink-0 ${
+                  destination ? 'text-amber-600' : 'text-zinc-400'
+                }`}
+              />
+              <span className="min-w-0 flex-1 truncate font-semibold">
+                {destination ? `行き先: ${destination.label}` : '行き先を設定する...'}
+              </span>
+            </button>
+            {destination && (
+              <button
+                type="button"
+                onClick={handleClearDestination}
+                aria-label="行き先を解除"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber-200 bg-white text-amber-700 transition hover:bg-amber-50"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Reference Toggle when destination exists */}
+          {destination && userLocation && (
+            <div className="mt-2 grid grid-cols-2 gap-1 rounded-lg bg-[#f8f7f4] p-0.5 text-[11px]">
+              <button
+                type="button"
+                onClick={() => {
+                  setReferenceMode('destination');
+                  flyTo(destination.lat, destination.lng, 14);
+                }}
+                className={`rounded-md py-1 font-semibold transition ${
+                  referenceMode === 'destination'
+                    ? 'bg-amber-500 text-white shadow-xs'
+                    : 'text-zinc-600 hover:text-zinc-900'
+                }`}
+              >
+                行き先基準
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setReferenceMode('current');
+                  flyTo(userLocation.lat, userLocation.lng, 14);
+                }}
+                className={`rounded-md py-1 font-semibold transition ${
+                  referenceMode === 'current'
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'text-zinc-600 hover:text-zinc-900'
+                }`}
+              >
+                現在地基準
+              </button>
+            </div>
+          )}
         </header>
+
+        {/* 4-Group Switcher */}
+        {renderGroupSwitcher(false)}
 
         {renderTabSwitcher()}
 
@@ -388,15 +582,18 @@ export function App() {
             <StoreListPanel
               stores={visibleStores}
               brandMap={brandMap}
-              hasUserLocation={userLocation !== null}
+              hasReferencePoint={referencePoint !== null}
+              distanceReferenceLabel={distanceReferenceLabel}
+              destinationLabel={destination?.label}
               selectedStoreId={selectedStoreId}
               onSelectStore={handleSelectStore}
               onRequestLocation={() => requestLocation(false)}
+              onOpenDestination={() => setIsDestinationOpen(true)}
               isLocating={isLocating}
             />
           ) : (
             <BrandFilterPanel
-              brands={BRANDS}
+              brands={groupBrands}
               filteredBrands={filteredBrands}
               selectedBrandIds={selectedBrandIds}
               searchQuery={searchQuery}
@@ -432,54 +629,57 @@ export function App() {
           stores={visibleStores}
           brandMap={brandMap}
           userLocation={userLocation}
+          destination={destination}
+          distanceReferenceLabel={distanceReferenceLabel}
           flyTarget={flyTarget}
           selectedStoreId={selectedStoreId}
           selectedStoreTrigger={selectedStoreTrigger}
           onSelectStoreId={(id) => setSelectedStoreId(id)}
         />
 
-        {/* Mobile Floating Top Header + Quick Area Chips */}
-        <div className="pointer-events-none absolute top-0 right-14 left-3 z-[400] flex flex-col gap-2 pt-safe lg:top-3 lg:right-auto lg:left-3 lg:flex-row lg:items-center lg:pt-0">
-          {/* Mobile title pill */}
-          <div className="pointer-events-auto inline-flex w-fit items-center gap-2 rounded-2xl border border-zinc-900/10 bg-white/94 px-3 py-2 shadow-md backdrop-blur-md lg:hidden">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-zinc-900 text-white">
-              <MapPin className="h-3.5 w-3.5" />
-            </span>
-            <span className="text-sm font-bold tracking-tight text-zinc-900">
-              BrandMap
-            </span>
-            <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-500 tabular-nums">
-              v{__APP_VERSION__}
-            </span>
-            <span className="rounded-full bg-zinc-900/8 px-2 py-0.5 text-[10px] font-semibold text-zinc-700 tabular-nums">
-              {visibleStores.length}店舗
-            </span>
+        {/* Mobile Floating Top Bar: Title + Version + Destination + 4-Group Pills */}
+        <div className="pointer-events-none absolute top-0 right-14 left-3 z-[400] flex flex-col gap-1.5 pt-safe lg:top-3 lg:right-auto lg:left-3 lg:hidden">
+          <div className="pointer-events-auto flex items-center gap-1.5">
+            <div className="inline-flex w-fit items-center gap-1.5 rounded-2xl border border-zinc-900/10 bg-white/95 px-2.5 py-1.5 shadow-md backdrop-blur-md">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-zinc-900 text-white">
+                <MapPin className="h-3.5 w-3.5" />
+              </span>
+              <span className="text-sm font-bold tracking-tight text-zinc-900">
+                BrandMap
+              </span>
+              <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-500 tabular-nums">
+                v{__APP_VERSION__}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsDestinationOpen(true)}
+              className={`inline-flex min-w-0 flex-1 items-center gap-1.5 rounded-2xl border px-2.5 py-2 text-xs font-semibold shadow-md backdrop-blur-md transition active:scale-[0.98] ${
+                destination
+                  ? 'border-amber-400 bg-amber-50/95 text-amber-950'
+                  : 'border-zinc-900/10 bg-white/95 text-zinc-700'
+              }`}
+            >
+              <Flag
+                className={`h-3.5 w-3.5 shrink-0 ${
+                  destination ? 'text-amber-600' : 'text-zinc-400'
+                }`}
+              />
+              <span className="truncate">
+                {destination ? destination.label : '行き先設定'}
+              </span>
+            </button>
           </div>
 
-          {/* Quick area jump pills */}
-          <div
-            className="no-scrollbar pointer-events-auto flex items-center gap-1.5 overflow-x-auto"
-            role="group"
-            aria-label="エリア移動"
-          >
-            {AREA_PRESETS.map((area) => (
-              <button
-                key={area.label}
-                type="button"
-                onClick={() => flyTo(area.lat, area.lng, area.zoom)}
-                className="shrink-0 rounded-full border border-zinc-900/10 bg-white/92 px-3 py-1.5 text-xs font-medium text-zinc-800 shadow-sm backdrop-blur-md transition hover:border-zinc-400 hover:bg-white active:scale-95"
-              >
-                {area.label}
-              </button>
-            ))}
-          </div>
+          {renderGroupSwitcher(true)}
         </div>
 
         {/* Offline Banner */}
         {!isOnline && (
           <div
             role="status"
-            className="pointer-events-none absolute top-24 left-1/2 z-[450] flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-amber-950/90 px-3.5 py-1.5 text-xs font-medium text-amber-50 shadow-lg backdrop-blur-md lg:top-14"
+            className="pointer-events-none absolute top-28 left-1/2 z-[450] flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-amber-950/90 px-3.5 py-1.5 text-xs font-medium text-amber-50 shadow-lg backdrop-blur-md lg:top-4"
           >
             <WifiOff className="h-3.5 w-3.5" />
             オフライン表示中（キャッシュを使用）
@@ -494,7 +694,7 @@ export function App() {
           </div>
         )}
 
-        {/* Geolocation Feedback Toast */}
+        {/* Geolocation / Destination Feedback Toast */}
         {locationNotice && (
           <div
             role="status"
@@ -505,8 +705,25 @@ export function App() {
           </div>
         )}
 
-        {/* Desktop Floating Geolocation Button */}
+        {/* Desktop Floating Controls: Destination + Current Location */}
         <div className="pointer-events-auto absolute right-4 bottom-8 z-[400] hidden lg:flex lg:flex-col lg:items-end lg:gap-2">
+          <button
+            type="button"
+            onClick={() => setIsDestinationOpen(true)}
+            className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 text-xs font-semibold shadow-lg transition active:scale-95 ${
+              destination
+                ? 'border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100'
+                : 'border-zinc-900/10 bg-white text-zinc-800 hover:bg-zinc-50'
+            }`}
+          >
+            <Flag
+              className={`h-3.5 w-3.5 ${
+                destination ? 'text-amber-600' : 'text-zinc-500'
+              }`}
+            />
+            {destination ? `行き先: ${destination.label}` : '行き先を設定'}
+          </button>
+
           <button
             type="button"
             onClick={() => requestLocation(false)}
@@ -550,7 +767,7 @@ export function App() {
                         {isNearestNearby && '・200m以内'}
                       </span>
                       <span className="truncate text-[10px] font-medium text-zinc-500">
-                        最寄り • {nearestStore.facility}
+                        {distanceReferenceLabel}最寄り • {nearestStore.facility}
                       </span>
                     </div>
                     <p className="mt-1 truncate text-xs font-bold text-zinc-900">
@@ -590,7 +807,7 @@ export function App() {
                 className="flex h-12 flex-1 items-center justify-center gap-1.5 rounded-2xl border border-zinc-900/10 bg-white px-3 text-xs font-semibold text-zinc-900 shadow-xl transition active:scale-[0.98]"
               >
                 <SlidersHorizontal className="h-4 w-4" />
-                絞り込み ({selectedBrandIds.size})
+                ブランド
               </button>
 
               <button
@@ -630,15 +847,12 @@ export function App() {
           aria-modal="true"
           aria-label="店舗一覧とブランド選択"
         >
-          {/* Backdrop */}
           <div
             className="absolute inset-0 bg-zinc-950/40 backdrop-blur-[2px]"
             onClick={() => setIsDrawerOpen(false)}
           />
 
-          {/* Sheet */}
-          <div className="relative flex h-[84dvh] flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl">
-            {/* Drag handle + header */}
+          <div className="relative flex h-[86dvh] flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl">
             <div className="shrink-0 px-4 pt-2.5 pb-2">
               <div
                 className="mx-auto mb-2.5 h-1.5 w-10 rounded-full bg-zinc-300"
@@ -651,8 +865,8 @@ export function App() {
                   </h2>
                   <p className="text-[11px] text-zinc-500">
                     {activeTab === 'stores'
-                      ? 'タップすると地図で場所と距離を確認できます'
-                      : '選択中のブランド店舗が地図に表示されます'}
+                      ? `${distanceReferenceLabel}から近い順に表示`
+                      : 'グループやカテゴリで絞り込みできます'}
                   </p>
                 </div>
                 <button
@@ -666,6 +880,7 @@ export function App() {
               </div>
             </div>
 
+            {renderGroupSwitcher(false)}
             {renderTabSwitcher()}
 
             <div className="min-h-0 flex-1">
@@ -673,15 +888,18 @@ export function App() {
                 <StoreListPanel
                   stores={visibleStores}
                   brandMap={brandMap}
-                  hasUserLocation={userLocation !== null}
+                  hasReferencePoint={referencePoint !== null}
+                  distanceReferenceLabel={distanceReferenceLabel}
+                  destinationLabel={destination?.label}
                   selectedStoreId={selectedStoreId}
                   onSelectStore={handleSelectStore}
                   onRequestLocation={() => requestLocation(false)}
+                  onOpenDestination={() => setIsDestinationOpen(true)}
                   isLocating={isLocating}
                 />
               ) : (
                 <BrandFilterPanel
-                  brands={BRANDS}
+                  brands={groupBrands}
                   filteredBrands={filteredBrands}
                   selectedBrandIds={selectedBrandIds}
                   searchQuery={searchQuery}
@@ -698,7 +916,6 @@ export function App() {
               )}
             </div>
 
-            {/* Done button */}
             <div className="shrink-0 border-t border-[#e4e2dc] bg-white px-4 pt-3 pb-safe">
               <button
                 type="button"
@@ -711,6 +928,15 @@ export function App() {
           </div>
         </div>
       )}
+
+      {/* ===== Destination Picker Modal ===== */}
+      <DestinationPicker
+        isOpen={isDestinationOpen}
+        currentDestination={destination}
+        onSelect={handleSelectDestination}
+        onClear={handleClearDestination}
+        onClose={() => setIsDestinationOpen(false)}
+      />
     </div>
   );
 }

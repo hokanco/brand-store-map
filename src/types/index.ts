@@ -3,13 +3,17 @@ export type BrandCategory =
   | 'シューズ・バッグ'
   | 'ジュエリー・雑貨'
   | 'コスメ'
-  | 'キッズ';
+  | 'キッズ'
+  | 'インテリア';
+
+export type BrandGroup = 'my-fashion' | 'kids' | 'interior' | 'cosmetics';
 
 export interface Brand {
   id: string;
   nameEn: string;
   nameJa: string;
   category: BrandCategory;
+  group: BrandGroup;
   officialUrl?: string;
   zozoUrl?: string;
 }
@@ -26,6 +30,13 @@ export interface Store {
   lat: number;
   lng: number;
   phone?: string;
+}
+
+export interface DestinationPlace {
+  label: string;
+  address?: string;
+  lat: number;
+  lng: number;
 }
 
 export interface StoreQuery {

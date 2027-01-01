@@ -1,4 +1,4 @@
-import type { BrandCategory } from '../types';
+import type { BrandCategory, BrandGroup } from '../types';
 
 export const CATEGORY_LIST: BrandCategory[] = [
   'アパレル',
@@ -6,6 +6,19 @@ export const CATEGORY_LIST: BrandCategory[] = [
   'ジュエリー・雑貨',
   'コスメ',
   'キッズ',
+  'インテリア',
+];
+
+export const BRAND_GROUP_LIST: {
+  id: BrandGroup;
+  label: string;
+  shortLabel: string;
+  color: string;
+}[] = [
+  { id: 'my-fashion', label: '自分の服のブランド', shortLabel: '自分の服', color: '#18181b' },
+  { id: 'kids', label: '子供の服のブランド', shortLabel: '子供の服', color: '#2d6a6a' },
+  { id: 'interior', label: 'インテリア', shortLabel: 'インテリア', color: '#6b5b45' },
+  { id: 'cosmetics', label: '化粧品', shortLabel: '化粧品', color: '#b04b68' },
 ];
 
 export const CATEGORY_META: Record<
@@ -41,5 +54,11 @@ export const CATEGORY_META: Record<
     bgLight: '#ecf6f6',
     textColor: '#235555',
     shortLabel: 'キッズ',
+  },
+  インテリア: {
+    color: '#6b5b45',
+    bgLight: '#f5f1ec',
+    textColor: '#544634',
+    shortLabel: 'インテリア',
   },
 };

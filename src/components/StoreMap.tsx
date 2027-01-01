@@ -17,7 +17,7 @@ import {
   ShoppingBag,
   Store as StoreIcon,
 } from 'lucide-react';
-import type { Brand } from '../types';
+import type { Brand, DestinationPlace } from '../types';
 import { CATEGORY_META } from '../utils/category';
 import { formatDistance, isNearbyStore } from '../utils/distance';
 import { getBrandOfficialUrl, getBrandZozoUrl } from '../utils/brandLinks';
@@ -35,6 +35,8 @@ interface StoreMapProps {
   stores: StoreListItem[];
   brandMap: Map<string, Brand>;
   userLocation: { lat: number; lng: number } | null;
+  destination: DestinationPlace | null;
+  distanceReferenceLabel: '現在地' | '行き先';
   flyTarget: MapFlyTarget | null;
   selectedStoreId: string | null;
   selectedStoreTrigger: number;
@@ -45,7 +47,7 @@ interface StoreMapProps {
 const DEFAULT_CENTER: [number, number] = [35.6762, 139.7285];
 const DEFAULT_ZOOM = 13;
 
-// Highlight color for stores within 200m of current location (emerald-600)
+// Highlight color for stores within 200m of reference point (emerald-600)
 const NEARBY_PIN_COLOR = '#059669';
 
 function MapController({ flyTarget }: { flyTarget: MapFlyTarget | null }) {
@@ -68,13 +70,14 @@ function createStoreIcon(
   const classes = ['store-pin'];
   if (options.active) classes.push('store-pin-active');
   if (options.nearby) classes.push('store-pin-nearby');
+  const size = options.nearby ? 26 : 22;
 
   return L.divIcon({
     className: classes.join(' '),
     html: `<div class="store-pin-inner" style="background-color:${color};"></div>`,
-    iconSize: [30, 30],
-    iconAnchor: [15, 30],
-    popupAnchor: [0, -28],
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+    popupAnchor: [0, -size / 2 - 4],
   });
 }
 
@@ -85,12 +88,21 @@ const USER_LOCATION_ICON = L.divIcon({
   iconAnchor: [9, 9],
 });
 
+const DESTINATION_ICON = L.divIcon({
+  className: 'destination-pin',
+  html: '<div class="destination-pin-badge" aria-label="行き先"></div>',
+  iconSize: [28, 28],
+  iconAnchor: [14, 28],
+  popupAnchor: [0, -24],
+});
+
 interface StoreMarkerItemProps {
   store: StoreListItem;
   brand: Brand | undefined;
   icon: L.DivIcon;
   isSelected: boolean;
   isNearby: boolean;
+  distanceReferenceLabel: '現在地' | '行き先';
   openTrigger: number;
   onSelect: () => void;
 }
@@ -101,6 +113,7 @@ function StoreMarkerItem({
   icon,
   isSelected,
   isNearby,
+  distanceReferenceLabel,
   openTrigger,
   onSelect,
 }: StoreMarkerItemProps) {
@@ -153,7 +166,7 @@ function StoreMarkerItem({
                   }`}
                 >
                   <Navigation className="h-2.5 w-2.5" />
-                  現在地から {formatDistance(store.distanceKm)}
+                  {distanceReferenceLabel}から {formatDistance(store.distanceKm)}
                   {isNearby && '（200m以内）'}
                 </span>
               )}
@@ -241,6 +254,8 @@ export function StoreMap({
   stores,
   brandMap,
   userLocation,
+  destination,
+  distanceReferenceLabel,
   flyTarget,
   selectedStoreId,
   selectedStoreTrigger,
@@ -277,10 +292,12 @@ export function StoreMap({
       zoomControl={false}
       className="h-full w-full"
     >
+      {/* Clean, low-clutter CartoDB Positron basemap (no API key required) */}
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        maxZoom={19}
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
+        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+        subdomains="abcd"
+        maxZoom={20}
       />
 
       <ZoomControl position="topright" />
@@ -298,6 +315,28 @@ export function StoreMap({
               <p className="mt-0.5 text-[11px] text-zinc-500 tabular-nums">
                 {userLocation.lat.toFixed(4)}, {userLocation.lng.toFixed(4)}
               </p>
+            </div>
+          </Popup>
+        </Marker>
+      )}
+
+      {destination && (
+        <Marker
+          position={[destination.lat, destination.lng]}
+          icon={DESTINATION_ICON}
+          zIndexOffset={950}
+        >
+          <Popup>
+            <div className="px-4 py-3">
+              <p className="text-[10px] font-semibold text-amber-700">行き先</p>
+              <p className="mt-0.5 text-xs font-bold text-zinc-900">
+                {destination.label}
+              </p>
+              {destination.address && (
+                <p className="mt-0.5 text-[11px] text-zinc-500">
+                  {destination.address}
+                </p>
+              )}
             </div>
           </Popup>
         </Marker>
@@ -325,6 +364,7 @@ export function StoreMap({
               icon={icon}
               isSelected={isSelected}
               isNearby={isNearby}
+              distanceReferenceLabel={distanceReferenceLabel}
               openTrigger={selectedStoreTrigger}
               onSelect={() => onSelectStoreId?.(store.id)}
             />

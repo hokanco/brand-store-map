@@ -12,20 +12,26 @@ export interface StoreListItem extends Store {
 interface StoreListPanelProps {
   stores: StoreListItem[];
   brandMap: Map<string, Brand>;
-  hasUserLocation: boolean;
+  hasReferencePoint: boolean;
+  distanceReferenceLabel: '現在地' | '行き先';
+  destinationLabel?: string | null;
   selectedStoreId: string | null;
   onSelectStore: (store: StoreListItem) => void;
   onRequestLocation: () => void;
+  onOpenDestination: () => void;
   isLocating: boolean;
 }
 
 export function StoreListPanel({
   stores,
   brandMap,
-  hasUserLocation,
+  hasReferencePoint,
+  distanceReferenceLabel,
+  destinationLabel,
   selectedStoreId,
   onSelectStore,
   onRequestLocation,
+  onOpenDestination,
   isLocating,
 }: StoreListPanelProps) {
   const nearbyCount = stores.filter((s) => isNearbyStore(s.distanceKm)).length;
@@ -41,10 +47,12 @@ export function StoreListPanel({
               </span>{' '}
               店舗
             </span>
-            {hasUserLocation ? (
+            {hasReferencePoint ? (
               <>
                 <span className="text-[11px] font-medium text-zinc-500">
-                  （近い順）
+                  （{distanceReferenceLabel === '行き先' && destinationLabel
+                    ? `${destinationLabel}から近い順`
+                    : `${distanceReferenceLabel}から近い順`}）
                 </span>
                 {nearbyCount > 0 && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums">
@@ -54,20 +62,29 @@ export function StoreListPanel({
               </>
             ) : (
               <span className="text-[11px] text-zinc-400">
-                （位置情報オフ）
+                （基準地点なし）
               </span>
             )}
           </div>
-          {!hasUserLocation && (
-            <button
-              type="button"
-              onClick={onRequestLocation}
-              disabled={isLocating}
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-300 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-800 transition hover:border-zinc-500 hover:bg-zinc-50 disabled:opacity-50"
-            >
-              <Navigation className="h-3 w-3" />
-              距離を表示
-            </button>
+          {!hasReferencePoint && (
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={onOpenDestination}
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-amber-300 bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-900 transition hover:bg-amber-100"
+              >
+                行き先設定
+              </button>
+              <button
+                type="button"
+                onClick={onRequestLocation}
+                disabled={isLocating}
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-300 bg-white px-2 py-1 text-[10px] font-medium text-zinc-800 transition hover:border-zinc-500 hover:bg-zinc-50 disabled:opacity-50"
+              >
+                <Navigation className="h-3 w-3" />
+                現在地
+              </button>
+            </div>
           )}
         </div>
       </div>
