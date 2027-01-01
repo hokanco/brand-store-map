@@ -27,7 +27,11 @@ import {
 } from './services/storeService';
 import type { Brand, Store } from './types';
 import { usePwaInstall } from './hooks/usePwaInstall';
-import { calculateDistanceKm, formatDistance } from './utils/distance';
+import {
+  calculateDistanceKm,
+  formatDistance,
+  isNearbyStore,
+} from './utils/distance';
 
 const BRANDS = brandsData as Brand[];
 
@@ -522,31 +526,47 @@ export function App() {
         {/* ===== Mobile One-Handed Bottom Area (Nearest store card + Action bar) ===== */}
         <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-[400] px-4 pb-safe lg:hidden">
           <div className="pointer-events-auto mx-auto max-w-md space-y-2">
-            {nearestStore && nearestStore.distanceKm !== null && (
-              <button
-                type="button"
-                onClick={() => handleSelectStore(nearestStore)}
-                className="flex w-full items-center justify-between gap-3 rounded-2xl border border-zinc-900/10 bg-white/96 px-3.5 py-2.5 text-left shadow-lg backdrop-blur-md transition active:scale-[0.99]"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="inline-flex items-center gap-0.5 rounded-full bg-zinc-900 px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums">
-                      <Navigation className="h-2.5 w-2.5" />
-                      {formatDistance(nearestStore.distanceKm)}
-                    </span>
-                    <span className="truncate text-[10px] font-medium text-zinc-500">
-                      最寄り • {nearestStore.facility}
-                    </span>
+            {nearestStore && nearestStore.distanceKm !== null && (() => {
+              const isNearestNearby = isNearbyStore(nearestStore.distanceKm);
+              return (
+                <button
+                  type="button"
+                  onClick={() => handleSelectStore(nearestStore)}
+                  className={`flex w-full items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-left shadow-lg backdrop-blur-md transition active:scale-[0.99] ${
+                    isNearestNearby
+                      ? 'border-emerald-500 bg-emerald-50/96'
+                      : 'border-zinc-900/10 bg-white/96'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums ${
+                          isNearestNearby ? 'bg-emerald-600' : 'bg-zinc-900'
+                        }`}
+                      >
+                        <Navigation className="h-2.5 w-2.5" />
+                        {formatDistance(nearestStore.distanceKm)}
+                        {isNearestNearby && '・200m以内'}
+                      </span>
+                      <span className="truncate text-[10px] font-medium text-zinc-500">
+                        最寄り • {nearestStore.facility}
+                      </span>
+                    </div>
+                    <p className="mt-1 truncate text-xs font-bold text-zinc-900">
+                      {nearestStore.name}
+                    </p>
                   </div>
-                  <p className="mt-1 truncate text-xs font-bold text-zinc-900">
-                    {nearestStore.name}
-                  </p>
-                </div>
-                <span className="shrink-0 text-[11px] font-semibold text-zinc-600">
-                  場所を見る →
-                </span>
-              </button>
-            )}
+                  <span
+                    className={`shrink-0 text-[11px] font-semibold ${
+                      isNearestNearby ? 'text-emerald-700' : 'text-zinc-600'
+                    }`}
+                  >
+                    場所を見る →
+                  </span>
+                </button>
+              );
+            })()}
 
             <div className="flex items-center gap-2">
               <button

@@ -14,11 +14,13 @@ import {
   ExternalLink,
   MapPin,
   Navigation,
+  ShoppingBag,
   Store as StoreIcon,
 } from 'lucide-react';
 import type { Brand } from '../types';
 import { CATEGORY_META } from '../utils/category';
-import { formatDistance } from '../utils/distance';
+import { formatDistance, isNearbyStore } from '../utils/distance';
+import { getBrandOfficialUrl, getBrandZozoUrl } from '../utils/brandLinks';
 import { buildGoogleMapsUrl } from '../services/storeService';
 import type { StoreListItem } from './StoreListPanel';
 
@@ -43,6 +45,9 @@ interface StoreMapProps {
 const DEFAULT_CENTER: [number, number] = [35.6762, 139.7285];
 const DEFAULT_ZOOM = 13;
 
+// Highlight color for stores within 200m of current location (emerald-600)
+const NEARBY_PIN_COLOR = '#059669';
+
 function MapController({ flyTarget }: { flyTarget: MapFlyTarget | null }) {
   const map = useMap();
 
@@ -56,9 +61,16 @@ function MapController({ flyTarget }: { flyTarget: MapFlyTarget | null }) {
   return null;
 }
 
-function createStoreIcon(color: string, active = false): L.DivIcon {
+function createStoreIcon(
+  color: string,
+  options: { active?: boolean; nearby?: boolean } = {}
+): L.DivIcon {
+  const classes = ['store-pin'];
+  if (options.active) classes.push('store-pin-active');
+  if (options.nearby) classes.push('store-pin-nearby');
+
   return L.divIcon({
-    className: active ? 'store-pin store-pin-active' : 'store-pin',
+    className: classes.join(' '),
     html: `<div class="store-pin-inner" style="background-color:${color};"></div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 30],
@@ -78,6 +90,7 @@ interface StoreMarkerItemProps {
   brand: Brand | undefined;
   icon: L.DivIcon;
   isSelected: boolean;
+  isNearby: boolean;
   openTrigger: number;
   onSelect: () => void;
 }
@@ -87,6 +100,7 @@ function StoreMarkerItem({
   brand,
   icon,
   isSelected,
+  isNearby,
   openTrigger,
   onSelect,
 }: StoreMarkerItemProps) {
@@ -94,6 +108,8 @@ function StoreMarkerItem({
   const category = brand?.category ?? 'アパレル';
   const meta = CATEGORY_META[category];
   const googleMapsUrl = buildGoogleMapsUrl(store);
+  const officialUrl = brand ? getBrandOfficialUrl(brand) : null;
+  const zozoUrl = brand ? getBrandZozoUrl(brand) : null;
 
   useEffect(() => {
     if (isSelected && openTrigger > 0) {
@@ -109,7 +125,7 @@ function StoreMarkerItem({
       ref={markerRef}
       position={[store.lat, store.lng]}
       icon={icon}
-      zIndexOffset={isSelected ? 500 : 0}
+      zIndexOffset={isSelected ? 600 : isNearby ? 400 : 0}
       eventHandlers={{
         click: onSelect,
       }}
@@ -117,8 +133,8 @@ function StoreMarkerItem({
       <Popup>
         <article className="bg-white">
           <div
-            className="px-4 pt-3.5 pb-2.5"
-            style={{ borderBottom: '1px solid #eceae4' }}
+            className={`px-4 pt-3.5 pb-2.5 ${isNearby ? 'bg-emerald-50/85' : ''}`}
+            style={{ borderBottom: isNearby ? '1px solid #a7f3d0' : '1px solid #eceae4' }}
           >
             <div className="flex flex-wrap items-center gap-1.5 pr-6">
               <span
@@ -131,9 +147,14 @@ function StoreMarkerItem({
                 {category}
               </span>
               {store.distanceKm !== null && (
-                <span className="inline-flex items-center gap-0.5 rounded-full bg-zinc-900 px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums">
+                <span
+                  className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums ${
+                    isNearby ? 'bg-emerald-600' : 'bg-zinc-900'
+                  }`}
+                >
                   <Navigation className="h-2.5 w-2.5" />
                   現在地から {formatDistance(store.distanceKm)}
+                  {isNearby && '（200m以内）'}
                 </span>
               )}
             </div>
@@ -154,7 +175,11 @@ function StoreMarkerItem({
 
           <div className="space-y-2 px-4 py-3 text-xs text-zinc-700">
             <div className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-400" />
+              <MapPin
+                className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                  isNearby ? 'text-emerald-600' : 'text-zinc-400'
+                }`}
+              />
               <p className="leading-relaxed">{store.address}</p>
             </div>
             <div className="flex items-start gap-2">
@@ -162,11 +187,44 @@ function StoreMarkerItem({
               <p className="leading-relaxed">{store.hours}</p>
             </div>
 
+            {(officialUrl || zozoUrl) && (
+              <div className="grid grid-cols-2 gap-1.5 pt-1">
+                {officialUrl && (
+                  <a
+                    href={officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1 rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-800 no-underline transition hover:border-zinc-400 hover:bg-zinc-100"
+                    style={{ color: '#27272a' }}
+                  >
+                    <ExternalLink className="h-3 w-3" />
+                    公式サイト
+                  </a>
+                )}
+                {zozoUrl && (
+                  <a
+                    href={zozoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1 rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-800 no-underline transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white"
+                    style={{ color: '#27272a' }}
+                  >
+                    <ShoppingBag className="h-3 w-3" />
+                    ZOZOTOWN
+                  </a>
+                )}
+              </div>
+            )}
+
             <a
               href={googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-3 py-2 text-xs font-semibold text-white no-underline transition hover:bg-zinc-800"
+              className={`mt-1 flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-white no-underline transition ${
+                isNearby
+                  ? 'bg-emerald-600 hover:bg-emerald-700'
+                  : 'bg-zinc-900 hover:bg-zinc-800'
+              }`}
               style={{ color: '#ffffff' }}
             >
               <ExternalLink className="h-3.5 w-3.5" />
@@ -192,14 +250,23 @@ export function StoreMap({
     const normal: Record<string, L.DivIcon> = {};
     const active: Record<string, L.DivIcon> = {};
     for (const [category, meta] of Object.entries(CATEGORY_META)) {
-      normal[category] = createStoreIcon(meta.color, false);
-      active[category] = createStoreIcon(meta.color, true);
+      normal[category] = createStoreIcon(meta.color, { active: false });
+      active[category] = createStoreIcon(meta.color, { active: true });
     }
-    return { normal, active };
+    const nearbyNormal = createStoreIcon(NEARBY_PIN_COLOR, { nearby: true });
+    const nearbyActive = createStoreIcon(NEARBY_PIN_COLOR, {
+      active: true,
+      nearby: true,
+    });
+    return { normal, active, nearbyNormal, nearbyActive };
   }, []);
 
   const markersKey = useMemo(
-    () => stores.map((s) => s.id).sort().join(','),
+    () =>
+      stores
+        .map((s) => `${s.id}:${isNearbyStore(s.distanceKm) ? '1' : '0'}`)
+        .sort()
+        .join(','),
     [stores]
   );
 
@@ -241,9 +308,14 @@ export function StoreMap({
           const brand = brandMap.get(store.brandId);
           const category = brand?.category ?? 'アパレル';
           const isSelected = store.id === selectedStoreId;
-          const icon = isSelected
-            ? (categoryIcons.active[category] ?? categoryIcons.active['アパレル'])
-            : (categoryIcons.normal[category] ?? categoryIcons.normal['アパレル']);
+          const isNearby = isNearbyStore(store.distanceKm);
+          const icon = isNearby
+            ? isSelected
+              ? categoryIcons.nearbyActive
+              : categoryIcons.nearbyNormal
+            : isSelected
+              ? (categoryIcons.active[category] ?? categoryIcons.active['アパレル'])
+              : (categoryIcons.normal[category] ?? categoryIcons.normal['アパレル']);
 
           return (
             <StoreMarkerItem
@@ -252,6 +324,7 @@ export function StoreMap({
               brand={brand}
               icon={icon}
               isSelected={isSelected}
+              isNearby={isNearby}
               openTrigger={selectedStoreTrigger}
               onSelect={() => onSelectStoreId?.(store.id)}
             />

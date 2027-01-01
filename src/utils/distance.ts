@@ -5,6 +5,9 @@ export interface LatLng {
 
 const EARTH_RADIUS_KM = 6371;
 
+/** 現在地から「近くにある」として強調表示する距離しきい値（200m = 0.2km） */
+export const NEARBY_DISTANCE_KM = 0.2;
+
 /**
  * 2点間の直線距離（km）をハバーサイン公式で計算する
  */
@@ -34,4 +37,11 @@ export function formatDistance(distanceKm: number): string {
     return `${distanceKm.toFixed(1)} km`;
   }
   return `${Math.round(distanceKm)} km`;
+}
+
+/**
+ * 現在地から200m以内かどうかを判定する
+ */
+export function isNearbyStore(distanceKm: number | null): boolean {
+  return distanceKm !== null && distanceKm <= NEARBY_DISTANCE_KM;
 }

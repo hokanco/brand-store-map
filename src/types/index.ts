@@ -10,6 +10,8 @@ export interface Brand {
   nameEn: string;
   nameJa: string;
   category: BrandCategory;
+  officialUrl?: string;
+  zozoUrl?: string;
 }
 
 export interface Store {

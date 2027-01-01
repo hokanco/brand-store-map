@@ -1,7 +1,8 @@
-import { Clock, ExternalLink, MapPin, Navigation } from 'lucide-react';
+import { Clock, ExternalLink, MapPin, Navigation, ShoppingBag } from 'lucide-react';
 import type { Brand, Store } from '../types';
 import { CATEGORY_META } from '../utils/category';
-import { formatDistance } from '../utils/distance';
+import { formatDistance, isNearbyStore } from '../utils/distance';
+import { getBrandOfficialUrl, getBrandZozoUrl } from '../utils/brandLinks';
 import { buildGoogleMapsUrl } from '../services/storeService';
 
 export interface StoreListItem extends Store {
@@ -27,25 +28,36 @@ export function StoreListPanel({
   onRequestLocation,
   isLocating,
 }: StoreListPanelProps) {
+  const nearbyCount = stores.filter((s) => isNearbyStore(s.distanceKm)).length;
+
   return (
     <div className="flex h-full min-h-0 flex-col bg-white">
       <div className="shrink-0 border-b border-[#e4e2dc] bg-[#f8f7f4]/60 px-4 py-2.5">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs text-zinc-600">
-            <span className="font-semibold text-zinc-900 tabular-nums">
-              {stores.length}
-            </span>{' '}
-            店舗
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-600">
+            <span>
+              <span className="font-semibold text-zinc-900 tabular-nums">
+                {stores.length}
+              </span>{' '}
+              店舗
+            </span>
             {hasUserLocation ? (
-              <span className="ml-1.5 text-[11px] text-emerald-700 font-medium">
-                （現在地から近い順）
-              </span>
+              <>
+                <span className="text-[11px] font-medium text-zinc-500">
+                  （近い順）
+                </span>
+                {nearbyCount > 0 && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums">
+                    200m以内 {nearbyCount}件
+                  </span>
+                )}
+              </>
             ) : (
-              <span className="ml-1.5 text-[11px] text-zinc-400">
+              <span className="text-[11px] text-zinc-400">
                 （位置情報オフ）
               </span>
             )}
-          </p>
+          </div>
           {!hasUserLocation && (
             <button
               type="button"
@@ -77,15 +89,22 @@ export function StoreListPanel({
               const category = brand?.category ?? 'アパレル';
               const meta = CATEGORY_META[category];
               const isSelected = store.id === selectedStoreId;
+              const isNearby = isNearbyStore(store.distanceKm);
               const googleMapsUrl = buildGoogleMapsUrl(store);
+              const officialUrl = brand ? getBrandOfficialUrl(brand) : null;
+              const zozoUrl = brand ? getBrandZozoUrl(brand) : null;
 
               return (
                 <li key={store.id}>
                   <div
                     className={`rounded-2xl border p-3 transition ${
-                      isSelected
-                        ? 'border-zinc-900 bg-[#f8f7f4] shadow-xs'
-                        : 'border-[#eceae4] bg-white hover:border-zinc-300 hover:bg-zinc-50/70'
+                      isNearby
+                        ? isSelected
+                          ? 'border-emerald-700 bg-emerald-50 shadow-sm ring-1 ring-emerald-600/20'
+                          : 'border-emerald-400 bg-emerald-50/75 hover:border-emerald-600 hover:bg-emerald-50'
+                        : isSelected
+                          ? 'border-zinc-900 bg-[#f8f7f4] shadow-xs'
+                          : 'border-[#eceae4] bg-white hover:border-zinc-300 hover:bg-zinc-50/70'
                     }`}
                   >
                     <button
@@ -109,9 +128,14 @@ export function StoreListPanel({
                           </span>
                         </div>
                         {store.distanceKm !== null && (
-                          <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-zinc-900 px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums">
+                          <span
+                            className={`inline-flex shrink-0 items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums ${
+                              isNearby ? 'bg-emerald-600 shadow-xs' : 'bg-zinc-900'
+                            }`}
+                          >
                             <Navigation className="h-2.5 w-2.5" />
                             {formatDistance(store.distanceKm)}
+                            {isNearby && '・近く'}
                           </span>
                         )}
                       </div>
@@ -122,7 +146,11 @@ export function StoreListPanel({
 
                       <div className="mt-1.5 space-y-1 text-[11px] text-zinc-600">
                         <p className="flex items-start gap-1.5">
-                          <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-zinc-400" />
+                          <MapPin
+                            className={`mt-0.5 h-3 w-3 shrink-0 ${
+                              isNearby ? 'text-emerald-600' : 'text-zinc-400'
+                            }`}
+                          />
                           <span className="leading-snug">{store.address}</span>
                         </p>
                         <p className="flex items-center gap-1.5 text-zinc-500">
@@ -132,19 +160,36 @@ export function StoreListPanel({
                       </div>
                     </button>
 
-                    <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-zinc-100 pt-2">
-                      <button
-                        type="button"
-                        onClick={() => onSelectStore(store)}
-                        className="text-[11px] font-semibold text-zinc-900 underline-offset-2 hover:underline"
-                      >
-                        地図で場所を見る
-                      </button>
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/70 pt-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {officialUrl && (
+                          <a
+                            href={officialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#e4e2dc] bg-white px-2 py-0.5 text-[10px] font-medium text-zinc-700 transition hover:border-zinc-400 hover:text-zinc-900"
+                          >
+                            <ExternalLink className="h-2.5 w-2.5" />
+                            公式
+                          </a>
+                        )}
+                        {zozoUrl && (
+                          <a
+                            href={zozoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#e4e2dc] bg-white px-2 py-0.5 text-[10px] font-medium text-zinc-700 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white"
+                          >
+                            <ShoppingBag className="h-2.5 w-2.5" />
+                            ZOZO
+                          </a>
+                        )}
+                      </div>
                       <a
                         href={googleMapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-600 transition hover:text-zinc-900"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-700 transition hover:text-zinc-900"
                       >
                         Googleマップ
                         <ExternalLink className="h-3 w-3" />

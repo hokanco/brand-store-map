@@ -1,6 +1,7 @@
-import { CheckSquare, Search, Square, X } from 'lucide-react';
+import { CheckSquare, ExternalLink, Search, ShoppingBag, Square, X } from 'lucide-react';
 import type { Brand, BrandCategory } from '../types';
 import { CATEGORY_LIST, CATEGORY_META } from '../utils/category';
+import { getBrandOfficialUrl, getBrandZozoUrl } from '../utils/brandLinks';
 
 export type CategoryFilter = 'すべて' | BrandCategory;
 
@@ -168,21 +169,24 @@ export function BrandFilterPanel({
             </button>
           </div>
         ) : (
-          <ul className="space-y-0.5" role="list" aria-label="ブランド一覧">
+          <ul className="space-y-1" role="list" aria-label="ブランド一覧">
             {filteredBrands.map((brand) => {
               const checked = selectedBrandIds.has(brand.id);
               const meta = CATEGORY_META[brand.category];
               const count = storeCountsByBrand[brand.id] ?? 0;
+              const officialUrl = getBrandOfficialUrl(brand);
+              const zozoUrl = getBrandZozoUrl(brand);
 
               return (
-                <li key={brand.id}>
-                  <label
-                    className={`brand-checkbox-label flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition ${
-                      checked
-                        ? 'bg-[#f8f7f4] hover:bg-[#f0eee8]'
-                        : 'hover:bg-zinc-50'
-                    }`}
-                  >
+                <li
+                  key={brand.id}
+                  className={`rounded-xl px-3 py-2 transition ${
+                    checked
+                      ? 'bg-[#f8f7f4] hover:bg-[#f0eee8]'
+                      : 'hover:bg-zinc-50'
+                  }`}
+                >
+                  <label className="brand-checkbox-label flex cursor-pointer items-center gap-3">
                     <input
                       type="checkbox"
                       checked={checked}
@@ -221,6 +225,28 @@ export function BrandFilterPanel({
                       </span>
                     </span>
                   </label>
+
+                  {/* Official Site & ZOZOTOWN Links */}
+                  <div className="mt-1.5 flex items-center gap-2 pl-7">
+                    <a
+                      href={officialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#e4e2dc] bg-white px-2 py-0.5 text-[10px] font-medium text-zinc-700 transition hover:border-zinc-400 hover:text-zinc-900"
+                    >
+                      <ExternalLink className="h-2.5 w-2.5" />
+                      公式サイト
+                    </a>
+                    <a
+                      href={zozoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#e4e2dc] bg-white px-2 py-0.5 text-[10px] font-medium text-zinc-700 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white"
+                    >
+                      <ShoppingBag className="h-2.5 w-2.5" />
+                      ZOZOTOWN
+                    </a>
+                  </div>
                 </li>
               );
             })}

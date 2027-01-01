@@ -135,6 +135,34 @@
   box-shadow: 0 6px 18px rgba(24, 24, 27, 0.36);
 }
 
+/* Highlighted pin for stores within 200m of current location */
+.store-pin-nearby .store-pin-inner {
+  position: relative;
+  border-color: #ffffff;
+  box-shadow: 0 4px 16px rgba(5, 150, 105, 0.55);
+}
+
+.store-pin-nearby .store-pin-inner::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background-color: rgba(16, 185, 129, 0.28);
+  animation: nearby-pulse 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes nearby-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
 /* User geolocation pulse */
 .user-location-pin {
   background: transparent;
