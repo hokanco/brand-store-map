@@ -37,31 +37,7 @@
   transition: background-color 220ms ease;
 }
 
-.leaflet-tile-pane {
-  transition: filter 220ms ease;
-}
-
-/* Apply theme filters strictly to raster tiles (never to WebGL .leaflet-gl-layer canvas) */
-.map-style-greige .leaflet-tile-pane .leaflet-layer:not(.leaflet-gl-layer) {
-  filter: grayscale(0.92) sepia(0.06) brightness(1.04) contrast(0.9);
-}
-
-.map-style-beige .leaflet-tile-pane .leaflet-layer:not(.leaflet-gl-layer) {
-  filter: sepia(0.28) saturate(0.45) brightness(1.03) contrast(0.92);
-}
-
-.map-style-dark {
-  background-color: #18181b;
-}
-
-.map-style-dark .leaflet-tile-pane .leaflet-layer:not(.leaflet-gl-layer) {
-  filter: invert(0.92) hue-rotate(180deg) saturate(0.32) brightness(0.92) contrast(0.96);
-}
-
-.map-style-pale .leaflet-tile-pane .leaflet-layer:not(.leaflet-gl-layer) {
-  filter: saturate(0.65) brightness(1.02) contrast(0.96);
-}
-
+/* OpenFreeMap Positron vector map background & layer positioning */
 .map-style-positron {
   background-color: #f4f4f2;
 }

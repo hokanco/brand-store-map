@@ -9,7 +9,6 @@ import {
   MapContainer,
   Marker,
   Popup,
-  TileLayer,
   ZoomControl,
   useMap,
 } from 'react-leaflet';
@@ -21,7 +20,7 @@ import {
   ShoppingBag,
   Store as StoreIcon,
 } from 'lucide-react';
-import type { Brand, DestinationPlace, MapStyleId } from '../types';
+import type { Brand, DestinationPlace } from '../types';
 import { CATEGORY_META } from '../utils/category';
 import { formatDistance, isNearbyStore } from '../utils/distance';
 import { getBrandOfficialUrl, getBrandZozoUrl } from '../utils/brandLinks';
@@ -47,7 +46,6 @@ interface StoreMapProps {
   userLocation: { lat: number; lng: number } | null;
   destination: DestinationPlace | null;
   distanceReferenceLabel: '現在地' | '行き先';
-  mapStyle: MapStyleId;
   flyTarget: MapFlyTarget | null;
   selectedStoreId: string | null;
   selectedStoreTrigger: number;
@@ -70,21 +68,6 @@ function MapController({ flyTarget }: { flyTarget: MapFlyTarget | null }) {
       duration: 0.85,
     });
   }, [flyTarget, map]);
-
-  return null;
-}
-
-function MapStyleSync({ mapStyle }: { mapStyle: MapStyleId }) {
-  const map = useMap();
-
-  useEffect(() => {
-    const container = map.getContainer();
-    const styles: MapStyleId[] = ['greige', 'beige', 'dark', 'pale', 'positron'];
-    for (const s of styles) {
-      container.classList.remove(`map-style-${s}`);
-    }
-    container.classList.add(`map-style-${mapStyle}`);
-  }, [map, mapStyle]);
 
   return null;
 }
@@ -351,7 +334,6 @@ export function StoreMap({
   userLocation,
   destination,
   distanceReferenceLabel,
-  mapStyle,
   flyTarget,
   selectedStoreId,
   selectedStoreTrigger,
@@ -371,23 +353,12 @@ export function StoreMap({
       center={DEFAULT_CENTER}
       zoom={DEFAULT_ZOOM}
       zoomControl={false}
-      className={`h-full w-full map-style-${mapStyle}`}
+      className="h-full w-full map-style-positron"
     >
-      {mapStyle === 'positron' ? (
-        <OpenFreeMapPositronLayer />
-      ) : (
-        /* Clean, API-key-free Japanese GSI Pale Map (国土地理院 淡色地図) */
-        <TileLayer
-          attribution='&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>'
-          url="https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"
-          maxZoom={18}
-          minZoom={5}
-        />
-      )}
+      <OpenFreeMapPositronLayer />
 
       <ZoomControl position="topright" />
       <MapController flyTarget={flyTarget} />
-      <MapStyleSync mapStyle={mapStyle} />
 
       {userLocation && (
         <Marker

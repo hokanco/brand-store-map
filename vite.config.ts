@@ -53,20 +53,6 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/(cyberjapandata\.gsi\.go\.jp|[a-c]\.tile\.openstreetmap\.org)\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'map-tiles-v2',
-              expiration: {
-                maxEntries: 400,
-                maxAgeSeconds: 60 * 60 * 24 * 14,
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
-          {
             urlPattern: /^https:\/\/tiles\.openfreemap\.org\/.*/i,
             handler: 'StaleWhileRevalidate',
             options: {
