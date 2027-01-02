@@ -5,6 +5,7 @@ import {
   Download,
   Flag,
   Globe,
+  Layers,
   List,
   Loader2,
   MapPin,
@@ -26,7 +27,7 @@ import {
 import { StoreMap, type MapFlyTarget } from './components/StoreMap';
 import { DestinationPicker } from './components/DestinationPicker';
 import {
-  fetchStores,
+  fetchStoresWithMeta,
   getMockStoreCountsByBrand,
 } from './services/storeService';
 import type {
@@ -69,11 +70,11 @@ export function App() {
   const [dataSource, setDataSource] = useState<StoreDataSource>(() => {
     try {
       const saved = window.localStorage.getItem(DATA_SOURCE_STORAGE_KEY);
-      if (saved === 'osm' || saved === 'mock') return saved;
+      if (saved === 'osm' || saved === 'mock' || saved === 'hybrid') return saved;
     } catch {
       // ignore storage errors
     }
-    return 'mock';
+    return 'hybrid';
   });
   const [osmRadiusKm, setOsmRadiusKm] = useState<number>(5);
   const [refreshTick, setRefreshTick] = useState(0);
@@ -132,7 +133,7 @@ export function App() {
   const mockStoreCounts = useMemo(() => getMockStoreCountsByBrand(), []);
 
   const storeCountsByBrand = useMemo(() => {
-    if (dataSource !== 'osm') return mockStoreCounts;
+    if (dataSource === 'mock') return mockStoreCounts;
     const counts: Record<string, number> = {};
     for (const store of stores) {
       counts[store.brandId] = (counts[store.brandId] ?? 0) + 1;
@@ -194,7 +195,7 @@ export function App() {
       setIsLoadingStores(true);
       setStoreError(null);
       try {
-        const result = await fetchStores(
+        const result = await fetchStoresWithMeta(
           {
             dataSource,
             brandIds,
@@ -205,7 +206,8 @@ export function App() {
           { forceRefresh: refreshTick > 0 }
         );
         if (!cancelled) {
-          setStores(result);
+          setStores(result.stores);
+          setStoreError(result.warning ?? null);
         }
       } catch (error) {
         console.error('店舗データの取得に失敗しました:', error);
@@ -354,9 +356,11 @@ export function App() {
     setStoreError(null);
     setRefreshTick(0);
     setLocationNotice(
-      nextSource === 'osm'
-        ? 'OpenStreetMap 実店舗検索モードに切替'
-        : '登録データ（モック）モードに切替'
+      nextSource === 'hybrid'
+        ? 'ハイブリッド（登録＋OSM）モードに切替'
+        : nextSource === 'osm'
+          ? 'OpenStreetMap 実店舗検索モードに切替'
+          : '登録データ（モック）モードに切替'
     );
   }, []);
 
@@ -438,37 +442,49 @@ export function App() {
   const renderDataSourceSwitcher = () => (
     <div className="space-y-1.5">
       <div
-        className="grid grid-cols-2 gap-1 rounded-xl bg-[#f1efe9] p-1"
+        className="grid grid-cols-3 gap-1 rounded-xl bg-[#f1efe9] p-1"
         role="group"
         aria-label="店舗データソース切替"
       >
         <button
           type="button"
           onClick={() => handleDataSourceChange('mock')}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition ${
+          className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[11px] font-semibold transition ${
             dataSource === 'mock'
               ? 'bg-white text-zinc-900 shadow-xs'
               : 'text-zinc-500 hover:text-zinc-800'
           }`}
         >
-          <Database className="h-3 w-3" />
-          登録データ
+          <Database className="h-3 w-3 shrink-0" />
+          登録
+        </button>
+        <button
+          type="button"
+          onClick={() => handleDataSourceChange('hybrid')}
+          className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[11px] font-semibold transition ${
+            dataSource === 'hybrid'
+              ? 'bg-emerald-700 text-white shadow-xs'
+              : 'text-zinc-500 hover:text-zinc-800'
+          }`}
+        >
+          <Layers className="h-3 w-3 shrink-0" />
+          統合
         </button>
         <button
           type="button"
           onClick={() => handleDataSourceChange('osm')}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition ${
+          className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[11px] font-semibold transition ${
             dataSource === 'osm'
               ? 'bg-zinc-900 text-white shadow-xs'
               : 'text-zinc-500 hover:text-zinc-800'
           }`}
         >
-          <Globe className="h-3 w-3" />
-          OSM実店舗
+          <Globe className="h-3 w-3 shrink-0" />
+          OSM
         </button>
       </div>
 
-      {dataSource === 'osm' && (
+      {(dataSource === 'osm' || dataSource === 'hybrid') && (
         <div className="flex items-center justify-between gap-2 px-0.5 text-[10px] text-zinc-600">
           <div className="flex items-center gap-1">
             <span>半径:</span>
@@ -762,9 +778,11 @@ export function App() {
         <footer className="flex shrink-0 items-center justify-between border-t border-[#e4e2dc] bg-[#f8f7f4] px-4 py-2 text-[10px] text-zinc-500">
           <span>
             データ:{' '}
-            {dataSource === 'osm'
-              ? `OpenStreetMap（半径${osmRadiusKm}km）`
-              : '登録データ（東京・横浜・大阪）'}
+            {dataSource === 'hybrid'
+              ? `ハイブリッド（登録＋OSM ${osmRadiusKm}km）`
+              : dataSource === 'osm'
+                ? `OpenStreetMap（半径${osmRadiusKm}km）`
+                : '登録データ（東京・横浜・大阪）'}
           </span>
           <span className={isOnline ? 'text-emerald-700' : 'text-amber-700'}>
             {isOnline ? 'オンライン' : 'オフライン'}
@@ -804,16 +822,29 @@ export function App() {
             <button
               type="button"
               onClick={() =>
-                handleDataSourceChange(dataSource === 'mock' ? 'osm' : 'mock')
+                handleDataSourceChange(
+                  dataSource === 'mock'
+                    ? 'hybrid'
+                    : dataSource === 'hybrid'
+                      ? 'osm'
+                      : 'mock'
+                )
               }
-              aria-label="データソースを切り替え"
+              aria-label="データソースを切り替え（登録／統合／OSM）"
               className={`inline-flex shrink-0 items-center gap-1 rounded-2xl border px-2.5 py-2 text-[11px] font-semibold shadow-md backdrop-blur-md transition active:scale-[0.98] ${
-                dataSource === 'osm'
-                  ? 'border-zinc-900 bg-zinc-900 text-white'
-                  : 'border-zinc-900/10 bg-white/95 text-zinc-700'
+                dataSource === 'hybrid'
+                  ? 'border-emerald-700 bg-emerald-700 text-white'
+                  : dataSource === 'osm'
+                    ? 'border-zinc-900 bg-zinc-900 text-white'
+                    : 'border-zinc-900/10 bg-white/95 text-zinc-700'
               }`}
             >
-              {dataSource === 'osm' ? (
+              {dataSource === 'hybrid' ? (
+                <>
+                  <Layers className="h-3.5 w-3.5" />
+                  統合
+                </>
+              ) : dataSource === 'osm' ? (
                 <>
                   <Globe className="h-3.5 w-3.5" />
                   OSM

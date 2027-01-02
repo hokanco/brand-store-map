@@ -144,17 +144,23 @@ const EXCLUDED_SHOPS = new Set([
 
 /** 店舗名・施設名に含まれていたら除外するキーワード */
 const EXCLUDED_NAME_PATTERN =
-  /(パーキング|駐車場|コインパーク|タイムズ|リパーク|parking|car\s*share|カーシェア|レンタカー|ガソリン|エネオス|出光|シェル|銀行|信用金庫|\batm\b|郵便局|クリニック|病院|歯科|内科|皮膚科|薬局|調剤|ドラッグストア|不動産|賃貸|美容室|ヘアサロン|理容|床屋|ネイルサロン|まつげ|整体|接骨|整骨|マッサージ|クリーニング|コインランドリー|居酒屋|ラーメン|寿司|焼肉|カフェ|喫茶|弁当|定食|そば|うどん|パスタ|ピザ|ハンバーガー|コンビニ|ローソン|セブン-?イレブン|ファミリーマート|ミニストップ|スーパーマーケット|フィットネス|ジム|保育園|幼稚園|学習塾|教室|コイン)/i;
+  /(パーキング|駐車場|コインパーク|タイムズ|リパーク|parking|car\s*share|カーシェア|レンタカー|ガソリン|エネオス|出光|シェル|銀行|信用金庫|\batm\b|郵便局|クリニック|病院|歯科|内科|皮膚科|薬局|調剤|ドラッグストア|不動産|賃貸|美容室|ヘアサロン|理容|床屋|ネイルサロン|まつげ|整体|接骨|整骨|マッサージ|クリーニング|コインランドリー|居酒屋|ラーメン|寿司|焼肉|カフェ|喫茶|弁当|定食|そば|うどん|パスタ|ピザ|ハンバーガー|コンビニ|ローソン|セブン-?イレブン|ファミリーマート|ミニストップ|スーパーマーケット|フィットネス|ジム|保育園|幼稚園|学習塾|教室)/i;
 
-/** カテゴリごとに許容される shop タグ（存在する場合に適合度を絞る） */
+/** カテゴリごとに許容される shop タグ（ライフスタイル/雑貨タグも許容して取りこぼしを防ぐ） */
 const ALLOWED_SHOPS_BY_CATEGORY: Record<BrandCategory, Set<string>> = {
   アパレル: new Set([
     'clothes',
+    'apparel',
     'fashion',
     'fashion_accessories',
     'boutique',
     'bag',
     'shoes',
+    'goods',
+    'lifestyle',
+    'interior_decoration',
+    'houseware',
+    'home_goods',
     'department_store',
     'mall',
     'variety_store',
@@ -170,8 +176,10 @@ const ALLOWED_SHOPS_BY_CATEGORY: Record<BrandCategory, Set<string>> = {
     'bag',
     'leather',
     'clothes',
+    'apparel',
     'fashion',
     'fashion_accessories',
+    'goods',
     'department_store',
     'general',
     'yes',
@@ -183,11 +191,16 @@ const ALLOWED_SHOPS_BY_CATEGORY: Record<BrandCategory, Set<string>> = {
     'fashion_accessories',
     'gift',
     'hat',
+    'goods',
+    'lifestyle',
     'clothes',
+    'apparel',
     'fashion',
     'variety_store',
     'department_store',
     'interior_decoration',
+    'houseware',
+    'home_goods',
     'general',
     'yes',
   ]),
@@ -196,17 +209,21 @@ const ALLOWED_SHOPS_BY_CATEGORY: Record<BrandCategory, Set<string>> = {
     'perfumery',
     'beauty',
     'chemist',
+    'goods',
     'department_store',
+    'variety_store',
     'gift',
     'general',
     'yes',
   ]),
   キッズ: new Set([
     'clothes',
+    'apparel',
     'baby_goods',
     'toys',
     'fashion',
     'shoes',
+    'goods',
     'department_store',
     'variety_store',
     'general',
@@ -223,6 +240,8 @@ const ALLOWED_SHOPS_BY_CATEGORY: Record<BrandCategory, Set<string>> = {
     'bed',
     'kitchen',
     'tableware',
+    'lifestyle',
+    'goods',
     'gift',
     'variety_store',
     'department_store',
@@ -259,20 +278,33 @@ function isAsciiOnly(text: string): boolean {
 interface BrandMatcher {
   brand: Brand;
   enNormalized: string;
+  enCompact: string;
   jaNormalized: string;
+  jaCompact: string;
   aliases: string[];
   enWordRegex: RegExp | null;
-  jaRegex: RegExp | null;
+  enCompactWordRegex: RegExp | null;
+  jaShortRegex: RegExp | null;
 }
 
 function buildBrandMatcher(brand: Brand): BrandMatcher {
   const enNormalized = normalizeText(brand.nameEn);
+  const enCompact = normalizeCompact(brand.nameEn);
   const jaNormalized = normalizeText(brand.nameJa);
+  const jaCompact = normalizeCompact(brand.nameJa);
 
   const aliasMap: Record<string, string[]> = {
     muji: ['無印良品', 'muji'],
-    'beauty-and-youth': ['beauty & youth', 'beauty&youth', 'ビューティー&ユース'],
+    'beauty-and-youth': [
+      'beauty & youth',
+      'beauty&youth',
+      'beauty and youth',
+      'ビューティー&ユース',
+      'ビューティアンドユース',
+    ],
     'sense-of-place': ['sense of place', 'センスオブプレイス'],
+    'urban-research-doors': ['ur doors', 'アーバンリサーチドアーズ'],
+    'items-urbanresearch': ['items urban research', 'アイテムズアーバンリサーチ'],
     'oriental-traffic': ['oriental traffic', 'オリエンタルトラフィック'],
     loccitane: ["l'occitane", 'loccitane', 'ロクシタン'],
     'adam-et-rope': ["adam et rope'", 'adam et rope', 'アダムエロペ'],
@@ -284,33 +316,36 @@ function buildBrandMatcher(brand: Brand): BrandMatcher {
 
   const aliases = (aliasMap[brand.id] ?? []).map(normalizeText);
 
-  // 英語ブランドは必ず単語境界（\b）でマッチさせ、hare ⊆ share や ete ⊆ street の誤爆を防ぐ
+  // 英語ブランドは単語境界必須（hare ⊆ share や ete ⊆ street の誤爆を確実に防止）
   const enWordRegex =
     enNormalized.length >= 3
       ? new RegExp(`(^|[^a-z0-9])${escapeRegex(enNormalized)}([^a-z0-9]|$)`, 'i')
       : null;
 
-  // 日本語ブランド（3文字以下）は完全一致または店舗接尾辞（店・スペース等）に限定
-  let jaRegex: RegExp | null = null;
-  if (jaNormalized.length >= 2) {
-    if (jaNormalized.length <= 3) {
-      jaRegex = new RegExp(
-        `^${escapeRegex(jaNormalized)}($|\\s|店|ショップ|ストア|\\(|（|・)`
-      );
-    } else {
-      jaRegex = new RegExp(
-        `(^|\\s|・|/)${escapeRegex(jaNormalized)}($|\\s|店|ショップ|ストア|\\(|（|・|/|渋谷|新宿|横浜|大阪|梅田|銀座|表参道|原宿|池袋|二子玉川|難波|心斎橋|ららぽーと|ルミネ|パルコ|parco|newoman)`
-      );
-    }
-  }
+  // スペース/記号を除いた英語一致（例: URBANRESEARCHDOORS や ITEMS URBAN RESEARCH）は 6文字以上のみ許容
+  const enCompactWordRegex =
+    enCompact.length >= 6 && enCompact !== enNormalized
+      ? new RegExp(`(^|[^a-z0-9])${escapeRegex(enCompact)}([^a-z0-9]|$)`, 'i')
+      : null;
+
+  // 3文字以下の短い日本語ブランド（ハレ、エテ等）は完全一致または「店」等の接尾辞付きに限定
+  const jaShortRegex =
+    jaCompact.length >= 2 && jaCompact.length <= 3
+      ? new RegExp(
+          `^${escapeRegex(jaCompact)}($|店|ショップ|ストア|\\(|（|・)`
+        )
+      : null;
 
   return {
     brand,
     enNormalized,
+    enCompact,
     jaNormalized,
+    jaCompact,
     aliases,
     enWordRegex,
-    jaRegex,
+    enCompactWordRegex,
+    jaShortRegex,
   };
 }
 
@@ -322,7 +357,6 @@ function isExcludedElement(tags: Record<string, string>): boolean {
   if (!shop) return true; // shop タグがない施設（駐車場・ATM・自販機など）は除外
   if (EXCLUDED_SHOPS.has(shop)) return true;
 
-  // 名前・説明に駐車場や飲食店等の除外キーワードがあれば除外
   const nameToCheck = [tags.name, tags['name:ja'], tags['name:en'], tags.brand]
     .filter(Boolean)
     .join(' ');
@@ -346,7 +380,7 @@ function matchBrand(
     (v): v is string => Boolean(v)
   );
 
-  // 1) まず brand タグの厳密一致を最優先
+  // 1) brand タグの厳密一致を最優先
   for (const raw of brandFields) {
     const norm = normalizeText(raw);
     const compact = normalizeCompact(raw);
@@ -355,8 +389,8 @@ function matchBrand(
       if (
         norm === m.enNormalized ||
         norm === m.jaNormalized ||
-        compact === normalizeCompact(m.enNormalized) ||
-        compact === normalizeCompact(m.jaNormalized) ||
+        compact === m.enCompact ||
+        compact === m.jaCompact ||
         m.aliases.includes(norm)
       ) {
         return m.brand;
@@ -364,7 +398,7 @@ function matchBrand(
     }
   }
 
-  // 2) 次に name タグでの単語境界・接尾辞マッチ
+  // 2) name タグでの照合（スペース・記号ゆれを許容しつつ、短い単語の誤爆は引き続き防止）
   for (const raw of nameFields) {
     const norm = normalizeText(raw);
     const compact = normalizeCompact(raw);
@@ -376,8 +410,8 @@ function matchBrand(
       if (
         norm === m.enNormalized ||
         norm === m.jaNormalized ||
-        compact === normalizeCompact(m.enNormalized) ||
-        compact === normalizeCompact(m.jaNormalized)
+        compact === m.enCompact ||
+        compact === m.jaCompact
       ) {
         return m.brand;
       }
@@ -386,22 +420,33 @@ function matchBrand(
       if (m.enWordRegex && m.enWordRegex.test(norm)) {
         return m.brand;
       }
-
-      // 日本語ブランド名
-      if (m.jaRegex && m.jaRegex.test(norm)) {
+      if (m.enCompactWordRegex && m.enCompactWordRegex.test(compact)) {
         return m.brand;
       }
 
-      // エイリアス（ASCIIは単語境界、日本語は厳密チェック）
+      // 日本語ブランド名：
+      // - 4文字以上はスペース/中点除去後の部分一致を許容（例:「アーバンリサーチ ドアーズ ららぽーと横浜」）
+      // - 3文字以下は先頭一致＋接尾辞に限定（短い名前の誤爆を防止）
+      if (m.jaCompact.length >= 4 && compact.includes(m.jaCompact)) {
+        return m.brand;
+      }
+      if (m.jaShortRegex && m.jaShortRegex.test(compact)) {
+        return m.brand;
+      }
+
+      // エイリアス（ASCIIは単語境界、日本語4文字以上はcompact一致、短い日本語は先頭一致）
       for (const alias of m.aliases) {
-        if (norm === alias) return m.brand;
+        const aliasCompact = normalizeCompact(alias);
+        if (norm === alias || compact === aliasCompact) return m.brand;
         if (isAsciiOnly(alias) && alias.length >= 4) {
           const re = new RegExp(
             `(^|[^a-z0-9])${escapeRegex(alias)}([^a-z0-9]|$)`,
             'i'
           );
           if (re.test(norm)) return m.brand;
-        } else if (alias.length >= 3 && norm.startsWith(alias)) {
+        } else if (aliasCompact.length >= 4 && compact.includes(aliasCompact)) {
+          return m.brand;
+        } else if (aliasCompact.length >= 3 && compact.startsWith(aliasCompact)) {
           return m.brand;
         }
       }
@@ -427,12 +472,13 @@ function buildAddress(tags: Record<string, string>): string {
 }
 
 function buildCacheKey(lat: number, lng: number, radiusKm: number): string {
-  return `v2:${lat.toFixed(3)},${lng.toFixed(3)},${radiusKm}`;
+  return `v3:${lat.toFixed(3)},${lng.toFixed(3)},${radiusKm}`;
 }
 
 /**
  * OpenStreetMap Overpass API から指定中心点・半径内の実店舗を取得する（完全無料・APIキー不要）
- * 駐車場・飲食店・コンビニ等を厳密に除外し、単語境界・カテゴリ適合で高精度に照合する。
+ * - 駐車場・ATM・コンビニ等の非対象施設は厳密に除外
+ * - 日本語のスペースゆれ・施設名付き店舗名・ライフスタイル系 shop タグには柔軟に対応
  */
 export async function fetchStoresFromOverpass(
   center: { lat: number; lng: number },
@@ -451,7 +497,6 @@ export async function fetchStoresFromOverpass(
     matchedStores = cached.stores;
   } else {
     const radiusMeters = Math.round(radiusKm * 1000);
-    // shop タグ付きかつ非対象業種を除いたノード・ウェイのみ取得（parking等の誤検出を根本排除）
     const overpassQuery = `
 [out:json][timeout:18];
 (

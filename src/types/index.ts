@@ -39,7 +39,7 @@ export interface DestinationPlace {
   lng: number;
 }
 
-export type StoreDataSource = 'mock' | 'osm' | 'google-places';
+export type StoreDataSource = 'mock' | 'osm' | 'hybrid' | 'google-places';
 
 export interface StoreQuery {
   brandIds?: string[];

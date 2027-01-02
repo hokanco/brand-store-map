@@ -1,4 +1,5 @@
 import { MOCK_STORES } from '../data/mockStores';
+import { calculateDistanceKm } from '../utils/distance';
 import { fetchStoresFromOverpass } from './overpassService';
 import type { Store, StoreDataSource, StoreQuery } from '../types';
 
@@ -9,16 +10,25 @@ const DEFAULT_DATA_SOURCE: StoreDataSource =
 
 const DEFAULT_CENTER = { lat: 35.6762, lng: 139.7285 };
 
+/** ハイブリッド時に同一ブランドの重複店舗とみなす距離（120m） */
+const DEDUPE_DISTANCE_KM = 0.12;
+
+export interface FetchStoresResult {
+  stores: Store[];
+  warning?: string | null;
+}
+
 /**
  * 店舗データ取得サービスの抽象化レイヤー。
  * - mock: 登録済みサンプル店舗データ（高速・オフライン対応）
  * - osm: OpenStreetMap Overpass API による周辺実店舗検索（無料・APIキー不要）
+ * - hybrid: 登録データ + OSM実店舗を統合（重複は詳細情報が多い登録データを優先）
  * - google-places: 将来拡張用（バックエンドProxy経由）
  */
-export async function fetchStores(
+export async function fetchStoresWithMeta(
   query: StoreQuery = {},
   options: { forceRefresh?: boolean } = {}
-): Promise<Store[]> {
+): Promise<FetchStoresResult> {
   const source = query.dataSource ?? DEFAULT_DATA_SOURCE;
 
   if (source === 'osm') {
@@ -26,20 +36,71 @@ export async function fetchStores(
     const radiusKm = query.radiusKm ?? 5;
     const allBrands = query.brands ?? [];
     const selectedBrandIds = query.brandIds ?? [];
-    return fetchStoresFromOverpass(
+    const stores = await fetchStoresFromOverpass(
       center,
       radiusKm,
       allBrands,
       selectedBrandIds,
       options.forceRefresh
     );
+    return { stores, warning: null };
+  }
+
+  if (source === 'hybrid') {
+    const mockStores = await fetchStoresFromMock(query);
+    const center = query.center ?? DEFAULT_CENTER;
+    const radiusKm = query.radiusKm ?? 5;
+    const allBrands = query.brands ?? [];
+    const selectedBrandIds = query.brandIds ?? [];
+
+    try {
+      const osmStores = await fetchStoresFromOverpass(
+        center,
+        radiusKm,
+        allBrands,
+        selectedBrandIds,
+        options.forceRefresh
+      );
+
+      // 同一ブランドで120m以内に登録データがあるOSM店舗は重複除外（登録データの詳細情報を優先）
+      const uniqueOsmStores = osmStores.filter((osmStore) => {
+        return !mockStores.some((mockStore) => {
+          if (mockStore.brandId !== osmStore.brandId) return false;
+          const dist = calculateDistanceKm(
+            { lat: mockStore.lat, lng: mockStore.lng },
+            { lat: osmStore.lat, lng: osmStore.lng }
+          );
+          return dist <= DEDUPE_DISTANCE_KM;
+        });
+      });
+
+      return {
+        stores: [...mockStores, ...uniqueOsmStores],
+        warning: null,
+      };
+    } catch (error) {
+      console.warn('Hybrid mode: OSM fetch failed, falling back to mock stores:', error);
+      return {
+        stores: mockStores,
+        warning:
+          'OpenStreetMap の取得に失敗したため、現在は登録データのみ表示しています。',
+      };
+    }
   }
 
   if (source === 'google-places') {
-    return fetchStoresFromGooglePlaces(query);
+    return { stores: await fetchStoresFromGooglePlaces(query), warning: null };
   }
 
-  return fetchStoresFromMock(query);
+  return { stores: await fetchStoresFromMock(query), warning: null };
+}
+
+export async function fetchStores(
+  query: StoreQuery = {},
+  options: { forceRefresh?: boolean } = {}
+): Promise<Store[]> {
+  const { stores } = await fetchStoresWithMeta(query, options);
+  return stores;
 }
 
 /**
@@ -94,7 +155,9 @@ export function getMockStoreCountsByBrand(): Record<string, number> {
  * Google マップで開くためのURLを生成
  */
 export function buildGoogleMapsUrl(store: Store): string {
-  const query = encodeURIComponent(`${store.name} ${store.address === 'OpenStreetMap（詳細住所未登録）' ? '' : store.address}`.trim());
+  const addr =
+    store.address === 'OpenStreetMap（詳細住所未登録）' ? '' : store.address;
+  const query = encodeURIComponent(`${store.name} ${addr}`.trim());
   return `https://www.google.com/maps/search/?api=1&query=${query}`;
 }
 
