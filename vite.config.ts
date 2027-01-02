@@ -4,7 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 
-const BASE_PATH = '/brand-store-map/';
+const BASE_PATH =
+  process.env.CAPACITOR_BUILD === 'true' ? './' : '/brand-store-map/';
 
 export default defineConfig({
   base: BASE_PATH,

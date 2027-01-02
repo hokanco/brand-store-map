@@ -33,6 +33,7 @@ import {
   fetchStoresWithMeta,
   getMockStoreCountsByBrand,
 } from './services/storeService';
+import { initAndShowBannerAd, removeBannerAd } from './services/admobService';
 import type {
   Brand,
   BrandGroup,
@@ -189,6 +190,14 @@ export function App() {
       // ignore storage errors
     }
   }, [dataSource]);
+
+  // Initialize and display AdMob banner on native Android/iOS (no-op on Web/PWA)
+  useEffect(() => {
+    void initAndShowBannerAd();
+    return () => {
+      void removeBannerAd();
+    };
+  }, []);
 
   // Fetch stores via storeService (mock or live OpenStreetMap Overpass API)
   useEffect(() => {
