@@ -64,7 +64,7 @@ jobs:
             echo "signed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Build Release AAB
+      - name: Build Release AAB & APK
         working-directory: android
         env:
           ANDROID_KEYSTORE_PATH: ${{ steps.keystore.outputs.keystore_path }}
@@ -73,7 +73,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew bundleRelease \
+          ./gradlew bundleRelease assembleRelease \
             -PversionCode="${{ inputs.version_code }}" \
             -PversionName="${{ inputs.version_name }}" \
             --no-daemon
@@ -83,4 +83,11 @@ jobs:
         with:
           name: ${{ steps.keystore.outputs.signed == 'true' && 'BrandMap-release-signed-aab' || 'BrandMap-release-unsigned-aab' }}
           path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.keystore.outputs.signed == 'true' && 'BrandMap-release-signed-apk' || 'BrandMap-release-unsigned-apk' }}
+          path: android/app/build/outputs/apk/release/*.apk
           retention-days: 30
