@@ -6,6 +6,39 @@ import type {
 } from '../types';
 
 const EXCLUDED_KEYWORDS = ['中古', 'used', 'レンタル', '箱のみ'];
+const GEMINI_SCAN_MODEL = 'gemini-3.5-flash-lite';
+const GEMINI_SEARCH_MODEL = 'gemini-3.8-flash';
+
+async function buildGeminiErrorMessage(res: Response, context: string): Promise<string> {
+  let detail = '';
+  try {
+    const body = (await res.json()) as { error?: { message?: string; status?: string } };
+    if (body.error?.message) {
+      detail = body.error.message;
+    } else if (body.error?.status) {
+      detail = body.error.status;
+    }
+  } catch {
+    // ignore JSON parse errors
+  }
+
+  let hint = '';
+  const lower = detail.toLowerCase();
+  if (res.status === 400 && lower.includes('api key')) {
+    hint = 'APIキーが無効か余分な空白が含まれています。';
+  } else if (res.status === 403) {
+    hint = 'APIキーの権限・リファラー制限、または課金未設定の可能性があります。';
+  } else if (res.status === 429) {
+    hint = '利用上限（レート制限）に達したか、無料枠でGoogle検索グラウンディングが制限されています。';
+  } else if (lower.includes('grounding') || lower.includes('google_search') || lower.includes('search')) {
+    hint = 'Google検索グラウンディングはGemini 3系では有料枠（Billing有効）でのみ利用可能です。';
+  }
+
+  const parts = [`${context} (HTTP ${res.status})`];
+  if (detail) parts.push(detail.slice(0, 140));
+  if (hint) parts.push(hint);
+  return parts.join(' / ');
+}
 
 export const PRICE_SEARCH_SETTINGS_KEY = 'brandmap_price_search_settings';
 
@@ -174,7 +207,7 @@ export async function analyzeProductImage(
   }
 
   const { base64, mimeType } = await fileToBase64(file);
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_SCAN_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const prompt =
     'この写真（商品のタグ・ラベル・本体）からブランド名、品番（product_code）、JANコード（見つかれば13桁）を読み取り、次のJSON形式のみで返答してください: {"brand":"","product_code":"","jan_code":""}';
 
@@ -190,14 +223,11 @@ export async function analyzeProductImage(
           ],
         },
       ],
-      generationConfig: {
-        temperature: 0.1,
-      },
     }),
   });
 
   if (!res.ok) {
-    throw new Error(`Gemini解析エラー (${res.status})`);
+    throw new Error(await buildGeminiErrorMessage(res, 'Gemini画像解析エラー'));
   }
 
   const json = (await res.json()) as {
@@ -302,8 +332,8 @@ async function fetchGeminiGroundedOffers(
   product: ProductScanResult,
   apiKey: string
 ): Promise<PriceOffer[]> {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const prompt = `${product.brand} ${product.productCode}${product.janCode ? ` (JAN: ${product.janCode})` : ''} の新品最安値と販売ショップを最大5件JSON配列で抽出してください。形式: [{"shopName":"","title":"","price":15800,"url":"https://...","imageUrl":""}]`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_SEARCH_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const prompt = `${product.brand} ${product.productCode}${product.janCode ? ` (JAN: ${product.janCode})` : ''} の新品最安値と販売ショップを最大5件JSON配列のみで抽出してください。説明文や前置きは不要です。形式: [{"shopName":"","title":"","price":15800,"url":"https://...","imageUrl":""}]`;
 
   const res = await fetch(endpoint, {
     method: 'POST',
@@ -311,33 +341,53 @@ async function fetchGeminiGroundedOffers(
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
       tools: [{ google_search: {} }],
-      generationConfig: { temperature: 0.1 },
     }),
   });
 
   if (!res.ok) {
-    throw new Error(`Gemini Grounding error (${res.status})`);
+    throw new Error(await buildGeminiErrorMessage(res, 'Gemini Groundingエラー'));
   }
 
   const data = (await res.json()) as {
-    candidates?: { content?: { parts?: { text?: string }[] } }[];
+    candidates?: {
+      content?: { parts?: { text?: string }[] };
+      groundingMetadata?: {
+        groundingChunks?: { web?: { uri?: string; title?: string } }[];
+      };
+    }[];
   };
-  const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('\n') ?? '';
+  const candidate = data.candidates?.[0];
+  const text = candidate?.content?.parts?.map((p) => p.text ?? '').join('\n') ?? '';
   const block = extractJsonBlock(text);
-  if (!block) return [];
+  if (!block) {
+    const snippet = text.replace(/\s+/g, ' ').trim().slice(0, 80);
+    throw new Error(
+      snippet
+        ? `Gemini応答からJSONを抽出できませんでした: ${snippet}`
+        : 'Gemini応答が空でした'
+    );
+  }
 
-  const parsed = JSON.parse(block) as {
-    shopName?: string;
-    title?: string;
-    price?: number;
-    url?: string;
-    imageUrl?: string;
-  }[];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(block);
+  } catch {
+    throw new Error('Gemini応答のJSON解析に失敗しました');
+  }
 
-  if (!Array.isArray(parsed)) return [];
+  if (!Array.isArray(parsed)) {
+    throw new Error('Gemini応答が配列形式ではありませんでした');
+  }
 
-  return parsed
-    .map((item, idx) => {
+  const offers = parsed
+    .map((rawItem, idx) => {
+      const item = rawItem as {
+        shopName?: string;
+        title?: string;
+        price?: number;
+        url?: string;
+        imageUrl?: string;
+      };
       const priceNum = Number(item.price);
       if (!Number.isFinite(priceNum) || priceNum <= 0 || !item.url) return null;
       return {
@@ -352,6 +402,11 @@ async function fetchGeminiGroundedOffers(
     })
     .filter((x): x is NonNullable<typeof x> => x !== null)
     .slice(0, 5);
+
+  if (offers.length === 0) {
+    throw new Error('有効な商品価格・URLが見つかりませんでした');
+  }
+  return offers;
 }
 
 /**
@@ -388,7 +443,9 @@ export async function searchLowestPrices(
       const raw = await fetchGeminiGroundedOffers(product, apiKey);
       const { offers, excludedCount } = filterAndSortOffers(raw, settings.excludeUsed);
       return { offers, usedMock: false, method: 'gemini', excludedCount };
-    } catch {
+    } catch (err) {
+      const reason =
+        err instanceof Error && err.message ? err.message : '不明なエラー（通信・CORS等）';
       const { offers, excludedCount } = filterAndSortOffers(
         buildMockOffers(product),
         settings.excludeUsed
@@ -398,7 +455,7 @@ export async function searchLowestPrices(
         usedMock: true,
         method: 'gemini',
         excludedCount,
-        note: 'Gemini検索に失敗したため、モックデータを表示しています。',
+        note: `Gemini検索に失敗したため、モックデータを表示しています。\n詳細: ${reason}`,
       };
     }
   }

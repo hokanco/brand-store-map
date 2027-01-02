@@ -424,7 +424,7 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
               </div>
 
               {priceResponse?.note && (
-                <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900">
+                <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed whitespace-pre-line break-words text-amber-900">
                   {priceResponse.note}
                 </p>
               )}
