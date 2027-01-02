@@ -41,11 +41,12 @@
   transition: filter 220ms ease;
 }
 
-.map-style-greige .leaflet-tile-pane {
+/* Apply theme filters strictly to raster tiles (never to WebGL .leaflet-gl-layer canvas) */
+.map-style-greige .leaflet-tile-pane .leaflet-layer:not(.leaflet-gl-layer) {
   filter: grayscale(0.92) sepia(0.06) brightness(1.04) contrast(0.9);
 }
 
-.map-style-beige .leaflet-tile-pane {
+.map-style-beige .leaflet-tile-pane .leaflet-layer:not(.leaflet-gl-layer) {
   filter: sepia(0.28) saturate(0.45) brightness(1.03) contrast(0.92);
 }
 
@@ -53,11 +54,11 @@
   background-color: #18181b;
 }
 
-.map-style-dark .leaflet-tile-pane {
+.map-style-dark .leaflet-tile-pane .leaflet-layer:not(.leaflet-gl-layer) {
   filter: invert(0.92) hue-rotate(180deg) saturate(0.32) brightness(0.92) contrast(0.96);
 }
 
-.map-style-pale .leaflet-tile-pane {
+.map-style-pale .leaflet-tile-pane .leaflet-layer:not(.leaflet-gl-layer) {
   filter: saturate(0.65) brightness(1.02) contrast(0.96);
 }
 
@@ -65,13 +66,13 @@
   background-color: #f4f4f2;
 }
 
-.map-style-positron .leaflet-tile-pane {
-  filter: none;
-}
-
 /* Ensure MapLibre GL canvas sits cleanly behind Leaflet markers & controls */
 .leaflet-gl-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
   z-index: 1 !important;
+  filter: none !important;
 }
 
 .leaflet-popup-content-wrapper {

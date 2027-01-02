@@ -66,6 +66,21 @@ function MapController({ flyTarget }: { flyTarget: MapFlyTarget | null }) {
   return null;
 }
 
+function MapStyleSync({ mapStyle }: { mapStyle: MapStyleId }) {
+  const map = useMap();
+
+  useEffect(() => {
+    const container = map.getContainer();
+    const styles: MapStyleId[] = ['greige', 'beige', 'dark', 'pale', 'positron'];
+    for (const s of styles) {
+      container.classList.remove(`map-style-${s}`);
+    }
+    container.classList.add(`map-style-${mapStyle}`);
+  }, [map, mapStyle]);
+
+  return null;
+}
+
 function OpenFreeMapPositronLayer() {
   const map = useMap();
 
@@ -79,7 +94,17 @@ function OpenFreeMapPositronLayer() {
 
     map.attributionControl.addAttribution(attributionText);
 
+    const rafId = window.requestAnimationFrame(() => {
+      try {
+        const glMap = glLayer.getMaplibreMap();
+        glMap?.resize();
+      } catch {
+        // ignore if already removed
+      }
+    });
+
     return () => {
+      window.cancelAnimationFrame(rafId);
       map.attributionControl.removeAttribution(attributionText);
       map.removeLayer(glLayer);
     };
@@ -332,6 +357,7 @@ export function StoreMap({
 
       <ZoomControl position="topright" />
       <MapController flyTarget={flyTarget} />
+      <MapStyleSync mapStyle={mapStyle} />
 
       {userLocation && (
         <Marker
