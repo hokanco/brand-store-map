@@ -34,6 +34,7 @@ import type {
   Brand,
   BrandGroup,
   DestinationPlace,
+  MapStyleId,
   Store,
   StoreDataSource,
 } from './types';
@@ -50,6 +51,14 @@ const BRANDS = brandsData as Brand[];
 const DEFAULT_OSM_CENTER = { lat: 35.6762, lng: 139.7285 };
 const RADIUS_OPTIONS = [3, 5, 10] as const;
 const DATA_SOURCE_STORAGE_KEY = 'brandmap_data_source';
+const MAP_STYLE_STORAGE_KEY = 'brandmap_map_style';
+
+const MAP_STYLES: { id: MapStyleId; label: string; swatch: string }[] = [
+  { id: 'greige', label: 'グレージュ', swatch: '#d6d3cd' },
+  { id: 'beige', label: 'ベージュ', swatch: '#e7dac5' },
+  { id: 'dark', label: 'ダーク', swatch: '#27272a' },
+  { id: 'pale', label: '淡色', swatch: '#dbeafe' },
+];
 
 type GroupFilter = 'all' | BrandGroup;
 type PanelTab = 'brands' | 'stores';
@@ -75,6 +84,22 @@ export function App() {
       // ignore storage errors
     }
     return 'hybrid';
+  });
+  const [mapStyle, setMapStyle] = useState<MapStyleId>(() => {
+    try {
+      const saved = window.localStorage.getItem(MAP_STYLE_STORAGE_KEY);
+      if (
+        saved === 'greige' ||
+        saved === 'beige' ||
+        saved === 'dark' ||
+        saved === 'pale'
+      ) {
+        return saved;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 'greige';
   });
   const [osmRadiusKm, setOsmRadiusKm] = useState<number>(5);
   const [refreshTick, setRefreshTick] = useState(0);
@@ -185,6 +210,15 @@ export function App() {
       // ignore storage errors
     }
   }, [dataSource]);
+
+  // Save mapStyle choice
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(MAP_STYLE_STORAGE_KEY, mapStyle);
+    } catch {
+      // ignore storage errors
+    }
+  }, [mapStyle]);
 
   // Fetch stores via storeService (mock or live OpenStreetMap Overpass API)
   useEffect(() => {
@@ -525,6 +559,40 @@ export function App() {
     </div>
   );
 
+  const renderMapStyleSwitcher = () => (
+    <div className="flex items-center gap-1.5">
+      <span className="shrink-0 text-[10px] font-medium text-zinc-500">地図:</span>
+      <div
+        className="grid flex-1 grid-cols-4 gap-1 rounded-xl bg-[#f1efe9] p-1"
+        role="group"
+        aria-label="地図デザイン切替"
+      >
+        {MAP_STYLES.map((style) => {
+          const active = mapStyle === style.id;
+          return (
+            <button
+              key={style.id}
+              type="button"
+              onClick={() => setMapStyle(style.id)}
+              className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-1 text-[10px] font-semibold transition ${
+                active
+                  ? 'bg-white text-zinc-900 shadow-xs'
+                  : 'text-zinc-500 hover:text-zinc-800'
+              }`}
+            >
+              <span
+                className="h-2.5 w-2.5 shrink-0 rounded-full border border-black/15"
+                style={{ backgroundColor: style.swatch }}
+                aria-hidden="true"
+              />
+              {style.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   const renderGroupSwitcher = (compact = false) => (
     <div
       className={
@@ -775,6 +843,10 @@ export function App() {
           )}
         </div>
 
+        <div className="shrink-0 border-t border-[#e4e2dc] bg-white px-3 py-2">
+          {renderMapStyleSwitcher()}
+        </div>
+
         <footer className="flex shrink-0 items-center justify-between border-t border-[#e4e2dc] bg-[#f8f7f4] px-4 py-2 text-[10px] text-zinc-500">
           <span>
             データ:{' '}
@@ -798,6 +870,7 @@ export function App() {
           userLocation={userLocation}
           destination={destination}
           distanceReferenceLabel={distanceReferenceLabel}
+          mapStyle={mapStyle}
           flyTarget={flyTarget}
           selectedStoreId={selectedStoreId}
           selectedStoreTrigger={selectedStoreTrigger}
@@ -1101,6 +1174,7 @@ export function App() {
               </div>
 
               {renderDataSourceSwitcher()}
+              {renderMapStyleSwitcher()}
             </div>
 
             {renderGroupSwitcher(false)}

@@ -41,6 +41,8 @@ export interface DestinationPlace {
 
 export type StoreDataSource = 'mock' | 'osm' | 'hybrid' | 'google-places';
 
+export type MapStyleId = 'greige' | 'beige' | 'dark' | 'pale';
+
 export interface StoreQuery {
   brandIds?: string[];
   brands?: Brand[];

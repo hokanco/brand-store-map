@@ -32,12 +32,33 @@
 /* Custom Leaflet popup & controls styling */
 .leaflet-container {
   font-family: "DM Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
-  background-color: #f2f1ed;
+  background-color: #f3f2ee;
   z-index: 0;
+  transition: background-color 220ms ease;
 }
 
 .leaflet-tile-pane {
-  filter: saturate(0.55) brightness(1.03) contrast(0.96);
+  transition: filter 220ms ease;
+}
+
+.map-style-greige .leaflet-tile-pane {
+  filter: grayscale(0.92) sepia(0.06) brightness(1.04) contrast(0.9);
+}
+
+.map-style-beige .leaflet-tile-pane {
+  filter: sepia(0.28) saturate(0.45) brightness(1.03) contrast(0.92);
+}
+
+.map-style-dark {
+  background-color: #18181b;
+}
+
+.map-style-dark .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.32) brightness(0.92) contrast(0.96);
+}
+
+.map-style-pale .leaflet-tile-pane {
+  filter: saturate(0.65) brightness(1.02) contrast(0.96);
 }
 
 .leaflet-popup-content-wrapper {

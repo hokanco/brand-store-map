@@ -17,7 +17,7 @@ import {
   ShoppingBag,
   Store as StoreIcon,
 } from 'lucide-react';
-import type { Brand, DestinationPlace } from '../types';
+import type { Brand, DestinationPlace, MapStyleId } from '../types';
 import { CATEGORY_META } from '../utils/category';
 import { formatDistance, isNearbyStore } from '../utils/distance';
 import { getBrandOfficialUrl, getBrandZozoUrl } from '../utils/brandLinks';
@@ -37,6 +37,7 @@ interface StoreMapProps {
   userLocation: { lat: number; lng: number } | null;
   destination: DestinationPlace | null;
   distanceReferenceLabel: '現在地' | '行き先';
+  mapStyle: MapStyleId;
   flyTarget: MapFlyTarget | null;
   selectedStoreId: string | null;
   selectedStoreTrigger: number;
@@ -256,6 +257,7 @@ export function StoreMap({
   userLocation,
   destination,
   distanceReferenceLabel,
+  mapStyle,
   flyTarget,
   selectedStoreId,
   selectedStoreTrigger,
@@ -290,7 +292,7 @@ export function StoreMap({
       center={DEFAULT_CENTER}
       zoom={DEFAULT_ZOOM}
       zoomControl={false}
-      className="h-full w-full"
+      className={`h-full w-full map-style-${mapStyle}`}
     >
       {/* Clean, API-key-free Japanese GSI Pale Map (国土地理院 淡色地図) */}
       <TileLayer
