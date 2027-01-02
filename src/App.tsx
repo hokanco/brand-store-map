@@ -55,6 +55,7 @@ const MAP_STYLE_STORAGE_KEY = 'brandmap_map_style';
 
 const MAP_STYLES: { id: MapStyleId; label: string; swatch: string }[] = [
   { id: 'greige', label: 'グレージュ', swatch: '#d6d3cd' },
+  { id: 'positron', label: 'Positron', swatch: '#f3f4f6' },
   { id: 'beige', label: 'ベージュ', swatch: '#e7dac5' },
   { id: 'dark', label: 'ダーク', swatch: '#27272a' },
   { id: 'pale', label: '淡色', swatch: '#dbeafe' },
@@ -92,7 +93,8 @@ export function App() {
         saved === 'greige' ||
         saved === 'beige' ||
         saved === 'dark' ||
-        saved === 'pale'
+        saved === 'pale' ||
+        saved === 'positron'
       ) {
         return saved;
       }
@@ -560,10 +562,12 @@ export function App() {
   );
 
   const renderMapStyleSwitcher = () => (
-    <div className="flex items-center gap-1.5">
-      <span className="shrink-0 text-[10px] font-medium text-zinc-500">地図:</span>
+    <div className="space-y-1">
+      <div className="flex items-center justify-between">
+        <span className="text-[10px] font-medium text-zinc-500">地図スタイル</span>
+      </div>
       <div
-        className="grid flex-1 grid-cols-4 gap-1 rounded-xl bg-[#f1efe9] p-1"
+        className="flex flex-wrap gap-1 rounded-xl bg-[#f1efe9] p-1"
         role="group"
         aria-label="地図デザイン切替"
       >
@@ -574,7 +578,7 @@ export function App() {
               key={style.id}
               type="button"
               onClick={() => setMapStyle(style.id)}
-              className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-1 text-[10px] font-semibold transition ${
+              className={`inline-flex shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 text-[10px] font-semibold transition ${
                 active
                   ? 'bg-white text-zinc-900 shadow-xs'
                   : 'text-zinc-500 hover:text-zinc-800'

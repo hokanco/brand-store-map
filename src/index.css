@@ -61,6 +61,19 @@
   filter: saturate(0.65) brightness(1.02) contrast(0.96);
 }
 
+.map-style-positron {
+  background-color: #f4f4f2;
+}
+
+.map-style-positron .leaflet-tile-pane {
+  filter: none;
+}
+
+/* Ensure MapLibre GL canvas sits cleanly behind Leaflet markers & controls */
+.leaflet-gl-layer {
+  z-index: 1 !important;
+}
+
 .leaflet-popup-content-wrapper {
   border-radius: 14px;
   padding: 0;

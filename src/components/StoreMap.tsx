@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import L from 'leaflet';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import '@maplibre/maplibre-gl-leaflet';
 import {
   LayerGroup,
   MapContainer,
@@ -60,6 +62,28 @@ function MapController({ flyTarget }: { flyTarget: MapFlyTarget | null }) {
       duration: 0.85,
     });
   }, [flyTarget, map]);
+
+  return null;
+}
+
+function OpenFreeMapPositronLayer() {
+  const map = useMap();
+
+  useEffect(() => {
+    const attributionText =
+      '&copy; <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>';
+
+    const glLayer = L.maplibreGL({
+      style: 'https://tiles.openfreemap.org/styles/positron',
+    }).addTo(map);
+
+    map.attributionControl.addAttribution(attributionText);
+
+    return () => {
+      map.attributionControl.removeAttribution(attributionText);
+      map.removeLayer(glLayer);
+    };
+  }, [map]);
 
   return null;
 }
@@ -294,13 +318,17 @@ export function StoreMap({
       zoomControl={false}
       className={`h-full w-full map-style-${mapStyle}`}
     >
-      {/* Clean, API-key-free Japanese GSI Pale Map (国土地理院 淡色地図) */}
-      <TileLayer
-        attribution='&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>'
-        url="https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"
-        maxZoom={18}
-        minZoom={5}
-      />
+      {mapStyle === 'positron' ? (
+        <OpenFreeMapPositronLayer />
+      ) : (
+        /* Clean, API-key-free Japanese GSI Pale Map (国土地理院 淡色地図) */
+        <TileLayer
+          attribution='&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>'
+          url="https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"
+          maxZoom={18}
+          minZoom={5}
+        />
+      )}
 
       <ZoomControl position="topright" />
       <MapController flyTarget={flyTarget} />
