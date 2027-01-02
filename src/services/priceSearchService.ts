@@ -43,10 +43,9 @@ async function buildGeminiErrorMessage(res: Response, context: string): Promise<
 export const PRICE_SEARCH_SETTINGS_KEY = 'brandmap_price_search_settings';
 
 export const DEFAULT_PRICE_SEARCH_SETTINGS: PriceSearchSettings = {
-  method: 'rakuten-yahoo',
+  method: 'yahoo',
   excludeUsed: true,
   geminiApiKey: '',
-  rakutenAppId: '',
   yahooClientId: '',
 };
 
@@ -54,12 +53,11 @@ export function loadPriceSearchSettings(): PriceSearchSettings {
   try {
     const raw = window.localStorage.getItem(PRICE_SEARCH_SETTINGS_KEY);
     if (!raw) return DEFAULT_PRICE_SEARCH_SETTINGS;
-    const parsed = JSON.parse(raw) as Partial<PriceSearchSettings>;
+    const parsed = JSON.parse(raw) as Partial<PriceSearchSettings> & { method?: string };
     return {
-      method: parsed.method === 'gemini' ? 'gemini' : 'rakuten-yahoo',
+      method: parsed.method === 'gemini' ? 'gemini' : 'yahoo',
       excludeUsed: typeof parsed.excludeUsed === 'boolean' ? parsed.excludeUsed : true,
       geminiApiKey: typeof parsed.geminiApiKey === 'string' ? parsed.geminiApiKey : '',
-      rakutenAppId: typeof parsed.rakutenAppId === 'string' ? parsed.rakutenAppId : '',
       yahooClientId: typeof parsed.yahooClientId === 'string' ? parsed.yahooClientId : '',
     };
   } catch {
@@ -138,12 +136,12 @@ function buildMockOffers(product: ProductScanResult): PriceOffer[] {
   const query = encodeURIComponent(`${product.brand} ${product.productCode}`.trim());
   return [
     {
-      id: 'mock-rakuten',
-      shopName: '楽天市場（公式取扱ショップ）',
-      source: 'rakuten',
+      id: 'mock-zozo-yahoo',
+      shopName: 'ZOZOTOWN Yahoo!店',
+      source: 'yahoo',
       title: `${product.brand} ${product.productCode} 新品 正規品`,
       price: 15840,
-      url: `https://search.rakuten.co.jp/search/mall/${query}/`,
+      url: `https://shopping.yahoo.co.jp/search?p=${query}&X=2`,
     },
     {
       id: 'mock-yahoo',
@@ -151,7 +149,7 @@ function buildMockOffers(product: ProductScanResult): PriceOffer[] {
       source: 'yahoo',
       title: `${product.brand} ${product.productCode} 送料無料 新品`,
       price: 16280,
-      url: `https://shopping.yahoo.co.jp/search?p=${query}`,
+      url: `https://shopping.yahoo.co.jp/search?p=${query}&X=2`,
     },
     {
       id: 'mock-official',
@@ -261,45 +259,6 @@ export async function analyzeProductImage(
     janCode: parsed.jan_code ? String(parsed.jan_code).trim() : undefined,
     isMock: false,
   };
-}
-
-async function fetchRakutenOffers(
-  keyword: string,
-  appId: string
-): Promise<PriceOffer[]> {
-  const url = `https://app.rakuten.co.jp/services/api/IchibaItem/Search/20220601?applicationId=${encodeURIComponent(appId)}&keyword=${encodeURIComponent(keyword)}&hits=10&sort=%2BitemPrice&format=json`;
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`Rakuten API error (${res.status})`);
-  }
-  const data = (await res.json()) as {
-    Items?: {
-      Item?: {
-        itemCode?: string;
-        itemName?: string;
-        itemPrice?: number;
-        itemUrl?: string;
-        shopName?: string;
-        mediumImageUrls?: { imageUrl?: string }[];
-      };
-    }[];
-  };
-
-  return (data.Items ?? [])
-    .map((entry, idx) => {
-      const item = entry.Item;
-      if (!item || !item.itemUrl || typeof item.itemPrice !== 'number') return null;
-      return {
-        id: `rakuten-${item.itemCode ?? idx}`,
-        shopName: item.shopName ? `楽天 / ${item.shopName}` : '楽天市場',
-        source: 'rakuten' as const,
-        title: item.itemName ?? keyword,
-        price: item.itemPrice,
-        url: item.itemUrl,
-        imageUrl: item.mediumImageUrls?.[0]?.imageUrl,
-      };
-    })
-    .filter((x): x is NonNullable<typeof x> => x !== null);
 }
 
 async function fetchYahooOffers(
@@ -470,10 +429,9 @@ export async function searchLowestPrices(
     }
   }
 
-  // Method A: Rakuten + Yahoo! Shopping parallel search
-  const rakutenId = settings.rakutenAppId.trim();
+  // Method A: Yahoo! Shopping search (free API)
   const yahooId = settings.yahooClientId.trim();
-  if (!rakutenId && !yahooId) {
+  if (!yahooId) {
     await new Promise((resolve) => setTimeout(resolve, 450));
     const { offers, excludedCount } = filterAndSortOffers(
       buildMockOffers(product),
@@ -482,26 +440,19 @@ export async function searchLowestPrices(
     return {
       offers,
       usedMock: true,
-      method: 'rakuten-yahoo',
+      method: 'yahoo',
       excludedCount,
-      note: '楽天・Yahoo! APIキー未設定のため、モックの価格比較データ（3店舗分）を表示しています。',
+      note: 'Yahoo! Client ID未設定のため、モックの価格比較データ（3店舗分）を表示しています。実価格の検索は下のクイック検索・比較ボタン（無料）をご利用ください。',
     };
   }
 
-  const tasks: Promise<PriceOffer[]>[] = [];
-  if (rakutenId) tasks.push(fetchRakutenOffers(keyword, rakutenId));
-  if (yahooId) tasks.push(fetchYahooOffers(keyword, yahooId));
-
-  const settled = await Promise.allSettled(tasks);
-  const combined: PriceOffer[] = [];
-  const failedCount = settled.filter((r) => r.status === 'rejected').length;
-  for (const result of settled) {
-    if (result.status === 'fulfilled') {
-      combined.push(...result.value);
-    }
-  }
-
-  if (combined.length === 0) {
+  try {
+    const raw = await fetchYahooOffers(keyword, yahooId);
+    const { offers, excludedCount } = filterAndSortOffers(raw, settings.excludeUsed);
+    return { offers, usedMock: false, method: 'yahoo', excludedCount };
+  } catch (err) {
+    const reason =
+      err instanceof Error && err.message ? err.message : 'CORS制限やキー設定等';
     const { offers, excludedCount } = filterAndSortOffers(
       buildMockOffers(product),
       settings.excludeUsed
@@ -509,18 +460,9 @@ export async function searchLowestPrices(
     return {
       offers,
       usedMock: true,
-      method: 'rakuten-yahoo',
+      method: 'yahoo',
       excludedCount,
-      note: 'API取得に失敗したため（CORS制限やキー設定等）、モックデータを表示しています。',
+      note: `Yahoo! API取得に失敗したため、モックデータを表示しています。\n詳細: ${reason}`,
     };
   }
-
-  const { offers, excludedCount } = filterAndSortOffers(combined, settings.excludeUsed);
-  return {
-    offers,
-    usedMock: false,
-    method: 'rakuten-yahoo',
-    excludedCount,
-    note: failedCount > 0 ? '一部のAPI取得に失敗したため、取得できた店舗のみ表示しています。' : undefined,
-  };
 }

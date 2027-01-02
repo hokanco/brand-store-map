@@ -49,7 +49,7 @@ export interface StoreQuery {
   dataSource?: StoreDataSource;
 }
 
-export type PriceSearchMethod = 'rakuten-yahoo' | 'gemini';
+export type PriceSearchMethod = 'yahoo' | 'gemini';
 
 export interface ProductScanResult {
   brand: string;
@@ -61,7 +61,7 @@ export interface ProductScanResult {
 export interface PriceOffer {
   id: string;
   shopName: string;
-  source: 'rakuten' | 'yahoo' | 'gemini' | 'official' | 'mock';
+  source: 'yahoo' | 'gemini' | 'official' | 'mock';
   title: string;
   price: number;
   url: string;
@@ -72,7 +72,6 @@ export interface PriceSearchSettings {
   method: PriceSearchMethod;
   excludeUsed: boolean;
   geminiApiKey: string;
-  rakutenAppId: string;
   yahooClientId: string;
 }
 

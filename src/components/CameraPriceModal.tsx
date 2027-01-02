@@ -36,7 +36,6 @@ interface CameraPriceModalProps {
 }
 
 const SOURCE_BADGE_STYLE: Record<string, { bg: string; text: string; label: string }> = {
-  rakuten: { bg: '#fef2f2', text: '#b91c1c', label: '楽天' },
   yahoo: { bg: '#eff6ff', text: '#1d4ed8', label: 'Yahoo!' },
   official: { bg: '#f4f4f5', text: '#18181b', label: '公式' },
   gemini: { bg: '#f5f3ff', text: '#6d28d9', label: 'Gemini' },
@@ -161,8 +160,8 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
               </h2>
               <p className="text-[10px] text-zinc-500">
                 {settings.method === 'gemini'
-                  ? '方式B: Gemini検索（Google Search Grounding）'
-                  : '方式A: 楽天 & Yahoo!ショッピング並列検索'}
+                  ? '方式B: Gemini検索（要・有料枠）'
+                  : '方式A: Yahoo!ショッピング API（無料）'}
               </p>
             </div>
           </div>
@@ -203,14 +202,14 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
                 <div className="grid grid-cols-2 gap-1.5">
                   <button
                     type="button"
-                    onClick={() => updateSettings({ method: 'rakuten-yahoo' })}
+                    onClick={() => updateSettings({ method: 'yahoo' })}
                     className={`rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition ${
-                      settings.method === 'rakuten-yahoo'
+                      settings.method === 'yahoo'
                         ? 'border-zinc-900 bg-zinc-900 text-white'
                         : 'border-[#e4e2dc] bg-white text-zinc-700 hover:border-zinc-400'
                     }`}
                   >
-                    (A) 楽天 &amp; Yahoo!
+                    (A) Yahoo! API
                   </button>
                   <button
                     type="button"
@@ -222,9 +221,12 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
                     }`}
                   >
                     <Sparkles className="h-3 w-3" />
-                    (B) Gemini検索
+                    (B) Gemini(有料)
                   </button>
                 </div>
+                <p className="mt-1.5 text-[10px] leading-relaxed text-zinc-500">
+                  ※ 写真からの品番読み取りはGemini無料枠OK。方式BのGoogle検索グラウンディングは有料枠のみ利用可能です。
+                </p>
               </div>
 
               <label className="flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 py-2">
@@ -247,21 +249,14 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
                   type="password"
                   value={settings.geminiApiKey}
                   onChange={(e) => updateSettings({ geminiApiKey: e.target.value })}
-                  placeholder="Gemini API Key（写真解析 & 方式B）"
-                  className="w-full rounded-lg border border-[#e4e2dc] bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
-                />
-                <input
-                  type="password"
-                  value={settings.rakutenAppId}
-                  onChange={(e) => updateSettings({ rakutenAppId: e.target.value })}
-                  placeholder="楽天 アプリID（方式A）"
+                  placeholder="Gemini API Key（写真解析・無料枠OK）"
                   className="w-full rounded-lg border border-[#e4e2dc] bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
                 />
                 <input
                   type="password"
                   value={settings.yahooClientId}
                   onChange={(e) => updateSettings({ yahooClientId: e.target.value })}
-                  placeholder="Yahoo! Client ID（方式A）"
+                  placeholder="Yahoo! Client ID（方式A・任意）"
                   className="w-full rounded-lg border border-[#e4e2dc] bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
                 />
               </div>
