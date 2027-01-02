@@ -259,6 +259,20 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
                   placeholder="Yahoo! Client ID（方式A・任意）"
                   className="w-full rounded-lg border border-[#e4e2dc] bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
                 />
+                <input
+                  type="url"
+                  value={settings.yahooProxyUrl}
+                  onChange={(e) => updateSettings({ yahooProxyUrl: e.target.value })}
+                  placeholder="Yahoo! 中継プロキシURL（Cloudflare Workers等）"
+                  className="w-full rounded-lg border border-[#e4e2dc] bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
+                />
+                <p className="text-[10px] leading-relaxed text-zinc-500">
+                  ※ GitHub PagesからYahoo! APIを直接呼ぶとCORS制限でブロックされます。リポジトリ内の{' '}
+                  <code className="rounded bg-zinc-200/70 px-1 py-0.5 text-[9px]">
+                    cloudflare-worker/yahoo-proxy.js
+                  </code>{' '}
+                  を無料の Cloudflare Workers に貼って発行したURLを入力すると取得できます。
+                </p>
               </div>
             </section>
           )}

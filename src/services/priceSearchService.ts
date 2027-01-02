@@ -47,6 +47,7 @@ export const DEFAULT_PRICE_SEARCH_SETTINGS: PriceSearchSettings = {
   excludeUsed: true,
   geminiApiKey: '',
   yahooClientId: '',
+  yahooProxyUrl: '',
 };
 
 export function loadPriceSearchSettings(): PriceSearchSettings {
@@ -59,6 +60,7 @@ export function loadPriceSearchSettings(): PriceSearchSettings {
       excludeUsed: typeof parsed.excludeUsed === 'boolean' ? parsed.excludeUsed : true,
       geminiApiKey: typeof parsed.geminiApiKey === 'string' ? parsed.geminiApiKey : '',
       yahooClientId: typeof parsed.yahooClientId === 'string' ? parsed.yahooClientId : '',
+      yahooProxyUrl: typeof parsed.yahooProxyUrl === 'string' ? parsed.yahooProxyUrl : '',
     };
   } catch {
     return DEFAULT_PRICE_SEARCH_SETTINGS;
@@ -263,10 +265,23 @@ export async function analyzeProductImage(
 
 async function fetchYahooOffers(
   keyword: string,
-  clientId: string
+  clientId: string,
+  proxyUrl: string
 ): Promise<PriceOffer[]> {
-  const url = `https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch?appid=${encodeURIComponent(clientId)}&query=${encodeURIComponent(keyword)}&results=10&sort=%2Bprice`;
-  const res = await fetch(url);
+  const trimmedProxy = proxyUrl.trim();
+  const baseUrl = trimmedProxy
+    ? trimmedProxy.replace(/\/+$/, '')
+    : 'https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch';
+  const params = new URLSearchParams({
+    query: keyword,
+    results: '15',
+    sort: '+price',
+  });
+  if (clientId) {
+    params.set('appid', clientId);
+  }
+  const sep = baseUrl.includes('?') ? '&' : '?';
+  const res = await fetch(`${baseUrl}${sep}${params.toString()}`);
   if (!res.ok) {
     throw new Error(`Yahoo! API error (${res.status})`);
   }
@@ -429,9 +444,10 @@ export async function searchLowestPrices(
     }
   }
 
-  // Method A: Yahoo! Shopping search (free API)
+  // Method A: Yahoo! Shopping search (free API, supports optional CORS proxy)
   const yahooId = settings.yahooClientId.trim();
-  if (!yahooId) {
+  const proxyUrl = settings.yahooProxyUrl.trim();
+  if (!yahooId && !proxyUrl) {
     await new Promise((resolve) => setTimeout(resolve, 450));
     const { offers, excludedCount } = filterAndSortOffers(
       buildMockOffers(product),
@@ -447,12 +463,16 @@ export async function searchLowestPrices(
   }
 
   try {
-    const raw = await fetchYahooOffers(keyword, yahooId);
+    const raw = await fetchYahooOffers(keyword, yahooId, proxyUrl);
     const { offers, excludedCount } = filterAndSortOffers(raw, settings.excludeUsed);
     return { offers, usedMock: false, method: 'yahoo', excludedCount };
   } catch (err) {
-    const reason =
+    const baseReason =
       err instanceof Error && err.message ? err.message : 'CORS制限やキー設定等';
+    const corsHint =
+      !proxyUrl && baseReason.toLowerCase().includes('failed to fetch')
+        ? '\nブラウザのCORS制限でブロックされています。歯車設定の「Yahoo! 中継プロキシURL」に Cloudflare Workers の URL を設定してください。'
+        : '';
     const { offers, excludedCount } = filterAndSortOffers(
       buildMockOffers(product),
       settings.excludeUsed
@@ -462,7 +482,7 @@ export async function searchLowestPrices(
       usedMock: true,
       method: 'yahoo',
       excludedCount,
-      note: `Yahoo! API取得に失敗したため、モックデータを表示しています。\n詳細: ${reason}`,
+      note: `Yahoo! API取得に失敗したため、モックデータを表示しています。\n詳細: ${baseReason}${corsHint}`,
     };
   }
 }

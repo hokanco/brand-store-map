@@ -73,6 +73,7 @@ export interface PriceSearchSettings {
   excludeUsed: boolean;
   geminiApiKey: string;
   yahooClientId: string;
+  yahooProxyUrl: string;
 }
 
 export interface PriceSearchResponse {
