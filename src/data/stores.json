@@ -3642,7 +3642,7 @@
     "name": "LOWRYS FARM ららぽーとTOKYO-BAY店",
     "facility": "ららぽーとTOKYO-BAY",
     "area": "千葉・船橋",
-    "address": "千葉県船橋市浜町2-1-1 ららぽーとTOKYO-BAY",
+    "address": "千葉県船橋市浜町2-1-1 ららぽーとTOKYO-BAY 南館 1F",
     "hours": "10:00〜20:00（土日祝 21:00）",
     "lat": 35.6862,
     "lng": 139.9904
@@ -3783,16 +3783,64 @@
     "id": "st-317",
     "brandId": "lacoste",
     "brandName": "LACOSTE",
-    "name": "LACOSTE 柏高島屋店",
-    "facility": "柏高島屋ステーションモール",
-    "area": "千葉・柏",
-    "address": "千葉県柏市末広町1-1 柏高島屋ステーションモール",
+    "name": "LACOSTE そごう千葉店",
+    "facility": "そごう千葉",
+    "area": "千葉",
+    "address": "千葉県千葉市中央区新町1000 そごう千葉 5F紳士",
     "hours": "10:00〜20:00",
+    "lat": 35.6119,
+    "lng": 140.1157
+  },
+  {
+    "id": "st-318",
+    "brandId": "shu-uemura",
+    "brandName": "shu uemura",
+    "name": "shu uemura そごう千葉店",
+    "facility": "そごう千葉",
+    "area": "千葉",
+    "address": "千葉県千葉市中央区新町1000 そごう千葉",
+    "hours": "10:00〜20:00",
+    "lat": 35.6117,
+    "lng": 140.1159
+  },
+  {
+    "id": "st-319",
+    "brandId": "guerlain",
+    "brandName": "GUERLAIN",
+    "name": "GUERLAIN そごう千葉店",
+    "facility": "そごう千葉",
+    "area": "千葉",
+    "address": "千葉県千葉市中央区新町1000 そごう千葉",
+    "hours": "10:00〜20:00",
+    "lat": 35.6119,
+    "lng": 140.1153
+  },
+  {
+    "id": "st-320",
+    "brandId": "agete",
+    "brandName": "agete",
+    "name": "agete そごう千葉店",
+    "facility": "そごう千葉",
+    "area": "千葉",
+    "address": "千葉県千葉市中央区新町1000 そごう千葉 1F",
+    "hours": "10:00〜20:00",
+    "lat": 35.6122,
+    "lng": 140.116
+  },
+  {
+    "id": "st-321",
+    "brandId": "lacoste",
+    "brandName": "LACOSTE",
+    "name": "LACOSTE 柏高島屋店",
+    "facility": "柏高島屋",
+    "area": "千葉・柏",
+    "address": "千葉県柏市末広町3-16 柏高島屋 6F紳士",
+    "hours": "10:30〜19:30",
     "lat": 35.862,
     "lng": 139.9698
   },
   {
-    "id": "st-318",
+    "id": "st-322",
     "brandId": "loccitane",
     "brandName": "L'OCCITANE",
     "name": "L'OCCITANE 柏高島屋ステーションモール店",
@@ -3801,10 +3849,58 @@
     "address": "千葉県柏市末広町1-1 柏高島屋ステーションモール S館 4F",
     "hours": "10:00〜20:00",
     "lat": 35.8618,
-    "lng": 139.97
+    "lng": 139.9704
   },
   {
-    "id": "st-319",
+    "id": "st-323",
+    "brandId": "urban-research-doors",
+    "brandName": "URBAN RESEARCH DOORS",
+    "name": "URBAN RESEARCH DOORS ららぽーと柏の葉店",
+    "facility": "ららぽーと柏の葉",
+    "area": "千葉・柏",
+    "address": "千葉県柏市若柴175 ららぽーと柏の葉 2F",
+    "hours": "10:00〜20:00（土 21:00）",
+    "lat": 35.8947,
+    "lng": 139.9519
+  },
+  {
+    "id": "st-324",
+    "brandId": "green-label-relaxing",
+    "brandName": "green label relaxing",
+    "name": "green label relaxing ららぽーと柏の葉店",
+    "facility": "ららぽーと柏の葉",
+    "area": "千葉・柏",
+    "address": "千葉県柏市若柴175 ららぽーと柏の葉 本館 2F",
+    "hours": "10:00〜20:00（土 21:00）",
+    "lat": 35.8945,
+    "lng": 139.9521
+  },
+  {
+    "id": "st-325",
+    "brandId": "lowrys-farm",
+    "brandName": "LOWRYS FARM",
+    "name": "LOWRYS FARM ららぽーと柏の葉店",
+    "facility": "ららぽーと柏の葉",
+    "area": "千葉・柏",
+    "address": "千葉県柏市若柴175 ららぽーと柏の葉 本館 2F",
+    "hours": "10:00〜20:00（土 21:00）",
+    "lat": 35.8947,
+    "lng": 139.9515
+  },
+  {
+    "id": "st-326",
+    "brandId": "francfranc",
+    "brandName": "Francfranc",
+    "name": "Francfranc ららぽーと柏の葉店",
+    "facility": "ららぽーと柏の葉",
+    "area": "千葉・柏",
+    "address": "千葉県柏市若柴175 ららぽーと柏の葉 本館 1F",
+    "hours": "10:00〜21:00",
+    "lat": 35.895,
+    "lng": 139.9522
+  },
+  {
+    "id": "st-327",
     "brandId": "actus",
     "brandName": "ACTUS",
     "name": "ACTUS おおたかの森店",
@@ -3816,7 +3912,7 @@
     "lng": 139.9255
   },
   {
-    "id": "st-320",
+    "id": "st-328",
     "brandId": "keyuca",
     "brandName": "KEYUCA",
     "name": "KEYUCA 流山おおたかの森S・C店",
@@ -3828,7 +3924,7 @@
     "lng": 139.9257
   },
   {
-    "id": "st-321",
+    "id": "st-329",
     "brandId": "unico",
     "brandName": "unico",
     "name": "unico 流山おおたかの森店",
@@ -3840,7 +3936,115 @@
     "lng": 139.9251
   },
   {
-    "id": "st-322",
+    "id": "st-330",
+    "brandId": "muji",
+    "brandName": "MUJI",
+    "name": "無印良品 テラスモール松戸店",
+    "facility": "テラスモール松戸",
+    "area": "千葉・松戸",
+    "address": "千葉県松戸市八ケ崎2-8-1 テラスモール松戸 1F",
+    "hours": "10:00〜20:00",
+    "lat": 35.8037,
+    "lng": 139.9403
+  },
+  {
+    "id": "st-331",
+    "brandId": "petit-main",
+    "brandName": "petit main",
+    "name": "petit main テラスモール松戸店",
+    "facility": "テラスモール松戸",
+    "area": "千葉・松戸",
+    "address": "千葉県松戸市八ケ崎2-8-1 テラスモール松戸 3F",
+    "hours": "10:00〜21:00",
+    "lat": 35.8035,
+    "lng": 139.9405
+  },
+  {
+    "id": "st-332",
+    "brandId": "lepsim",
+    "brandName": "LEPSIM",
+    "name": "LEPSIM テラスモール松戸店",
+    "facility": "テラスモール松戸",
+    "area": "千葉・松戸",
+    "address": "千葉県松戸市八ケ崎2-8-1 テラスモール松戸",
+    "hours": "10:00〜20:00",
+    "lat": 35.8037,
+    "lng": 139.9399
+  },
+  {
+    "id": "st-333",
+    "brandId": "urban-research-doors",
+    "brandName": "URBAN RESEARCH DOORS",
+    "name": "URBAN RESEARCH DOORS イクスピアリ店",
+    "facility": "イクスピアリ",
+    "area": "千葉・浦安",
+    "address": "千葉県浦安市舞浜1-4 イクスピアリ 2F トレイル＆トラック",
+    "hours": "10:00〜21:00",
+    "lat": 35.6347,
+    "lng": 139.8856
+  },
+  {
+    "id": "st-334",
+    "brandId": "rope-picnic",
+    "brandName": "ROPE' PICNIC",
+    "name": "ROPE' PICNIC イクスピアリ店",
+    "facility": "イクスピアリ",
+    "area": "千葉・浦安",
+    "address": "千葉県浦安市舞浜1-4 イクスピアリ",
+    "hours": "10:00〜21:00",
+    "lat": 35.6345,
+    "lng": 139.8858
+  },
+  {
+    "id": "st-335",
+    "brandId": "muji",
+    "brandName": "MUJI",
+    "name": "無印良品 イオンモール幕張新都心店",
+    "facility": "イオンモール幕張新都心",
+    "area": "千葉・幕張",
+    "address": "千葉県千葉市美浜区豊砂1-1 イオンモール幕張新都心 エキマエモール 1F",
+    "hours": "10:00〜21:00",
+    "lat": 35.6549,
+    "lng": 140.0258
+  },
+  {
+    "id": "st-336",
+    "brandId": "lowrys-farm",
+    "brandName": "LOWRYS FARM",
+    "name": "LOWRYS FARM イオンモール幕張新都心店",
+    "facility": "イオンモール幕張新都心",
+    "area": "千葉・幕張",
+    "address": "千葉県千葉市美浜区豊砂1-1 イオンモール幕張新都心",
+    "hours": "10:00〜21:00",
+    "lat": 35.6547,
+    "lng": 140.026
+  },
+  {
+    "id": "st-337",
+    "brandId": "lepsim",
+    "brandName": "LEPSIM",
+    "name": "LEPSIM イオンモール幕張新都心店",
+    "facility": "イオンモール幕張新都心",
+    "area": "千葉・幕張",
+    "address": "千葉県千葉市美浜区豊砂1-1 イオンモール幕張新都心",
+    "hours": "10:00〜21:00",
+    "lat": 35.6549,
+    "lng": 140.0254
+  },
+  {
+    "id": "st-338",
+    "brandId": "francfranc",
+    "brandName": "Francfranc",
+    "name": "Francfranc イオンモール幕張新都心店",
+    "facility": "イオンモール幕張新都心",
+    "area": "千葉・幕張",
+    "address": "千葉県千葉市美浜区豊砂1-1 イオンモール幕張新都心",
+    "hours": "10:00〜21:00",
+    "lat": 35.6552,
+    "lng": 140.0261
+  },
+  {
+    "id": "st-339",
     "brandId": "petit-main",
     "brandName": "petit main",
     "name": "petit main イオンモール幕張新都心店",
@@ -3848,11 +4052,203 @@
     "area": "千葉・幕張",
     "address": "千葉県千葉市美浜区豊砂1-1 イオンモール幕張新都心",
     "hours": "10:00〜21:00",
-    "lat": 35.6549,
-    "lng": 140.0258
+    "lat": 35.6544,
+    "lng": 140.0257
   },
   {
-    "id": "st-323",
+    "id": "st-340",
+    "brandId": "sense-of-place",
+    "brandName": "SENSE OF PLACE by URBAN RESEARCH",
+    "name": "SENSE OF PLACE イオンモール幕張新都心店",
+    "facility": "イオンモール幕張新都心",
+    "area": "千葉・幕張",
+    "address": "千葉県千葉市美浜区豊砂1-1 イオンモール幕張新都心",
+    "hours": "10:00〜21:00",
+    "lat": 35.6554,
+    "lng": 140.0255
+  },
+  {
+    "id": "st-341",
+    "brandId": "lacoste",
+    "brandName": "LACOSTE",
+    "name": "LACOSTE OUTLET 木更津店",
+    "facility": "三井アウトレットパーク 木更津",
+    "area": "千葉・木更津",
+    "address": "千葉県木更津市金田東3-1-1 三井アウトレットパーク 木更津",
+    "hours": "10:00〜20:00",
+    "lat": 35.4328,
+    "lng": 139.9347
+  },
+  {
+    "id": "st-342",
+    "brandId": "beams-heart",
+    "brandName": "BEAMS HEART",
+    "name": "BEAMS OUTLET 木更津店（BEAMS HEART / mini取扱）",
+    "facility": "三井アウトレットパーク 木更津",
+    "area": "千葉・木更津",
+    "address": "千葉県木更津市金田東3-1-1 三井アウトレットパーク 木更津",
+    "hours": "10:00〜20:00",
+    "lat": 35.4326,
+    "lng": 139.9349
+  },
+  {
+    "id": "st-343",
+    "brandId": "united-arrows",
+    "brandName": "UNITED ARROWS",
+    "name": "UNITED ARROWS LTD. OUTLET 木更津店",
+    "facility": "三井アウトレットパーク 木更津",
+    "area": "千葉・木更津",
+    "address": "千葉県木更津市金田東3-1-1 三井アウトレットパーク 木更津",
+    "hours": "10:00〜20:00",
+    "lat": 35.4328,
+    "lng": 139.9343
+  },
+  {
+    "id": "st-344",
+    "brandId": "urban-research",
+    "brandName": "URBAN RESEARCH",
+    "name": "URBAN RESEARCH warehouse 木更津店",
+    "facility": "三井アウトレットパーク 木更津",
+    "area": "千葉・木更津",
+    "address": "千葉県木更津市金田東3-1-1 三井アウトレットパーク 木更津",
+    "hours": "10:00〜20:00",
+    "lat": 35.4331,
+    "lng": 139.935
+  },
+  {
+    "id": "st-345",
+    "brandId": "ships-any",
+    "brandName": "SHIPS any",
+    "name": "SHIPS OUTLET 木更津店",
+    "facility": "三井アウトレットパーク 木更津",
+    "area": "千葉・木更津",
+    "address": "千葉県木更津市金田東3-1-1 三井アウトレットパーク 木更津",
+    "hours": "10:00〜20:00",
+    "lat": 35.4323,
+    "lng": 139.9346
+  },
+  {
+    "id": "st-346",
+    "brandId": "hunter",
+    "brandName": "HUNTER",
+    "name": "HUNTER 三井アウトレットパーク 木更津店",
+    "facility": "三井アウトレットパーク 木更津",
+    "area": "千葉・木更津",
+    "address": "千葉県木更津市金田東3-1-1 三井アウトレットパーク 木更津 ウエストゾーン",
+    "hours": "10:00〜20:00",
+    "lat": 35.4333,
+    "lng": 139.9344
+  },
+  {
+    "id": "st-347",
+    "brandId": "lacoste",
+    "brandName": "LACOSTE",
+    "name": "LACOSTE 酒々井プレミアム・アウトレット店",
+    "facility": "酒々井プレミアム・アウトレット",
+    "area": "千葉・酒々井",
+    "address": "千葉県印旛郡酒々井町飯積2-4-1 酒々井プレミアム・アウトレット 1825区画",
+    "hours": "10:00〜20:00",
+    "lat": 35.7161,
+    "lng": 140.2952
+  },
+  {
+    "id": "st-348",
+    "brandId": "lacoste",
+    "brandName": "LACOSTE",
+    "name": "LACOSTE ららぽーと新三郷店",
+    "facility": "ららぽーと新三郷",
+    "area": "埼玉・三郷",
+    "address": "埼玉県三郷市新三郷ららシティ3-1-1 ららぽーと新三郷 1F",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.8586,
+    "lng": 139.8655
+  },
+  {
+    "id": "st-349",
+    "brandId": "urban-research-doors",
+    "brandName": "URBAN RESEARCH DOORS",
+    "name": "URBAN RESEARCH DOORS ららぽーと新三郷店",
+    "facility": "ららぽーと新三郷",
+    "area": "埼玉・三郷",
+    "address": "埼玉県三郷市新三郷ららシティ3-1-1 ららぽーと新三郷 1F",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.8584,
+    "lng": 139.8657
+  },
+  {
+    "id": "st-350",
+    "brandId": "lepsim",
+    "brandName": "LEPSIM",
+    "name": "LEPSIM ららぽーと新三郷店",
+    "facility": "ららぽーと新三郷",
+    "area": "埼玉・三郷",
+    "address": "埼玉県三郷市新三郷ららシティ3-1-1 ららぽーと新三郷 1F",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.8586,
+    "lng": 139.8651
+  },
+  {
+    "id": "st-351",
+    "brandId": "oriental-traffic",
+    "brandName": "ORiental TRaffic",
+    "name": "WA ORiental TRaffic ららぽーと新三郷店",
+    "facility": "ららぽーと新三郷",
+    "area": "埼玉・三郷",
+    "address": "埼玉県三郷市新三郷ららシティ3-1-1 ららぽーと新三郷 1F",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.8589,
+    "lng": 139.8658
+  },
+  {
+    "id": "st-352",
+    "brandId": "muji",
+    "brandName": "MUJI",
+    "name": "無印良品 ららぽーと新三郷店",
+    "facility": "ららぽーと新三郷",
+    "area": "埼玉・三郷",
+    "address": "埼玉県三郷市新三郷ららシティ3-1-1 ららぽーと新三郷 1F",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.8581,
+    "lng": 139.8654
+  },
+  {
+    "id": "st-353",
+    "brandId": "francfranc",
+    "brandName": "Francfranc",
+    "name": "Francfranc ららぽーと新三郷店",
+    "facility": "ららぽーと新三郷",
+    "area": "埼玉・三郷",
+    "address": "埼玉県三郷市新三郷ららシティ3-1-1 ららぽーと新三郷 2F",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.8591,
+    "lng": 139.8652
+  },
+  {
+    "id": "st-354",
+    "brandId": "petit-main",
+    "brandName": "petit main",
+    "name": "and D. petit main ららぽーと新三郷店",
+    "facility": "ららぽーと新三郷",
+    "area": "埼玉・三郷",
+    "address": "埼玉県三郷市新三郷ららシティ3-1-1 ららぽーと新三郷 2F",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.8584,
+    "lng": 139.8661
+  },
+  {
+    "id": "st-355",
+    "brandId": "apres-les-cours",
+    "brandName": "apres les cours",
+    "name": "apres les cours ららぽーと新三郷店",
+    "facility": "ららぽーと新三郷",
+    "area": "埼玉・三郷",
+    "address": "埼玉県三郷市新三郷ららシティ3-1-1 ららぽーと新三郷 2F",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.8583,
+    "lng": 139.8649
+  },
+  {
+    "id": "st-356",
     "brandId": "kastane",
     "brandName": "Kastane",
     "name": "Kastane ルミネ大宮店",
@@ -3864,7 +4260,7 @@
     "lng": 139.624
   },
   {
-    "id": "st-324",
+    "id": "st-357",
     "brandId": "urban-research",
     "brandName": "URBAN RESEARCH",
     "name": "URBAN RESEARCH ルミネ大宮店",
@@ -3876,7 +4272,7 @@
     "lng": 139.6242
   },
   {
-    "id": "st-325",
+    "id": "st-358",
     "brandId": "kbf",
     "brandName": "KBF",
     "name": "KBF ルミネ大宮店",
@@ -3888,7 +4284,7 @@
     "lng": 139.6236
   },
   {
-    "id": "st-326",
+    "id": "st-359",
     "brandId": "fray-id",
     "brandName": "FRAY I.D",
     "name": "FRAY I.D ルミネ大宮店",
@@ -3900,7 +4296,7 @@
     "lng": 139.6243
   },
   {
-    "id": "st-327",
+    "id": "st-360",
     "brandId": "ete",
     "brandName": "ete",
     "name": "ete ルミネ大宮店",
@@ -3912,7 +4308,7 @@
     "lng": 139.6239
   },
   {
-    "id": "st-328",
+    "id": "st-361",
     "brandId": "agete",
     "brandName": "agete",
     "name": "agete ルミネ大宮店",
@@ -3924,7 +4320,7 @@
     "lng": 139.6237
   },
   {
-    "id": "st-329",
+    "id": "st-362",
     "brandId": "slobe-iena",
     "brandName": "SLOBE IENA",
     "name": "SLOBE IENA 大宮ルミネ店",
@@ -3936,7 +4332,7 @@
     "lng": 139.6246
   },
   {
-    "id": "st-330",
+    "id": "st-363",
     "brandId": "hare",
     "brandName": "HARE",
     "name": "HARE ルミネ大宮店",
@@ -3948,7 +4344,7 @@
     "lng": 139.6234
   },
   {
-    "id": "st-331",
+    "id": "st-364",
     "brandId": "oriental-traffic",
     "brandName": "ORiental TRaffic",
     "name": "ORiental TRaffic ルミネ大宮店",
@@ -3960,7 +4356,7 @@
     "lng": 139.6242
   },
   {
-    "id": "st-332",
+    "id": "st-365",
     "brandId": "rope-picnic",
     "brandName": "ROPE' PICNIC",
     "name": "ROPE' PICNIC ルミネ大宮店",
@@ -3972,7 +4368,7 @@
     "lng": 139.6243
   },
   {
-    "id": "st-333",
+    "id": "st-366",
     "brandId": "osaji",
     "brandName": "OSAJI",
     "name": "OSAJI ルミネ大宮店",
@@ -3984,7 +4380,7 @@
     "lng": 139.6233
   },
   {
-    "id": "st-334",
+    "id": "st-367",
     "brandId": "loccitane",
     "brandName": "L'OCCITANE",
     "name": "L'OCCITANE ルミネ大宮店",
@@ -3996,7 +4392,7 @@
     "lng": 139.6248
   },
   {
-    "id": "st-335",
+    "id": "st-368",
     "brandId": "francfranc",
     "brandName": "Francfranc",
     "name": "Francfranc ルミネ大宮店",
@@ -4008,7 +4404,7 @@
     "lng": 139.6236
   },
   {
-    "id": "st-336",
+    "id": "st-369",
     "brandId": "unico",
     "brandName": "unico",
     "name": "unico 大宮（ルミネ大宮）",
@@ -4020,7 +4416,7 @@
     "lng": 139.6238
   },
   {
-    "id": "st-337",
+    "id": "st-370",
     "brandId": "emmel-refines",
     "brandName": "EMMEL REFINES",
     "name": "EMMEL REFINES ルミネ大宮店（GLR取扱）",
@@ -4032,7 +4428,19 @@
     "lng": 139.6247
   },
   {
-    "id": "st-338",
+    "id": "st-371",
+    "brandId": "guerlain",
+    "brandName": "GUERLAIN",
+    "name": "GUERLAIN そごう大宮店",
+    "facility": "そごう大宮",
+    "area": "埼玉・大宮",
+    "address": "埼玉県さいたま市大宮区桜木町1-6-2 そごう大宮 2F",
+    "hours": "10:00〜20:00",
+    "lat": 35.9062,
+    "lng": 139.6215
+  },
+  {
+    "id": "st-372",
     "brandId": "green-label-relaxing",
     "brandName": "green label relaxing",
     "name": "green label relaxing コクーンシティ さいたま新都心店",
@@ -4044,7 +4452,7 @@
     "lng": 139.6352
   },
   {
-    "id": "st-339",
+    "id": "st-373",
     "brandId": "urban-research",
     "brandName": "URBAN RESEARCH",
     "name": "URBAN RESEARCH Store コクーンシティ さいたま新都心店",
@@ -4056,7 +4464,7 @@
     "lng": 139.6354
   },
   {
-    "id": "st-340",
+    "id": "st-374",
     "brandId": "keyuca",
     "brandName": "KEYUCA",
     "name": "KEYUCA コクーンシティ店",
@@ -4068,7 +4476,7 @@
     "lng": 139.6348
   },
   {
-    "id": "st-341",
+    "id": "st-375",
     "brandId": "petit-main",
     "brandName": "petit main",
     "name": "petit main コクーンシティ店",
@@ -4080,7 +4488,7 @@
     "lng": 139.6355
   },
   {
-    "id": "st-342",
+    "id": "st-376",
     "brandId": "apres-les-cours",
     "brandName": "apres les cours",
     "name": "apres les cours コクーンシティ店（F.O.ストア）",
@@ -4092,7 +4500,7 @@
     "lng": 139.6351
   },
   {
-    "id": "st-343",
+    "id": "st-377",
     "brandId": "lepsim",
     "brandName": "LEPSIM",
     "name": "LEPSIM コクーンシティ店",
@@ -4104,7 +4512,7 @@
     "lng": 139.6349
   },
   {
-    "id": "st-344",
+    "id": "st-378",
     "brandId": "rope-picnic",
     "brandName": "ROPE' PICNIC",
     "name": "ROPE' PICNIC コクーンシティ店",
@@ -4116,7 +4524,7 @@
     "lng": 139.6358
   },
   {
-    "id": "st-345",
+    "id": "st-379",
     "brandId": "actus",
     "brandName": "ACTUS",
     "name": "ACTUS さいたま新都心店",
@@ -4128,7 +4536,7 @@
     "lng": 139.6346
   },
   {
-    "id": "st-346",
+    "id": "st-380",
     "brandId": "lacoste",
     "brandName": "LACOSTE",
     "name": "LACOSTE コクーンシティさいたま新都心店",
@@ -4140,7 +4548,7 @@
     "lng": 139.6354
   },
   {
-    "id": "st-347",
+    "id": "st-381",
     "brandId": "green-label-relaxing",
     "brandName": "green label relaxing",
     "name": "green label relaxing 浦和パルコ店",
@@ -4152,7 +4560,7 @@
     "lng": 139.6584
   },
   {
-    "id": "st-348",
+    "id": "st-382",
     "brandId": "beauty-and-youth",
     "brandName": "BEAUTY&YOUTH UNITED ARROWS",
     "name": "BEAUTY&YOUTH UNITED ARROWS 浦和店",
@@ -4164,7 +4572,7 @@
     "lng": 139.6586
   },
   {
-    "id": "st-349",
+    "id": "st-383",
     "brandId": "urban-research-doors",
     "brandName": "URBAN RESEARCH DOORS",
     "name": "URBAN RESEARCH DOORS 浦和パルコ店",
@@ -4176,7 +4584,7 @@
     "lng": 139.658
   },
   {
-    "id": "st-350",
+    "id": "st-384",
     "brandId": "emmel-refines",
     "brandName": "EMMEL REFINES",
     "name": "EMMEL REFINES 浦和パルコ店（GLR取扱）",
@@ -4188,7 +4596,7 @@
     "lng": 139.6587
   },
   {
-    "id": "st-351",
+    "id": "st-385",
     "brandId": "lacoste",
     "brandName": "LACOSTE",
     "name": "LACOSTE イオンレイクタウン店",
@@ -4200,7 +4608,7 @@
     "lng": 139.8266
   },
   {
-    "id": "st-352",
+    "id": "st-386",
     "brandId": "unico",
     "brandName": "unico",
     "name": "unico イオンレイクタウン店",
@@ -4212,7 +4620,7 @@
     "lng": 139.8268
   },
   {
-    "id": "st-353",
+    "id": "st-387",
     "brandId": "francfranc",
     "brandName": "Francfranc",
     "name": "Francfranc イオンレイクタウン店",
@@ -4224,7 +4632,7 @@
     "lng": 139.8262
   },
   {
-    "id": "st-354",
+    "id": "st-388",
     "brandId": "muji",
     "brandName": "MUJI",
     "name": "無印良品 イオンレイクタウン店",
@@ -4236,19 +4644,67 @@
     "lng": 139.8269
   },
   {
-    "id": "st-355",
-    "brandId": "lepsim",
-    "brandName": "LEPSIM",
-    "name": "LEPSIM ららぽーと新三郷店",
-    "facility": "ららぽーと新三郷",
-    "area": "埼玉・三郷",
-    "address": "埼玉県三郷市新三郷ららシティ3-1-1 ららぽーと新三郷 1F",
+    "id": "st-389",
+    "brandId": "lacoste",
+    "brandName": "LACOSTE",
+    "name": "LACOSTE ららぽーと富士見店",
+    "facility": "ららぽーと富士見",
+    "area": "埼玉・富士見",
+    "address": "埼玉県富士見市山室1-1313 ららぽーと富士見 2F",
     "hours": "10:00〜20:00（土日祝 21:00）",
-    "lat": 35.8586,
-    "lng": 139.8655
+    "lat": 35.8565,
+    "lng": 139.5632
   },
   {
-    "id": "st-356",
+    "id": "st-390",
+    "brandId": "green-label-relaxing",
+    "brandName": "green label relaxing",
+    "name": "green label relaxing ららぽーと富士見店",
+    "facility": "ららぽーと富士見",
+    "area": "埼玉・富士見",
+    "address": "埼玉県富士見市山室1-1313 ららぽーと富士見",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.8563,
+    "lng": 139.5634
+  },
+  {
+    "id": "st-391",
+    "brandId": "beauty-and-youth",
+    "brandName": "BEAUTY&YOUTH UNITED ARROWS",
+    "name": "BEAUTY&YOUTH UNITED ARROWS ららぽーと富士見店",
+    "facility": "ららぽーと富士見",
+    "area": "埼玉・富士見",
+    "address": "埼玉県富士見市山室1-1313 ららぽーと富士見",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.8565,
+    "lng": 139.5628
+  },
+  {
+    "id": "st-392",
+    "brandId": "petit-main",
+    "brandName": "petit main",
+    "name": "petit main ららぽーと富士見店",
+    "facility": "ららぽーと富士見",
+    "area": "埼玉・富士見",
+    "address": "埼玉県富士見市山室1-1313 ららぽーと富士見 2F",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.8568,
+    "lng": 139.5635
+  },
+  {
+    "id": "st-393",
+    "brandId": "francfranc",
+    "brandName": "Francfranc",
+    "name": "Francfranc ららぽーと富士見店",
+    "facility": "ららぽーと富士見",
+    "area": "埼玉・富士見",
+    "address": "埼玉県富士見市山室1-1313 ららぽーと富士見 3F",
+    "hours": "10:00〜20:00（土日祝 21:00）",
+    "lat": 35.856,
+    "lng": 139.5631
+  },
+  {
+    "id": "st-394",
     "brandId": "lacoste",
     "brandName": "LACOSTE",
     "name": "LACOSTE エミテラス所沢店",
@@ -4258,5 +4714,65 @@
     "hours": "10:00〜21:00",
     "lat": 35.786,
     "lng": 139.4706
+  },
+  {
+    "id": "st-395",
+    "brandId": "lacoste",
+    "brandName": "LACOSTE",
+    "name": "LACOSTE OUTLET 入間店",
+    "facility": "三井アウトレットパーク 入間",
+    "area": "埼玉・入間",
+    "address": "埼玉県入間市宮寺3169-1 三井アウトレットパーク 入間 1F",
+    "hours": "10:00〜20:00",
+    "lat": 35.8174,
+    "lng": 139.3547
+  },
+  {
+    "id": "st-396",
+    "brandId": "beams-heart",
+    "brandName": "BEAMS HEART",
+    "name": "BEAMS OUTLET 入間店（BEAMS HEART / mini取扱）",
+    "facility": "三井アウトレットパーク 入間",
+    "area": "埼玉・入間",
+    "address": "埼玉県入間市宮寺3169-1 三井アウトレットパーク 入間 ウエストプラザ 1F",
+    "hours": "10:00〜20:00",
+    "lat": 35.8172,
+    "lng": 139.3549
+  },
+  {
+    "id": "st-397",
+    "brandId": "united-arrows",
+    "brandName": "UNITED ARROWS",
+    "name": "UNITED ARROWS LTD. OUTLET 入間店",
+    "facility": "三井アウトレットパーク 入間",
+    "area": "埼玉・入間",
+    "address": "埼玉県入間市宮寺3169-1 三井アウトレットパーク 入間",
+    "hours": "10:00〜20:00",
+    "lat": 35.8174,
+    "lng": 139.3543
+  },
+  {
+    "id": "st-398",
+    "brandId": "urban-research",
+    "brandName": "URBAN RESEARCH",
+    "name": "URBAN RESEARCH warehouse 入間店",
+    "facility": "三井アウトレットパーク 入間",
+    "area": "埼玉・入間",
+    "address": "埼玉県入間市宮寺3169-1 三井アウトレットパーク 入間",
+    "hours": "10:00〜20:00",
+    "lat": 35.8177,
+    "lng": 139.355
+  },
+  {
+    "id": "st-399",
+    "brandId": "ships-any",
+    "brandName": "SHIPS any",
+    "name": "SHIPS OUTLET 入間店",
+    "facility": "三井アウトレットパーク 入間",
+    "area": "埼玉・入間",
+    "address": "埼玉県入間市宮寺3169-1 三井アウトレットパーク 入間 ノースストリート 1F",
+    "hours": "10:00〜20:00",
+    "lat": 35.8169,
+    "lng": 139.3546
   }
 ]

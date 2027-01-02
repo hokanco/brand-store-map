@@ -4,6 +4,7 @@ import { CATEGORY_META } from '../utils/category';
 import { formatDistance, isNearbyStore } from '../utils/distance';
 import { getBrandOfficialUrl, getBrandZozoUrl } from '../utils/brandLinks';
 import { buildGoogleMapsUrl } from '../services/storeService';
+import { BrandLogo } from './BrandLogo';
 
 export interface StoreListItem extends Store {
   distanceKm: number | null;
@@ -157,9 +158,12 @@ export function StoreListPanel({
                         )}
                       </div>
 
-                      <h3 className="mt-1.5 text-sm font-bold leading-snug text-zinc-900">
-                        {store.name}
-                      </h3>
+                      <div className="mt-1.5 flex items-center gap-2.5">
+                        <BrandLogo brand={brand} fallbackName={store.brandName} size="md" />
+                        <h3 className="min-w-0 flex-1 text-sm font-bold leading-snug text-zinc-900">
+                          {store.name}
+                        </h3>
+                      </div>
 
                       <div className="mt-1.5 space-y-1 text-[11px] text-zinc-600">
                         <p className="flex items-start gap-1.5">

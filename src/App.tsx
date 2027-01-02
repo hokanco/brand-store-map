@@ -26,6 +26,7 @@ import {
 } from './components/StoreListPanel';
 import { StoreMap, type MapFlyTarget } from './components/StoreMap';
 import { DestinationPicker } from './components/DestinationPicker';
+import { BrandLogo } from './components/BrandLogo';
 import {
   fetchStoresWithMeta,
   getMockStoreCountsByBrand,
@@ -1068,9 +1069,16 @@ export function App() {
                           {distanceReferenceLabel}最寄り • {nearestStore.facility}
                         </span>
                       </div>
-                      <p className="mt-1 truncate text-xs font-bold text-zinc-900">
-                        {nearestStore.name}
-                      </p>
+                      <div className="mt-1 flex items-center gap-1.5">
+                        <BrandLogo
+                          brand={brandMap.get(nearestStore.brandId)}
+                          fallbackName={nearestStore.brandName}
+                          size="xs"
+                        />
+                        <p className="truncate text-xs font-bold text-zinc-900">
+                          {nearestStore.name}
+                        </p>
+                      </div>
                     </div>
                     <span
                       className={`shrink-0 text-[11px] font-semibold ${

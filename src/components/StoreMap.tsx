@@ -25,8 +25,10 @@ import type { Brand, DestinationPlace, MapStyleId } from '../types';
 import { CATEGORY_META } from '../utils/category';
 import { formatDistance, isNearbyStore } from '../utils/distance';
 import { getBrandOfficialUrl, getBrandZozoUrl } from '../utils/brandLinks';
+import { escapeHtml, getBrandInitials, getBrandLogoUrl } from '../utils/brandLogo';
 import { buildGoogleMapsUrl } from '../services/storeService';
 import type { StoreListItem } from './StoreListPanel';
+import { BrandLogo } from './BrandLogo';
 
 // MapLibre GL v6 resolves its render worker relative to import.meta.url, which 404s
 // in bundled production builds unless explicitly pointed at a Vite-emitted worker chunk.
@@ -121,20 +123,52 @@ function OpenFreeMapPositronLayer() {
 
 function createStoreIcon(
   color: string,
-  options: { active?: boolean; nearby?: boolean } = {}
+  options: { active?: boolean; nearby?: boolean; brand?: Brand; fallbackName?: string } = {}
 ): L.DivIcon {
   const classes = ['store-pin'];
   if (options.active) classes.push('store-pin-active');
   if (options.nearby) classes.push('store-pin-nearby');
-  const size = options.nearby ? 26 : 22;
+  const size = options.nearby ? 32 : 28;
+  const label = options.brand?.nameEn ?? options.fallbackName ?? '';
+  const initials = escapeHtml(getBrandInitials(label));
+  const logoUrl = getBrandLogoUrl(options.brand);
+  const borderColor = options.nearby ? NEARBY_PIN_COLOR : color;
+
+  const innerHtml = logoUrl
+    ? `<img class="store-pin-img" src="${escapeHtml(logoUrl)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="store-pin-monogram" style="display:none;color:${borderColor};">${initials}</span>`
+    : `<span class="store-pin-monogram" style="color:${borderColor};">${initials}</span>`;
 
   return L.divIcon({
     className: classes.join(' '),
-    html: `<div class="store-pin-inner" style="background-color:${color};"></div>`,
+    html: `<div class="store-pin-inner" style="border-color:${borderColor};">${innerHtml}</div>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
     popupAnchor: [0, -size / 2 - 4],
   });
+}
+
+const storeIconCache = new Map<string, L.DivIcon>();
+
+function getStoreIcon(
+  brand: Brand | undefined,
+  fallbackName: string,
+  category: string,
+  isSelected: boolean,
+  isNearby: boolean
+): L.DivIcon {
+  const color = CATEGORY_META[category as keyof typeof CATEGORY_META]?.color ?? '#18181b';
+  const key = `${brand?.id ?? fallbackName}:${category}:${isSelected ? 1 : 0}:${isNearby ? 1 : 0}`;
+  const cached = storeIconCache.get(key);
+  if (cached) return cached;
+
+  const icon = createStoreIcon(color, {
+    active: isSelected,
+    nearby: isNearby,
+    brand,
+    fallbackName,
+  });
+  storeIconCache.set(key, icon);
+  return icon;
 }
 
 const USER_LOCATION_ICON = L.divIcon({
@@ -227,19 +261,24 @@ function StoreMarkerItem({
                 </span>
               )}
             </div>
-            <h3 className="mt-1.5 text-sm font-bold leading-snug text-zinc-900">
-              {store.name}
-            </h3>
-            <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-zinc-500">
-              <StoreIcon className="h-3 w-3 shrink-0" />
-              <span className="truncate">
-                {brand?.nameEn ?? store.brandName}
-                {brand?.nameJa ? `（${brand.nameJa}）` : ''}
-              </span>
-            </p>
-            <p className="mt-0.5 text-[11px] text-zinc-400">
-              場所: {store.facility}
-            </p>
+            <div className="mt-2 flex items-start gap-2.5">
+              <BrandLogo brand={brand} fallbackName={store.brandName} size="lg" className="mt-0.5" />
+              <div className="min-w-0 flex-1">
+                <h3 className="text-sm font-bold leading-snug text-zinc-900">
+                  {store.name}
+                </h3>
+                <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-zinc-500">
+                  <StoreIcon className="h-3 w-3 shrink-0" />
+                  <span className="truncate">
+                    {brand?.nameEn ?? store.brandName}
+                    {brand?.nameJa ? `（${brand.nameJa}）` : ''}
+                  </span>
+                </p>
+                <p className="mt-0.5 text-[11px] text-zinc-400">
+                  場所: {store.facility}
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="space-y-2 px-4 py-3 text-xs text-zinc-700">
@@ -318,21 +357,6 @@ export function StoreMap({
   selectedStoreTrigger,
   onSelectStoreId,
 }: StoreMapProps) {
-  const categoryIcons = useMemo(() => {
-    const normal: Record<string, L.DivIcon> = {};
-    const active: Record<string, L.DivIcon> = {};
-    for (const [category, meta] of Object.entries(CATEGORY_META)) {
-      normal[category] = createStoreIcon(meta.color, { active: false });
-      active[category] = createStoreIcon(meta.color, { active: true });
-    }
-    const nearbyNormal = createStoreIcon(NEARBY_PIN_COLOR, { nearby: true });
-    const nearbyActive = createStoreIcon(NEARBY_PIN_COLOR, {
-      active: true,
-      nearby: true,
-    });
-    return { normal, active, nearbyNormal, nearbyActive };
-  }, []);
-
   const markersKey = useMemo(
     () =>
       stores
@@ -410,13 +434,7 @@ export function StoreMap({
           const category = brand?.category ?? 'アパレル';
           const isSelected = store.id === selectedStoreId;
           const isNearby = isNearbyStore(store.distanceKm);
-          const icon = isNearby
-            ? isSelected
-              ? categoryIcons.nearbyActive
-              : categoryIcons.nearbyNormal
-            : isSelected
-              ? (categoryIcons.active[category] ?? categoryIcons.active['アパレル'])
-              : (categoryIcons.normal[category] ?? categoryIcons.normal['アパレル']);
+          const icon = getStoreIcon(brand, store.brandName, category, isSelected, isNearby);
 
           return (
             <StoreMarkerItem

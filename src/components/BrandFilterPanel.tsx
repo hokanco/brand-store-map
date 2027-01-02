@@ -2,6 +2,7 @@ import { CheckSquare, ExternalLink, Search, ShoppingBag, Square, X } from 'lucid
 import type { Brand, BrandCategory } from '../types';
 import { CATEGORY_LIST, CATEGORY_META } from '../utils/category';
 import { getBrandOfficialUrl, getBrandZozoUrl } from '../utils/brandLinks';
+import { BrandLogo } from './BrandLogo';
 
 export type CategoryFilter = 'すべて' | BrandCategory;
 
@@ -194,12 +195,15 @@ export function BrandFilterPanel({
                       className="brand-checkbox h-4 w-4 shrink-0 cursor-pointer rounded border-zinc-300"
                     />
                     <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-                      <span className="min-w-0">
-                        <span className="block truncate text-sm font-semibold text-zinc-900 leading-snug">
-                          {brand.nameEn}
-                        </span>
-                        <span className="block truncate text-[11px] text-zinc-500">
-                          {brand.nameJa}
+                      <span className="flex min-w-0 items-center gap-2">
+                        <BrandLogo brand={brand} size="sm" />
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-semibold text-zinc-900 leading-snug">
+                            {brand.nameEn}
+                          </span>
+                          <span className="block truncate text-[11px] text-zinc-500">
+                            {brand.nameJa}
+                          </span>
                         </span>
                       </span>
                       <span className="flex shrink-0 items-center gap-1.5">

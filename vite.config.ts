@@ -81,6 +81,20 @@ export default defineConfig({
             },
           },
           {
+            urlPattern: /^https:\/\/www\.google\.com\/s2\/favicons.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'brand-logos',
+              expiration: {
+                maxEntries: 120,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+          {
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,
             handler: 'CacheFirst',
             options: {
