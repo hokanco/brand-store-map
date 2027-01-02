@@ -48,3 +48,38 @@ export interface StoreQuery {
   radiusKm?: number;
   dataSource?: StoreDataSource;
 }
+
+export type PriceSearchMethod = 'rakuten-yahoo' | 'gemini';
+
+export interface ProductScanResult {
+  brand: string;
+  productCode: string;
+  janCode?: string;
+  isMock: boolean;
+}
+
+export interface PriceOffer {
+  id: string;
+  shopName: string;
+  source: 'rakuten' | 'yahoo' | 'gemini' | 'official' | 'mock';
+  title: string;
+  price: number;
+  url: string;
+  imageUrl?: string;
+}
+
+export interface PriceSearchSettings {
+  method: PriceSearchMethod;
+  excludeUsed: boolean;
+  geminiApiKey: string;
+  rakutenAppId: string;
+  yahooClientId: string;
+}
+
+export interface PriceSearchResponse {
+  offers: PriceOffer[];
+  usedMock: boolean;
+  method: PriceSearchMethod;
+  excludedCount: number;
+  note?: string;
+}

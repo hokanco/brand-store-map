@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Camera,
   Crosshair,
   Database,
   Download,
@@ -27,6 +28,7 @@ import {
 import { StoreMap, type MapFlyTarget } from './components/StoreMap';
 import { DestinationPicker } from './components/DestinationPicker';
 import { BrandLogo } from './components/BrandLogo';
+import { CameraPriceModal } from './components/CameraPriceModal';
 import {
   fetchStoresWithMeta,
   getMockStoreCountsByBrand,
@@ -107,6 +109,7 @@ export function App() {
   const [destination, setDestination] = useState<DestinationPlace | null>(null);
   const [referenceMode, setReferenceMode] = useState<ReferenceMode>('current');
   const [isDestinationOpen, setIsDestinationOpen] = useState(false);
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
 
   const [isLocating, setIsLocating] = useState(false);
   const [locationNotice, setLocationNotice] = useState<string | null>(null);
@@ -805,6 +808,17 @@ export function App() {
           onSelectStoreId={(id) => setSelectedStoreId(id)}
         />
 
+        {/* Top-Right Floating Camera Button (directly below Leaflet +/- zoom controls) */}
+        <button
+          type="button"
+          onClick={() => setIsCameraOpen(true)}
+          aria-label="写真からブランド・品番解析と最安値検索"
+          title="写真から品番解析・最安値検索"
+          className="pointer-events-auto absolute top-[96px] right-[10px] z-[400] flex h-9 w-[38px] items-center justify-center rounded-xl border border-zinc-900/10 bg-white/95 text-zinc-900 shadow-[0_4px_14px_rgba(24,24,27,0.08)] backdrop-blur-md transition hover:bg-zinc-50 active:scale-95"
+        >
+          <Camera className="h-[18px] w-[18px]" />
+        </button>
+
         {/* Mobile Floating Top Bar: Title + Version + Data source pill + Destination + 4-Group Pills */}
         <div className="pointer-events-none absolute top-0 right-14 left-3 z-[400] flex flex-col gap-1.5 pt-safe lg:hidden">
           <div className="pointer-events-auto flex items-center gap-1.5">
@@ -1167,6 +1181,12 @@ export function App() {
         onSelect={handleSelectDestination}
         onClear={handleClearDestination}
         onClose={() => setIsDestinationOpen(false)}
+      />
+
+      {/* ===== Camera Photo Scan & Lowest Price Modal ===== */}
+      <CameraPriceModal
+        isOpen={isCameraOpen}
+        onClose={() => setIsCameraOpen(false)}
       />
     </div>
   );
