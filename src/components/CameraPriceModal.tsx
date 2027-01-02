@@ -22,6 +22,8 @@ import {
   analyzeProductImage,
   buildAmazonSearchUrl,
   buildGoogleShoppingUrl,
+  buildMercariSearchUrl,
+  buildYahooShoppingSearchUrl,
   buildZozoSearchUrl,
   loadPriceSearchSettings,
   savePriceSearchSettings,
@@ -529,34 +531,54 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
         {/* Footer Quick Compare Links */}
         <footer className="shrink-0 border-t border-[#e4e2dc] bg-[#f8f7f4] px-4 py-3 pb-safe">
           <p className="mb-2 text-[10px] font-semibold text-zinc-500">
-            クイック検索・比較
+            クイック検索・比較（無料・API不要）
           </p>
-          <div className="grid grid-cols-3 gap-1.5">
-            <a
-              href={buildAmazonSearchUrl(queryBrand || 'ファッション', queryCode)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1 rounded-xl border border-[#e4e2dc] bg-white px-2 py-2 text-[11px] font-semibold text-zinc-800 no-underline transition hover:border-amber-400 hover:bg-amber-50"
-            >
-              Amazonで探す
-            </a>
-            <a
-              href={buildZozoSearchUrl(queryBrand || 'ファッション', queryCode)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1 rounded-xl border border-[#e4e2dc] bg-white px-2 py-2 text-[11px] font-semibold text-zinc-800 no-underline transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white"
-            >
-              <ShoppingBag className="h-3 w-3 shrink-0" />
-              ZOZOで探す
-            </a>
-            <a
-              href={buildGoogleShoppingUrl(queryBrand || 'ファッション', queryCode)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1 rounded-xl border border-[#e4e2dc] bg-white px-2 py-2 text-[11px] font-semibold text-zinc-800 no-underline transition hover:border-blue-400 hover:bg-blue-50"
-            >
-              Google比較
-            </a>
+          <div className="space-y-1.5">
+            <div className="grid grid-cols-3 gap-1.5">
+              <a
+                href={buildZozoSearchUrl(queryBrand || 'ファッション', queryCode)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1 rounded-xl border border-[#e4e2dc] bg-white px-2 py-2 text-[11px] font-semibold text-zinc-800 no-underline transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white"
+              >
+                <ShoppingBag className="h-3 w-3 shrink-0" />
+                ZOZO(新品)
+              </a>
+              <a
+                href={buildYahooShoppingSearchUrl(queryBrand || 'ファッション', queryCode)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1 rounded-xl border border-[#e4e2dc] bg-white px-2 py-2 text-[11px] font-semibold text-zinc-800 no-underline transition hover:border-rose-400 hover:bg-rose-50"
+              >
+                Yahoo!(安い順)
+              </a>
+              <a
+                href={buildAmazonSearchUrl(queryBrand || 'ファッション', queryCode)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1 rounded-xl border border-[#e4e2dc] bg-white px-2 py-2 text-[11px] font-semibold text-zinc-800 no-underline transition hover:border-amber-400 hover:bg-amber-50"
+              >
+                Amazon
+              </a>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              <a
+                href={buildGoogleShoppingUrl(queryBrand || 'ファッション', queryCode)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1 rounded-xl border border-[#e4e2dc] bg-white px-2 py-2 text-[11px] font-semibold text-zinc-800 no-underline transition hover:border-blue-400 hover:bg-blue-50"
+              >
+                Googleショッピング比較
+              </a>
+              <a
+                href={buildMercariSearchUrl(queryBrand || 'ファッション', queryCode)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1 rounded-xl border border-[#e4e2dc] bg-white px-2 py-2 text-[11px] font-semibold text-zinc-800 no-underline transition hover:border-red-400 hover:bg-red-50"
+              >
+                メルカリ（中古相場）
+              </a>
+            </div>
           </div>
         </footer>
       </div>

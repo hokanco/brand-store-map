@@ -82,12 +82,22 @@ export function buildAmazonSearchUrl(brand: string, productCode: string): string
 
 export function buildZozoSearchUrl(brand: string, productCode: string): string {
   const q = encodeURIComponent(`${brand} ${productCode}`.trim());
-  return `https://zozo.jp/search/?p_keyv=${q}`;
+  return `https://zozo.jp/search/?p_keyv=${q}&p_stype=1`;
+}
+
+export function buildYahooShoppingSearchUrl(brand: string, productCode: string): string {
+  const q = encodeURIComponent(`${brand} ${productCode}`.trim());
+  return `https://shopping.yahoo.co.jp/search?p=${q}&X=2`;
 }
 
 export function buildGoogleShoppingUrl(brand: string, productCode: string): string {
   const q = encodeURIComponent(`${brand} ${productCode}`.trim());
   return `https://www.google.com/search?tbm=shop&q=${q}`;
+}
+
+export function buildMercariSearchUrl(brand: string, productCode: string): string {
+  const q = encodeURIComponent(`${brand} ${productCode}`.trim());
+  return `https://jp.mercari.com/search?keyword=${q}`;
 }
 
 function shouldExcludeTitle(title: string): boolean {
