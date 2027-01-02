@@ -11,7 +11,7 @@ st-009,osaji,OSAJI,OSAJI 渋谷ヒカリエ ShinQs店,渋谷ヒカリエ ShinQs,
 st-010,loccitane,L'OCCITANE,ロクシタン 渋谷店,渋谷駅前路面店,渋谷,東京都渋谷区道玄坂2-3-1 渋谷駅前ビル 1F,10:00〜21:00,35.6594,139.6997
 st-011,beauty-and-youth,BEAUTY&YOUTH UNITED ARROWS,BEAUTY&YOUTH 渋谷公園通り店,渋谷公園通り,渋谷,東京都渋谷区神南1-19-11 パークウェースクエア2 1-2F,11:00〜20:00,35.6632,139.6995
 st-012,mardi-mercredi,Mardi Mercredi,Mardi Mercredi 代官山フラッグシップ,代官山路面店,代官山,東京都渋谷区猿楽町24-7 代官山プラザ 1F,11:00〜20:00,35.6494,139.7014
-st-013,ameri,Ameri,Ameri VINTAGE 代官山店,代官山路面店,代官山,東京都渋谷区猿楽町30-8 ツインビル代官山 B棟 1F,11:00〜20:00,35.6486,139.7021
+st-013,ameri,Ameri,Ameri VINTAGE 代官山店,代官山路面店,代官山,東京都渋谷区代官山町20-23 Forestgate Daikanyama 1F MAIN棟,11:00〜20:00,35.6486,139.7021
 st-014,clane,CLANE,CLANE 表参道店,表参道ヒルズ,表参道,東京都渋谷区神宮前4-12-10 表参道ヒルズ B1F,11:00〜20:00,35.6673,139.7086
 st-015,loeff,LOEFF,LOEFF 原宿本店,ユナイテッドアローズ 原宿本店,表参道,東京都渋谷区神宮前3-28-1 1F,11:00〜20:00,35.6701,139.7095
 st-016,todayful,TODAYFUL,LIFE’s 代官山店 (TODAYFUL),代官山路面店,代官山,東京都渋谷区猿楽町20-9,11:00〜20:00,35.6502,139.7028
@@ -45,7 +45,6 @@ st-043,ships-any,SHIPS any,SHIPS any 池袋ルミネ店,ルミネ池袋,池袋,�
 st-044,lepsim,LEPSIM,LEPSIM 池袋サンシャインシティ店,サンシャインシティ,池袋,東京都豊島区東池袋3-1-2 アルパ 1F,10:00〜20:00,35.7289,139.7186
 st-045,urban-research-doors,URBAN RESEARCH DOORS,URBAN RESEARCH DOORS ららぽーと横浜店,ららぽーと横浜,横浜,神奈川県横浜市都筑区池辺町4035-1 ららぽーと横浜 2F,10:00〜20:00（土日祝 21:00）,35.5162,139.5665
 st-046,apres-les-cours,apres les cours,apres les cours ららぽーと横浜店,ららぽーと横浜,横浜,神奈川県横浜市都筑区池辺町4035-1 ららぽーと横浜 2F,10:00〜20:00（土日祝 21:00）,35.5166,139.5669
-st-047,samansa-mos2-lagom,Samansa Mos2 Lagom,Samansa Mos2 Lagom ららぽーと横浜店,ららぽーと横浜,横浜,神奈川県横浜市都筑区池辺町4035-1 ららぽーと横浜 2F,10:00〜20:00,35.5159,139.5661
 st-048,beams-mini,BEAMS mini,BEAMS mini ららぽーと横浜店,ららぽーと横浜,横浜,神奈川県横浜市都筑区池辺町4035-1 ららぽーと横浜 2F,10:00〜20:00,35.5163,139.5672
 st-049,rope-picnic,ROPE' PICNIC,ROPE' PICNIC ルミネ横浜店,ルミネ横浜,横浜,神奈川県横浜市西区高島2-16-1 ルミネ横浜 5F,10:00〜21:00,35.4658,139.6226
 st-050,sense-of-place,SENSE OF PLACE by URBAN RESEARCH,SENSE OF PLACE ルミネ横浜店,ルミネ横浜,横浜,神奈川県横浜市西区高島2-16-1 ルミネ横浜 4F,10:00〜21:00,35.4661,139.623
@@ -161,3 +160,85 @@ st-159,lacoste,LACOSTE,LACOSTE 新宿店,新宿路面店,新宿,東京都新宿�
 st-160,lacoste,LACOSTE,LACOSTE ルミネ新宿店,ルミネ新宿 ルミネ2,新宿,東京都新宿区新宿3-38-2 ルミネ新宿2 5F,11:00〜21:00,35.6897,139.7001
 st-161,lacoste,LACOSTE,LACOSTE 銀座店,銀座路面店,有楽町・銀座,東京都中央区銀座3-2-11,11:00〜20:00,35.6736,139.7662
 st-162,lacoste,LACOSTE,LACOSTE 大丸東京店,大丸東京店,東京・丸の内,東京都千代田区丸の内1-9-1 大丸東京店 8F,10:00〜20:00,35.6814,139.7681
+st-163,studious,STUDIOUS,STUDIOUS WOMENS 表参道店,原宿・表参道路面店,表参道,東京都渋谷区神宮前4-28-6 1-2F,12:00〜20:00,35.6675,139.7073
+st-164,studious,STUDIOUS,STUDIOUS 原宿本店,原宿・神宮前路面店,原宿,東京都渋谷区神宮前4-26-32,12:00〜20:00,35.6683,139.7071
+st-165,studious,STUDIOUS,STUDIOUS WOMENS 新宿店,ルミネ新宿 ルミネ2,新宿,東京都新宿区新宿3-38-2 ルミネ新宿2 2F,11:00〜21:00,35.6899,139.6997
+st-166,studious,STUDIOUS,STUDIOUS MENS 新宿店,ルミネエスト新宿,新宿,東京都新宿区新宿3-38-1 ルミネエスト新宿 5F,11:00〜21:00,35.6919,139.7007
+st-167,studious,STUDIOUS,STUDIOUS 丸の内店,新丸の内ビルディング,東京・丸の内,東京都千代田区丸の内1-5-1 新丸の内ビルディング,11:00〜21:00,35.6824,139.7646
+st-168,studious,STUDIOUS,STUDIOUS 有楽町店,ルミネ有楽町,有楽町・銀座,東京都千代田区有楽町2-5-1 ルミネ有楽町,11:00〜21:00,35.6739,139.7632
+st-169,studious,STUDIOUS,STUDIOUS 池袋店,ルミネ池袋,池袋,東京都豊島区西池袋1-11-1 ルミネ池袋,11:00〜21:00,35.7283,139.7099
+st-170,studious,STUDIOUS,STUDIOUS WOMENS 北千住店,ルミネ北千住,北千住,東京都足立区千住旭町42-2 ルミネ北千住,11:00〜20:30,35.7495,139.8051
+st-171,studious,STUDIOUS,STUDIOUS WOMENS 横浜店,ルミネ横浜,横浜,神奈川県横浜市西区高島2-16-1 ルミネ横浜 1F,10:00〜21:00（土日祝 20:30）,35.4665,139.6228
+st-172,united-tokyo,UNITED TOKYO,UNITED TOKYO WOMENS 新宿店,ルミネ新宿 ルミネ1,新宿,東京都新宿区西新宿1-1-5 ルミネ新宿1 4F,11:00〜21:00,35.6885,139.699
+st-173,united-tokyo,UNITED TOKYO,UNITED TOKYO MENS 新宿店,ルミネ新宿 ルミネ2,新宿,東京都新宿区新宿3-38-2 ルミネ新宿2 4F,11:00〜21:00,35.6892,139.7006
+st-174,united-tokyo,UNITED TOKYO,UNITED TOKYO 神宮前店,原宿・神宮前路面店,原宿,東京都渋谷区神宮前4-26-18,12:00〜20:00,35.6683,139.7076
+st-175,united-tokyo,UNITED TOKYO,UNITED TOKYO 丸の内店,新丸の内ビルディング,東京・丸の内,東京都千代田区丸の内1-5-1 新丸の内ビルディング,11:00〜21:00,35.6826,139.764
+st-176,united-tokyo,UNITED TOKYO,UNITED TOKYO 有楽町店,ルミネ有楽町,有楽町・銀座,東京都千代田区有楽町2-5-1 ルミネ有楽町,11:00〜21:00,35.6731,139.7628
+st-177,united-tokyo,UNITED TOKYO,UNITED TOKYO 池袋店,ルミネ池袋,池袋,東京都豊島区西池袋1-11-1 ルミネ池袋,11:00〜21:00,35.7285,139.7093
+st-178,united-tokyo,UNITED TOKYO,UNITED TOKYO 二子玉川店,二子玉川ライズ,二子玉川,東京都世田谷区玉川2-21-1 二子玉川ライズ,10:00〜20:00,35.6126,139.6276
+st-179,united-tokyo,UNITED TOKYO,UNITED TOKYO 北千住店,ルミネ北千住,北千住,東京都足立区千住旭町42-2 ルミネ北千住,11:00〜20:30,35.7493,139.8053
+st-180,united-tokyo,UNITED TOKYO,UNITED TOKYO 町田店,ルミネ町田,町田,東京都町田市原町田6-1-11 ルミネ町田,10:30〜20:30,35.5424,139.4466
+st-181,united-tokyo,UNITED TOKYO,UNITED TOKYO 横浜店,ルミネ横浜,横浜,神奈川県横浜市西区高島2-16-1 ルミネ横浜,10:00〜21:00（土日祝 20:30）,35.4651,139.6229
+st-182,public-tokyo,PUBLIC TOKYO,PUBLIC TOKYO 渋谷スクランブルスクエア店,渋谷スクランブルスクエア,渋谷,東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 7F,10:00〜21:00,35.658,139.7021
+st-183,public-tokyo,PUBLIC TOKYO,PUBLIC TOKYO WOMENS 新宿店,ルミネ新宿 ルミネ1,新宿,東京都新宿区西新宿1-1-5 ルミネ新宿1 4F,11:00〜21:00,35.6895,139.6988
+st-184,public-tokyo,PUBLIC TOKYO,PUBLIC TOKYO 神宮前店,原宿・神宮前路面店,原宿,東京都渋谷区神宮前6-27-8,12:00〜20:00,35.6656,139.7023
+st-185,public-tokyo,PUBLIC TOKYO,PUBLIC TOKYO 池袋店,ルミネ池袋,池袋,東京都豊島区西池袋1-11-1 ルミネ池袋,11:00〜21:00,35.7288,139.71
+st-186,public-tokyo,PUBLIC TOKYO,PUBLIC TOKYO 有楽町店,ルミネ有楽町,有楽町・銀座,東京都千代田区有楽町2-5-1 ルミネ有楽町,11:00〜21:00,35.6741,139.7626
+st-187,public-tokyo,PUBLIC TOKYO,PUBLIC TOKYO 横浜店,ルミネ横浜,横浜,神奈川県横浜市西区高島2-16-1 ルミネ横浜,10:00〜21:00（土日祝 20:30）,35.4661,139.6219
+st-188,public-tokyo,PUBLIC TOKYO,PUBLIC TOKYO 二子玉川店,二子玉川ライズ,二子玉川,東京都世田谷区玉川2-21-1 二子玉川ライズ,10:00〜20:00,35.6112,139.6277
+st-189,public-tokyo,PUBLIC TOKYO,PUBLIC TOKYO 町田店,ルミネ町田,町田,東京都町田市原町田6-1-11 ルミネ町田,10:30〜20:30,35.5423,139.4454
+st-190,kastane,Kastane,Kastane SHIBUYA109店,SHIBUYA109,渋谷,東京都渋谷区道玄坂2-29-1 SHIBUYA109 4F,10:00〜21:00,35.6594,139.6989
+st-191,kastane,Kastane,Kastane ルミネ新宿店,ルミネ新宿 ルミネ2,新宿,東京都新宿区新宿3-38-2 ルミネ新宿2 2F,11:00〜21:00,35.6891,139.6994
+st-192,kastane,Kastane,Kastane ルミネ池袋店,ルミネ池袋,池袋,東京都豊島区西池袋1-11-1 ルミネ池袋,11:00〜21:00,35.728,139.7096
+st-193,kastane,Kastane,Kastane ルミネ町田店,ルミネ町田,町田,東京都町田市原町田6-1-11 ルミネ町田,10:30〜20:30,35.5433,139.4462
+st-194,kastane,Kastane,Kastane ルミネ横浜店,ルミネ横浜,横浜,神奈川県横浜市西区高島2-16-1 ルミネ横浜,10:00〜21:00（土日祝 20:30）,35.466,139.6234
+st-195,kastane,Kastane,Kastane ルミネ立川店,ルミネ立川,立川,東京都立川市曙町2-1-1 ルミネ立川,10:00〜20:00,35.698,139.4138
+st-196,kastane,Kastane,Kastane ルミネ北千住店,ルミネ北千住,北千住,東京都足立区千住旭町42-2 ルミネ北千住,11:00〜20:30,35.7495,139.8047
+st-197,odette-e-odile,ODETTE E ODILE,ODETTE E ODILE ルミネ有楽町店,ルミネ有楽町,有楽町・銀座,東京都千代田区有楽町2-5-1 ルミネ有楽町 ルミネ1 3F,11:00〜21:00,35.6734,139.7635
+st-198,odette-e-odile,ODETTE E ODILE,ODETTE E ODILE 伊勢丹新宿店,伊勢丹新宿店,新宿,東京都新宿区新宿3-14-1 伊勢丹新宿店,10:00〜20:00,35.6915,139.7042
+st-199,odette-e-odile,ODETTE E ODILE,ODETTE E ODILE 渋谷ヒカリエ ShinQs店,渋谷ヒカリエ ShinQs,渋谷,東京都渋谷区渋谷2-21-1 渋谷ヒカリエ ShinQs,11:00〜21:00,35.6594,139.704
+st-200,odette-e-odile,ODETTE E ODILE,ODETTE E ODILE 横浜店,ルミネ横浜,横浜,神奈川県横浜市西区高島2-16-1 ルミネ横浜,10:00〜21:00（土日祝 20:30）,35.4651,139.6222
+st-201,sense-of-place,SENSE OF PLACE by URBAN RESEARCH,SENSE OF PLACE ラフォーレ原宿店,ラフォーレ原宿,原宿,東京都渋谷区神宮前1-11-6 ラフォーレ原宿,11:00〜20:00,35.6691,139.7052
+st-202,sense-of-place,SENSE OF PLACE by URBAN RESEARCH,SENSE OF PLACE ルミネエスト新宿店,ルミネエスト新宿,新宿,東京都新宿区新宿3-38-1 ルミネエスト新宿,11:00〜21:00（土日祝 10:30〜）,35.6912,139.7016
+st-203,sense-of-place,SENSE OF PLACE by URBAN RESEARCH,SENSE OF PLACE ジョイナス横浜店,相鉄ジョイナス,横浜,神奈川県横浜市西区南幸1-5-1 相鉄ジョイナス,10:00〜21:00,35.4657,139.62
+st-204,sense-of-place,SENSE OF PLACE by URBAN RESEARCH,SENSE OF PLACE ルミネ立川店,ルミネ立川,立川,東京都立川市曙町2-1-1 ルミネ立川,10:00〜20:00,35.6978,139.414
+st-205,sense-of-place,SENSE OF PLACE by URBAN RESEARCH,SENSE OF PLACE ルミネ北千住店,ルミネ北千住,北千住,東京都足立区千住旭町42-2 ルミネ北千住,11:00〜20:30,35.7498,139.8054
+st-206,sense-of-place,SENSE OF PLACE by URBAN RESEARCH,SENSE OF PLACE 錦糸町パルコ店,錦糸町PARCO,錦糸町,東京都墨田区江東橋4-27-14 錦糸町PARCO,10:30〜21:00,35.696,139.8147
+st-207,sense-of-place,SENSE OF PLACE by URBAN RESEARCH,SENSE OF PLACE ラスカ茅ヶ崎店,ラスカ茅ヶ崎,茅ヶ崎,神奈川県茅ヶ崎市元町1-1 ラスカ茅ヶ崎,10:00〜20:00,35.3304,139.4066
+st-208,clane,CLANE,CLANE 新宿ルミネ2店,ルミネ新宿 ルミネ2,新宿,東京都新宿区新宿3-38-2 ルミネ新宿2 2F,11:00〜21:00,35.6901,139.7002
+st-209,maison-special,MAISON SPECIAL,MAISON SPECIAL 青山店,南青山路面店,表参道・青山,東京都港区南青山5-4-41,12:00〜20:00,35.664,139.7126
+st-210,maison-special,MAISON SPECIAL,MAISON SPECIAL ウィメンズ新宿店,ルミネ新宿 ルミネ2,新宿,東京都新宿区新宿3-38-2 ルミネ新宿2 2F,11:00〜21:00,35.6887,139.7003
+st-211,maison-special,MAISON SPECIAL,MAISON SPECIAL ウィメンズ横浜店,NEWoMan横浜,横浜,神奈川県横浜市西区南幸1-1-1 NEWoMan横浜 5F,11:00〜20:00（土日祝 10:00〜）,35.4667,139.6216
+st-212,luis,Lui's,Lui's ルミネエスト新宿店,ルミネエスト新宿,新宿,東京都新宿区新宿3-38-1 ルミネエスト新宿 5F,11:00〜21:00（土日祝 10:30〜）,35.6911,139.7004
+st-213,luis,Lui's,Lui's 渋谷PARCO店,渋谷PARCO,渋谷,東京都渋谷区宇田川町15-1 渋谷PARCO,11:00〜21:00,35.6615,139.6986
+st-214,hunter,HUNTER,HUNTER 横浜高島屋店,横浜高島屋,横浜,神奈川県横浜市西区南幸1-6-31 横浜高島屋 3F婦人靴売場,10:00〜20:00,35.465,139.6205
+st-215,hunter,HUNTER,HUNTER 伊勢丹新宿店,伊勢丹新宿店,新宿,東京都新宿区新宿3-14-1 伊勢丹新宿店 本館2F婦人靴,10:00〜20:00,35.6918,139.7049
+st-216,ameri,Ameri,Ameri ルミネ新宿店,ルミネ新宿 ルミネ2,新宿,東京都新宿区新宿3-38-2 ルミネ新宿2 2F,11:00〜21:00,35.6897,139.6993
+st-217,cui-cui,cui-cui,cui-cui ルミネ横浜店,ルミネ横浜,横浜,神奈川県横浜市西区高島2-16-1 ルミネ横浜,10:00〜21:00（土日祝 20:30）,35.4666,139.6224
+st-218,cui-cui,cui-cui,cui-cui ルミネ有楽町店,ルミネ有楽町,有楽町・銀座,東京都千代田区有楽町2-5-1 ルミネ有楽町 ルミネ1 4F,11:00〜21:00,35.6733,139.7623
+st-219,noir-de-poupee,NOIR DE POUPEE,NOIR DE POUPEE 玉川高島屋店,玉川高島屋S・C,二子玉川,東京都世田谷区玉川3-17-1 玉川高島屋S・C,10:00〜20:00,35.6121,139.6258
+st-220,samansa-mos2-lagom,Samansa Mos2 Lagom,Samansa Mos2 Lagom グランツリー武蔵小杉店（SM2 keittio）,グランツリー武蔵小杉,武蔵小杉,神奈川県川崎市中原区新丸子東3-1135-1 グランツリー武蔵小杉,10:00〜21:00,35.5739,139.6609
+st-221,samansa-mos2-lagom,Samansa Mos2 Lagom,Samansa Mos2 Lagom 二子玉川ライズ店,二子玉川ライズ,二子玉川,東京都世田谷区玉川2-21-1 二子玉川ライズ,10:00〜20:00,35.6122,139.6267
+st-222,samansa-mos2-lagom,Samansa Mos2 Lagom,Samansa Mos2 Lagom 町田東急ツインズ店,町田東急ツインズ,町田,東京都町田市原町田6-4-1 町田東急ツインズ EAST 4F,10:00〜20:00,35.5418,139.4472
+st-223,samansa-mos2-lagom,Samansa Mos2 Lagom,Samansa Mos2 Lagom たまプラーザ テラス店,たまプラーザ テラス,たまプラーザ,神奈川県横浜市青葉区美しが丘1-1-2 たまプラーザ テラス,10:00〜20:00,35.5767,139.5589
+st-224,samansa-mos2-lagom,Samansa Mos2 Lagom,Samansa Mos2 Lagom トレッサ横浜店,トレッサ横浜,横浜・港北区,神奈川県横浜市港北区師岡町700 トレッサ横浜 南棟 1F,10:00〜20:00,35.5245,139.6542
+st-225,samansa-mos2-lagom,Samansa Mos2 Lagom,Samansa Mos2 Lagom テラスモール湘南店,テラスモール湘南,辻堂・湘南,神奈川県藤沢市辻堂神台1-3-1 テラスモール湘南,10:00〜21:00,35.3393,139.4471
+st-226,samansa-mos2-lagom,Samansa Mos2 Lagom,Samansa Mos2 Lagom 湘南モールフィル店,湘南モールフィル,藤沢・湘南,神奈川県藤沢市辻堂新町4-1-1 湘南モールフィル 1F,10:00〜21:00,35.3446,139.4614
+st-227,samansa-mos2-lagom,Samansa Mos2 Lagom,Samansa Mos2 Lagom セレオ八王子店,セレオ八王子,八王子,東京都八王子市旭町1-1 セレオ八王子,10:00〜21:00,35.6557,139.3389
+st-228,ray-beams,Ray BEAMS,Ray BEAMS 横浜東口店（ルミネ横浜）,ルミネ横浜,横浜,神奈川県横浜市西区高島2-16-1 ルミネ横浜 1F,10:00〜21:00（土日祝 20:30）,35.4653,139.6233
+st-229,beams-mini,BEAMS mini,BEAMS mini たまプラーザ テラス店（BEAMS HEART）,たまプラーザ テラス,たまプラーザ,神奈川県横浜市青葉区美しが丘1-1-2 たまプラーザ テラス,10:00〜20:00,35.5771,139.5574
+st-230,beams-mini,BEAMS mini,BEAMS mini 南町田グランベリーパーク店（BEAMS OUTLET）,南町田グランベリーパーク,町田,東京都町田市鶴間3-4-1 グランベリーパーク 1F,10:00〜20:00,35.511,139.4696
+st-231,beams-mini,BEAMS mini,BEAMS mini 横浜ベイサイド店（BEAMS OUTLET）,三井アウトレットパーク 横浜ベイサイド,横浜・金沢区,神奈川県横浜市金沢区白帆5-2 三井アウトレットパーク 横浜ベイサイド,10:00〜20:00,35.3831,139.6448
+st-232,salon-adam-et-rope,SALON adam et rope',moi salon et ropé 横浜高島屋店,横浜高島屋,横浜,神奈川県横浜市西区南幸1-6-31 横浜高島屋 4F,10:00〜20:00,35.4652,139.6199
+st-233,salon-adam-et-rope,SALON adam et rope',SALON adam et ropé 東急プラザ銀座店,東急プラザ銀座,有楽町・銀座,東京都中央区銀座5-2-1 東急プラザ銀座,11:00〜21:00,35.672,139.762
+st-234,salon-adam-et-rope,SALON adam et rope',SALON adam et ropé アトレ吉祥寺店,アトレ吉祥寺,吉祥寺,東京都武蔵野市吉祥寺南町1-1-24 アトレ吉祥寺,10:00〜21:00,35.7031,139.5798
+st-235,emmel-refines,EMMEL REFINES,EMMEL REFINES ルミネ横浜店（GLR取扱）,ルミネ横浜,横浜,神奈川県横浜市西区高島2-16-1 ルミネ横浜,10:00〜21:00（土日祝 20:30）,35.4657,139.6218
+st-236,emmel-refines,EMMEL REFINES,EMMEL REFINES マークイズみなとみらい店（GLR取扱）,MARK IS みなとみらい,みなとみらい,神奈川県横浜市西区みなとみらい3-5-1 MARK IS みなとみらい,10:00〜20:00,35.4568,139.6326
+st-237,emmel-refines,EMMEL REFINES,EMMEL REFINES ルミネ有楽町店（GLR取扱）,ルミネ有楽町,有楽町・銀座,東京都千代田区有楽町2-5-1 ルミネ有楽町,11:00〜21:00,35.6743,139.7631
+st-238,emmel-refines,EMMEL REFINES,EMMEL REFINES ルミネ池袋店（GLR取扱）,ルミネ池袋,池袋,東京都豊島区西池袋1-11-1 ルミネ池袋,11:00〜21:00,35.729,139.7094
+st-239,emmel-refines,EMMEL REFINES,EMMEL REFINES ルミネ北千住店（GLR取扱）,ルミネ北千住,北千住,東京都足立区千住旭町42-2 ルミネ北千住,11:00〜20:30,35.749,139.805
+st-240,nano-universe,NANO universe,NANO universe ルミネ横浜店,ルミネ横浜,横浜,神奈川県横浜市西区高島2-16-1 ルミネ横浜,10:00〜21:00（土日祝 20:30）,35.4664,139.6231
+st-241,nano-universe,NANO universe,NANO universe ららぽーと横浜店,ららぽーと横浜,横浜・都筑区,神奈川県横浜市都筑区池辺町4035-1 ららぽーと横浜,10:00〜20:00（土日祝 21:00）,35.5164,139.5673
+st-242,nano-universe,NANO universe,NANO universe テラスモール湘南店,テラスモール湘南,辻堂・湘南,神奈川県藤沢市辻堂神台1-3-1 テラスモール湘南,10:00〜21:00,35.3385,139.4467
+st-243,slobe-iena,SLOBE IENA,SLOBE IENA 横浜ポルタ店,横浜ポルタ,横浜,神奈川県横浜市西区高島2-16 横浜ポルタ,10:00〜21:00,35.465,139.6238
+st-244,slobe-iena,SLOBE IENA,SLOBE IENA テラスモール湘南店,テラスモール湘南,辻堂・湘南,神奈川県藤沢市辻堂神台1-3-1 テラスモール湘南,10:00〜21:00,35.3395,139.4465
