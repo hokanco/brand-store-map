@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.github.hokanco.brandmap',
+  appId: 'com.hokanco.brandmap',
   appName: 'BrandMap',
   webDir: 'dist',
   android: {

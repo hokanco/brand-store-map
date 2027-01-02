@@ -1,4 +1,4 @@
-package io.github.hokanco.brandmap;
+package com.hokanco.brandmap;
 
 import com.getcapacitor.BridgeActivity;
 
