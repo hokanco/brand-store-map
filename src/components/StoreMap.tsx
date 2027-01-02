@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import L from 'leaflet';
+import { setWorkerUrl } from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '@maplibre/maplibre-gl-leaflet';
 import {
@@ -25,6 +27,10 @@ import { formatDistance, isNearbyStore } from '../utils/distance';
 import { getBrandOfficialUrl, getBrandZozoUrl } from '../utils/brandLinks';
 import { buildGoogleMapsUrl } from '../services/storeService';
 import type { StoreListItem } from './StoreListPanel';
+
+// MapLibre GL v6 resolves its render worker relative to import.meta.url, which 404s
+// in bundled production builds unless explicitly pointed at a Vite-emitted worker chunk.
+setWorkerUrl(maplibreWorkerUrl);
 
 export interface MapFlyTarget {
   lat: number;
