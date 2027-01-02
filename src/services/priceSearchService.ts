@@ -7,7 +7,6 @@ import type {
 
 const EXCLUDED_KEYWORDS = ['中古', 'used', 'レンタル', '箱のみ'];
 const GEMINI_SCAN_MODEL = 'gemini-3.5-flash-lite';
-const GEMINI_SEARCH_MODEL = 'gemini-3.8-flash';
 
 async function buildGeminiErrorMessage(res: Response, context: string): Promise<string> {
   let detail = '';
@@ -27,11 +26,9 @@ async function buildGeminiErrorMessage(res: Response, context: string): Promise<
   if (res.status === 400 && lower.includes('api key')) {
     hint = 'APIキーが無効か余分な空白が含まれています。';
   } else if (res.status === 403) {
-    hint = 'APIキーの権限・リファラー制限、または課金未設定の可能性があります。';
+    hint = 'APIキーの権限・リファラー制限を確認してください。';
   } else if (res.status === 429) {
-    hint = '利用上限（レート制限）に達したか、無料枠でGoogle検索グラウンディングが制限されています。';
-  } else if (lower.includes('grounding') || lower.includes('google_search') || lower.includes('search')) {
-    hint = 'Google検索グラウンディングはGemini 3系では有料枠（Billing有効）でのみ利用可能です。';
+    hint = '無料枠の利用上限（レート制限）に達しました。少し待ってから再試行してください。';
   }
 
   const parts = [`${context} (HTTP ${res.status})`];
@@ -43,7 +40,6 @@ async function buildGeminiErrorMessage(res: Response, context: string): Promise<
 export const PRICE_SEARCH_SETTINGS_KEY = 'brandmap_price_search_settings';
 
 export const DEFAULT_PRICE_SEARCH_SETTINGS: PriceSearchSettings = {
-  method: 'yahoo',
   excludeUsed: true,
   geminiApiKey: '',
   yahooClientId: '',
@@ -54,9 +50,8 @@ export function loadPriceSearchSettings(): PriceSearchSettings {
   try {
     const raw = window.localStorage.getItem(PRICE_SEARCH_SETTINGS_KEY);
     if (!raw) return DEFAULT_PRICE_SEARCH_SETTINGS;
-    const parsed = JSON.parse(raw) as Partial<PriceSearchSettings> & { method?: string };
+    const parsed = JSON.parse(raw) as Partial<PriceSearchSettings>;
     return {
-      method: parsed.method === 'gemini' ? 'gemini' : 'yahoo',
       excludeUsed: typeof parsed.excludeUsed === 'boolean' ? parsed.excludeUsed : true,
       geminiApiKey: typeof parsed.geminiApiKey === 'string' ? parsed.geminiApiKey : '',
       yahooClientId: typeof parsed.yahooClientId === 'string' ? parsed.yahooClientId : '',
@@ -312,90 +307,9 @@ async function fetchYahooOffers(
     .filter((x): x is NonNullable<typeof x> => x !== null);
 }
 
-async function fetchGeminiGroundedOffers(
-  product: ProductScanResult,
-  apiKey: string
-): Promise<PriceOffer[]> {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_SEARCH_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const prompt = `${product.brand} ${product.productCode}${product.janCode ? ` (JAN: ${product.janCode})` : ''} の新品最安値と販売ショップを最大5件JSON配列のみで抽出してください。説明文や前置きは不要です。形式: [{"shopName":"","title":"","price":15800,"url":"https://...","imageUrl":""}]`;
-
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      tools: [{ google_search: {} }],
-    }),
-  });
-
-  if (!res.ok) {
-    throw new Error(await buildGeminiErrorMessage(res, 'Gemini Groundingエラー'));
-  }
-
-  const data = (await res.json()) as {
-    candidates?: {
-      content?: { parts?: { text?: string }[] };
-      groundingMetadata?: {
-        groundingChunks?: { web?: { uri?: string; title?: string } }[];
-      };
-    }[];
-  };
-  const candidate = data.candidates?.[0];
-  const text = candidate?.content?.parts?.map((p) => p.text ?? '').join('\n') ?? '';
-  const block = extractJsonBlock(text);
-  if (!block) {
-    const snippet = text.replace(/\s+/g, ' ').trim().slice(0, 80);
-    throw new Error(
-      snippet
-        ? `Gemini応答からJSONを抽出できませんでした: ${snippet}`
-        : 'Gemini応答が空でした'
-    );
-  }
-
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(block);
-  } catch {
-    throw new Error('Gemini応答のJSON解析に失敗しました');
-  }
-
-  if (!Array.isArray(parsed)) {
-    throw new Error('Gemini応答が配列形式ではありませんでした');
-  }
-
-  const offers = parsed
-    .map((rawItem, idx) => {
-      const item = rawItem as {
-        shopName?: string;
-        title?: string;
-        price?: number;
-        url?: string;
-        imageUrl?: string;
-      };
-      const priceNum = Number(item.price);
-      if (!Number.isFinite(priceNum) || priceNum <= 0 || !item.url) return null;
-      return {
-        id: `gemini-${idx}`,
-        shopName: item.shopName?.trim() || 'ショップ',
-        source: 'gemini' as const,
-        title: item.title?.trim() || `${product.brand} ${product.productCode}`,
-        price: Math.round(priceNum),
-        url: item.url,
-        imageUrl: item.imageUrl || undefined,
-      };
-    })
-    .filter((x): x is NonNullable<typeof x> => x !== null)
-    .slice(0, 5);
-
-  if (offers.length === 0) {
-    throw new Error('有効な商品価格・URLが見つかりませんでした');
-  }
-  return offers;
-}
-
 /**
- * 抽出したブランド名・品番（あればJANコード）から最安値ショップを検索する。
- * APIキー未設定時はモックデータ（除外テスト用の中古商品1件＋新品3店舗）を返す。
+ * 抽出したブランド名・品番（あればJANコード）から最安値ショップを Yahoo!ショッピング API で検索する。
+ * Client ID / プロキシURL 未設定時はモックデータ（除外テスト用の中古商品1件＋新品3店舗）を返す。
  */
 export async function searchLowestPrices(
   product: ProductScanResult,
@@ -406,45 +320,6 @@ export async function searchLowestPrices(
     .join(' ')
     .trim();
 
-  if (settings.method === 'gemini') {
-    const apiKey = settings.geminiApiKey.trim();
-    if (!apiKey) {
-      await new Promise((resolve) => setTimeout(resolve, 450));
-      const { offers, excludedCount } = filterAndSortOffers(
-        buildMockOffers(product),
-        settings.excludeUsed
-      );
-      return {
-        offers,
-        usedMock: true,
-        method: 'gemini',
-        excludedCount,
-        note: 'Gemini APIキー未設定のため、モックの価格比較データ（3店舗分）を表示しています。',
-      };
-    }
-
-    try {
-      const raw = await fetchGeminiGroundedOffers(product, apiKey);
-      const { offers, excludedCount } = filterAndSortOffers(raw, settings.excludeUsed);
-      return { offers, usedMock: false, method: 'gemini', excludedCount };
-    } catch (err) {
-      const reason =
-        err instanceof Error && err.message ? err.message : '不明なエラー（通信・CORS等）';
-      const { offers, excludedCount } = filterAndSortOffers(
-        buildMockOffers(product),
-        settings.excludeUsed
-      );
-      return {
-        offers,
-        usedMock: true,
-        method: 'gemini',
-        excludedCount,
-        note: `Gemini検索に失敗したため、モックデータを表示しています。\n詳細: ${reason}`,
-      };
-    }
-  }
-
-  // Method A: Yahoo! Shopping search (free API, supports optional CORS proxy)
   const yahooId = settings.yahooClientId.trim();
   const proxyUrl = settings.yahooProxyUrl.trim();
   if (!yahooId && !proxyUrl) {
@@ -456,22 +331,21 @@ export async function searchLowestPrices(
     return {
       offers,
       usedMock: true,
-      method: 'yahoo',
       excludedCount,
-      note: 'Yahoo! Client ID未設定のため、モックの価格比較データ（3店舗分）を表示しています。実価格の検索は下のクイック検索・比較ボタン（無料）をご利用ください。',
+      note: 'Yahoo! Client ID / 中継プロキシURLが未設定のため、モックの価格比較データ（3店舗分）を表示しています。右上の鍵アイコンから設定できます。',
     };
   }
 
   try {
     const raw = await fetchYahooOffers(keyword, yahooId, proxyUrl);
     const { offers, excludedCount } = filterAndSortOffers(raw, settings.excludeUsed);
-    return { offers, usedMock: false, method: 'yahoo', excludedCount };
+    return { offers, usedMock: false, excludedCount };
   } catch (err) {
     const baseReason =
       err instanceof Error && err.message ? err.message : 'CORS制限やキー設定等';
     const corsHint =
       !proxyUrl && baseReason.toLowerCase().includes('failed to fetch')
-        ? '\nブラウザのCORS制限でブロックされています。歯車設定の「Yahoo! 中継プロキシURL」に Cloudflare Workers の URL を設定してください。'
+        ? '\nブラウザのCORS制限でブロックされています。右上の鍵アイコン（APIキー設定）から「Yahoo! 中継プロキシURL」を設定してください。'
         : '';
     const { offers, excludedCount } = filterAndSortOffers(
       buildMockOffers(product),
@@ -480,7 +354,6 @@ export async function searchLowestPrices(
     return {
       offers,
       usedMock: true,
-      method: 'yahoo',
       excludedCount,
       note: `Yahoo! API取得に失敗したため、モックデータを表示しています。\n詳細: ${baseReason}${corsHint}`,
     };

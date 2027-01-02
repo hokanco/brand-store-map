@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   Camera,
   Check,
   ExternalLink,
   ImagePlus,
+  KeyRound,
   Loader2,
   Package,
   Search,
-  Settings,
   ShoppingBag,
-  Sparkles,
   Tag,
   X,
 } from 'lucide-react';
@@ -38,7 +38,6 @@ interface CameraPriceModalProps {
 const SOURCE_BADGE_STYLE: Record<string, { bg: string; text: string; label: string }> = {
   yahoo: { bg: '#eff6ff', text: '#1d4ed8', label: 'Yahoo!' },
   official: { bg: '#f4f4f5', text: '#18181b', label: '公式' },
-  gemini: { bg: '#f5f3ff', text: '#6d28d9', label: 'Gemini' },
   mock: { bg: '#fefce8', text: '#a16207', label: 'サンプル' },
 };
 
@@ -47,7 +46,7 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
   const [settings, setSettings] = useState<PriceSearchSettings>(() =>
     loadPriceSearchSettings()
   );
-  const [showSettings, setShowSettings] = useState(false);
+  const [view, setView] = useState<'main' | 'api-settings'>('main');
 
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isScanning, setIsScanning] = useState(false);
@@ -150,35 +149,51 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
       <div className="relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
         {/* Header */}
         <header className="flex shrink-0 items-center justify-between border-b border-[#e4e2dc] bg-[#f8f7f4] px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-zinc-900 text-white">
-              <Camera className="h-4 w-4" />
-            </span>
-            <div>
-              <h2 className="text-sm font-bold text-zinc-900">
-                写真から品番解析・最安値検索
-              </h2>
-              <p className="text-[10px] text-zinc-500">
-                {settings.method === 'gemini'
-                  ? '方式B: Gemini検索（要・有料枠）'
-                  : '方式A: Yahoo!ショッピング API（無料）'}
-              </p>
+          {view === 'api-settings' ? (
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setView('main')}
+                aria-label="戻る"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e4e2dc] bg-white text-zinc-700 transition hover:border-zinc-400"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <div>
+                <h2 className="text-sm font-bold text-zinc-900">APIキー設定</h2>
+                <p className="text-[10px] text-zinc-500">
+                  ブラウザ内にのみ自動保存されます
+                </p>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-zinc-900 text-white">
+                <Camera className="h-4 w-4" />
+              </span>
+              <div>
+                <h2 className="text-sm font-bold text-zinc-900">
+                  写真から品番解析・最安値検索
+                </h2>
+                <p className="text-[10px] text-zinc-500">
+                  Yahoo!ショッピング API（無料・最安値順）
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setShowSettings((v) => !v)}
-              aria-label="検索設定を開く"
-              className={`flex h-8 w-8 items-center justify-center rounded-full border transition ${
-                showSettings
-                  ? 'border-zinc-900 bg-zinc-900 text-white'
-                  : 'border-[#e4e2dc] bg-white text-zinc-600 hover:text-zinc-900'
-              }`}
-            >
-              <Settings className="h-4 w-4" />
-            </button>
+            {view === 'main' && (
+              <button
+                type="button"
+                onClick={() => setView('api-settings')}
+                aria-label="APIキー設定を開く"
+                title="APIキー設定"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e4e2dc] bg-white text-zinc-700 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white"
+              >
+                <KeyRound className="h-4 w-4" />
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}
@@ -190,92 +205,124 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
           </div>
         </header>
 
-        {/* Scrollable Body */}
-        <div className="custom-scroll min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4">
-          {/* Settings Drawer */}
-          {showSettings && (
-            <section className="space-y-3 rounded-2xl border border-[#e4e2dc] bg-[#f8f7f4] p-3.5 text-xs">
-              <div>
-                <p className="mb-1.5 text-[11px] font-semibold text-zinc-700">
-                  検索方式の切り替え
-                </p>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => updateSettings({ method: 'yahoo' })}
-                    className={`rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition ${
-                      settings.method === 'yahoo'
-                        ? 'border-zinc-900 bg-zinc-900 text-white'
-                        : 'border-[#e4e2dc] bg-white text-zinc-700 hover:border-zinc-400'
-                    }`}
-                  >
-                    (A) Yahoo! API
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => updateSettings({ method: 'gemini' })}
-                    className={`inline-flex items-center justify-center gap-1 rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition ${
-                      settings.method === 'gemini'
-                        ? 'border-zinc-900 bg-zinc-900 text-white'
-                        : 'border-[#e4e2dc] bg-white text-zinc-700 hover:border-zinc-400'
-                    }`}
-                  >
-                    <Sparkles className="h-3 w-3" />
-                    (B) Gemini(有料)
-                  </button>
+        {view === 'api-settings' ? (
+          <>
+            <div className="custom-scroll min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4">
+              <div className="space-y-3 rounded-2xl border border-[#e4e2dc] bg-[#f8f7f4] p-4">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <label
+                      htmlFor="gemini-api-key"
+                      className="text-xs font-bold text-zinc-900"
+                    >
+                      Gemini API Key
+                    </label>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        settings.geminiApiKey.trim()
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-zinc-200/80 text-zinc-600'
+                      }`}
+                    >
+                      {settings.geminiApiKey.trim() ? '設定済み' : '未設定'}
+                    </span>
+                  </div>
+                  <input
+                    id="gemini-api-key"
+                    type="password"
+                    value={settings.geminiApiKey}
+                    onChange={(e) => updateSettings({ geminiApiKey: e.target.value })}
+                    placeholder="AIza..."
+                    className="w-full rounded-xl border border-[#e4e2dc] bg-white px-3 py-2 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
+                  />
+                  <p className="text-[10px] leading-relaxed text-zinc-500">
+                    写真からのブランド名・品番・JANコード読み取りに使用します（Gemini無料枠で利用可能）。
+                  </p>
                 </div>
-                <p className="mt-1.5 text-[10px] leading-relaxed text-zinc-500">
-                  ※ 写真からの品番読み取りはGemini無料枠OK。方式BのGoogle検索グラウンディングは有料枠のみ利用可能です。
-                </p>
+
+                <div className="border-t border-[#e4e2dc] pt-3 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <label
+                      htmlFor="yahoo-client-id"
+                      className="text-xs font-bold text-zinc-900"
+                    >
+                      Yahoo! Client ID
+                    </label>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        settings.yahooClientId.trim()
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-zinc-200/80 text-zinc-600'
+                      }`}
+                    >
+                      {settings.yahooClientId.trim() ? '設定済み' : '未設定'}
+                    </span>
+                  </div>
+                  <input
+                    id="yahoo-client-id"
+                    type="password"
+                    value={settings.yahooClientId}
+                    onChange={(e) => updateSettings({ yahooClientId: e.target.value })}
+                    placeholder="dj00aiZp..."
+                    className="w-full rounded-xl border border-[#e4e2dc] bg-white px-3 py-2 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
+                  />
+                  <p className="text-[10px] leading-relaxed text-zinc-500">
+                    Yahoo!ショッピング商品検索APIのアプリケーションID（無料・1日50,000回まで）。
+                  </p>
+                </div>
+
+                <div className="border-t border-[#e4e2dc] pt-3 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <label
+                      htmlFor="yahoo-proxy-url"
+                      className="text-xs font-bold text-zinc-900"
+                    >
+                      Yahoo! 中継プロキシURL
+                    </label>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        settings.yahooProxyUrl.trim()
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-zinc-200/80 text-zinc-600'
+                      }`}
+                    >
+                      {settings.yahooProxyUrl.trim() ? '設定済み' : '未設定'}
+                    </span>
+                  </div>
+                  <input
+                    id="yahoo-proxy-url"
+                    type="url"
+                    value={settings.yahooProxyUrl}
+                    onChange={(e) => updateSettings({ yahooProxyUrl: e.target.value })}
+                    placeholder="https://yahoo-proxy.xxxx.workers.dev"
+                    className="w-full rounded-xl border border-[#e4e2dc] bg-white px-3 py-2 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
+                  />
+                  <p className="text-[10px] leading-relaxed text-zinc-500">
+                    ブラウザのCORS制限を回避するための Cloudflare Workers URL です。
+                  </p>
+                </div>
               </div>
 
-              <label className="flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 py-2">
-                <span className="text-[11px] font-medium text-zinc-800">
-                  「中古」「USED」「レンタル」「箱のみ」を除外
-                </span>
-                <input
-                  type="checkbox"
-                  checked={settings.excludeUsed}
-                  onChange={(e) => updateSettings({ excludeUsed: e.target.checked })}
-                  className="h-4 w-4 rounded border-zinc-300 accent-zinc-900"
-                />
-              </label>
+              <p className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-[10px] leading-relaxed text-zinc-600">
+                入力したキーはこの端末のブラウザ（localStorage）にのみ保存され、アプリ側のサーバーへ送信・共有されません。
+              </p>
+            </div>
 
-              <div className="space-y-2 border-t border-[#e4e2dc] pt-2.5">
-                <p className="text-[10px] font-medium text-zinc-500">
-                  APIキー（任意・ブラウザ内のみ保存。未入力時はモック動作）
-                </p>
-                <input
-                  type="password"
-                  value={settings.geminiApiKey}
-                  onChange={(e) => updateSettings({ geminiApiKey: e.target.value })}
-                  placeholder="Gemini API Key（写真解析・無料枠OK）"
-                  className="w-full rounded-lg border border-[#e4e2dc] bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
-                />
-                <input
-                  type="password"
-                  value={settings.yahooClientId}
-                  onChange={(e) => updateSettings({ yahooClientId: e.target.value })}
-                  placeholder="Yahoo! Client ID（方式A・任意）"
-                  className="w-full rounded-lg border border-[#e4e2dc] bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
-                />
-                <input
-                  type="url"
-                  value={settings.yahooProxyUrl}
-                  onChange={(e) => updateSettings({ yahooProxyUrl: e.target.value })}
-                  placeholder="Yahoo! 中継プロキシURL（Cloudflare Workers等）"
-                  className="w-full rounded-lg border border-[#e4e2dc] bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
-                />
-                <p className="text-[10px] leading-relaxed text-zinc-500">
-                  ※ GitHub PagesからYahoo! APIを直接呼ぶとCORS制限でブロックされます。リポジトリ内の{' '}
-                  <code className="rounded bg-zinc-200/70 px-1 py-0.5 text-[9px]">
-                    cloudflare-worker/yahoo-proxy.js
-                  </code>{' '}
-                  を無料の Cloudflare Workers に貼って発行したURLを入力すると取得できます。
-                </p>
-              </div>
-            </section>
-          )}
+            <footer className="shrink-0 border-t border-[#e4e2dc] bg-[#f8f7f4] px-4 py-3 pb-safe">
+              <button
+                type="button"
+                onClick={() => setView('main')}
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-zinc-800 active:scale-[0.99]"
+              >
+                <Check className="h-4 w-4" />
+                設定を保存して戻る
+              </button>
+            </footer>
+          </>
+        ) : (
+          <>
+            {/* Scrollable Body */}
+            <div className="custom-scroll min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4">
 
           {/* Photo Capture / Upload */}
           <section className="space-y-2">
@@ -400,6 +447,18 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
                 }
                 placeholder="例: 4550392123456"
                 className="w-full rounded-lg border border-[#e4e2dc] bg-white px-2.5 py-1.5 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none tabular-nums"
+              />
+            </label>
+
+            <label className="flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 py-1.5">
+              <span className="text-[11px] font-medium text-zinc-700">
+                「中古」「USED」「レンタル」「箱のみ」を除外
+              </span>
+              <input
+                type="checkbox"
+                checked={settings.excludeUsed}
+                onChange={(e) => updateSettings({ excludeUsed: e.target.checked })}
+                className="h-4 w-4 rounded border-zinc-300 accent-zinc-900"
               />
             </label>
 
@@ -590,6 +649,8 @@ export function CameraPriceModal({ isOpen, onClose }: CameraPriceModalProps) {
             </div>
           </div>
         </footer>
+          </>
+        )}
       </div>
     </div>
   );

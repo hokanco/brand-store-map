@@ -49,8 +49,6 @@ export interface StoreQuery {
   dataSource?: StoreDataSource;
 }
 
-export type PriceSearchMethod = 'yahoo' | 'gemini';
-
 export interface ProductScanResult {
   brand: string;
   productCode: string;
@@ -61,7 +59,7 @@ export interface ProductScanResult {
 export interface PriceOffer {
   id: string;
   shopName: string;
-  source: 'yahoo' | 'gemini' | 'official' | 'mock';
+  source: 'yahoo' | 'official' | 'mock';
   title: string;
   price: number;
   url: string;
@@ -69,7 +67,6 @@ export interface PriceOffer {
 }
 
 export interface PriceSearchSettings {
-  method: PriceSearchMethod;
   excludeUsed: boolean;
   geminiApiKey: string;
   yahooClientId: string;
@@ -79,7 +76,6 @@ export interface PriceSearchSettings {
 export interface PriceSearchResponse {
   offers: PriceOffer[];
   usedMock: boolean;
-  method: PriceSearchMethod;
   excludedCount: number;
   note?: string;
 }
